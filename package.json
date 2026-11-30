@@ -1,7 +1,7 @@
 {
   "name": "react-native-purchases",
   "title": "React Native Purchases",
-  "version": "11.1.0",
+  "version": "11.1.1",
   "description": "React Native in-app purchases and subscriptions made easy. Supports iOS and Android. ",
   "main": "dist/index.js",
   "module": "dist/index.js",
@@ -129,7 +129,7 @@
     ]
   },
   "dependencies": {
-    "@revenuecat/purchases-js-hybrid-mappings": "20.15.0",
-    "@revenuecat/purchases-typescript-internal": "20.15.0"
+    "@revenuecat/purchases-js-hybrid-mappings": "20.16.0",
+    "@revenuecat/purchases-typescript-internal": "20.16.0"
   }
 }
