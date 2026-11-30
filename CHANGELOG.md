@@ -19,6 +19,11 @@
 * Mirror main and release tags ([#100](https://github.com/RevenueCat/react-native-purchases_internal/pull/100))
 * Add CircleCI success check ([#95](https://github.com/RevenueCat/react-native-purchases_internal/pull/95))
 
+## 11.1.1
+## RevenueCat SDK
+### 📦 Dependency Updates
+* Update purchases-hybrid-common from 20.15.0 to 20.16.0.
+
 ## 11.1.0
 ## RevenueCat SDK
 ### ✨ New Features
