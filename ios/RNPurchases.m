@@ -30,6 +30,8 @@ NSString *RNPurchasesShouldPurchasePromoProductEvent = @"Purchases-ShouldPurchas
 NSString *RNPurchasesLogHandlerEvent = @"Purchases-LogHandlerEvent";
 NSString *RNPurchasesTrackedEvent = @"Purchases-TrackedEvent";
 NSString *RNPurchasesDebugEvent = @"Purchases-DebugEvent";
+NSString *RNPurchasesAuthenticationErrorEvent = @"Purchases-AuthenticationError";
+NSString *RNPurchasesAccessTokenUpdatedEvent = @"Purchases-AccessTokenUpdated";
 
 @implementation RNPurchases
 
@@ -42,7 +44,9 @@ NSString *RNPurchasesDebugEvent = @"Purchases-DebugEvent";
              RNPurchasesShouldPurchasePromoProductEvent,
              RNPurchasesLogHandlerEvent, 
              RNPurchasesTrackedEvent,
-             RNPurchasesDebugEvent];
+             RNPurchasesDebugEvent,
+             RNPurchasesAuthenticationErrorEvent,
+             RNPurchasesAccessTokenUpdatedEvent];
 }
 
 - (void)sendEventWithName:(NSString *)name body:(id)body {
@@ -92,7 +96,9 @@ RCT_EXPORT_METHOD(setupPurchases:(NSString *)apiKey
                   preferredUILocaleOverride:(nullable NSString *)preferredUILocaleOverride
                   useExternalPurchaseCustomLinks:(BOOL)useExternalPurchaseCustomLinks
                   enableExternalPurchasesInSimulator:(BOOL)enableExternalPurchasesInSimulator
-                  dangerousSettings:(nullable NSDictionary *)dangerousSettingsDictionary) {
+                  dangerousSettings:(nullable NSDictionary *)dangerousSettingsDictionary
+                  iamEnabled:(BOOL)iamEnabled
+                  keychainAccessGroup:(nullable NSString *)keychainAccessGroup) {
     // isEqual:@YES instead of boolValue, which would crash on NSNull.
     BOOL forceAllowTestStoreInReleaseBuilds = [[dangerousSettingsDictionary.mappingNSNullToNil objectForKey:@"forceAllowTestStoreInReleaseBuilds"] isEqual:@YES];
     // YES is RCDangerousSettings' default for autoSyncPurchases, which this initializer requires.
@@ -113,8 +119,15 @@ RCT_EXPORT_METHOD(setupPurchases:(NSString *)apiKey
                    automaticDeviceIdentifierCollectionEnabled:automaticDeviceIdentifierCollectionEnabled
                                               preferredLocale:preferredUILocaleOverride.mappingNSNullToNil
                                useExternalPurchaseCustomLinks:useExternalPurchaseCustomLinks
-                           enableExternalPurchasesInSimulator:enableExternalPurchasesInSimulator];
+                           enableExternalPurchasesInSimulator:enableExternalPurchasesInSimulator
+                                                   iamEnabled:iamEnabled
+                                          keychainAccessGroup:keychainAccessGroup.mappingNSNullToNil];
     purchases.delegate = self;
+
+    // Set here rather than lazily so errors from the SDK's first silent login aren't missed.
+    if (iamEnabled) {
+        [self setUpAuthenticationListener];
+    }
 }
 
 RCT_EXPORT_METHOD(setAllowSharingStoreAccount:(BOOL)allowSharingStoreAccount) {
@@ -601,6 +614,20 @@ RCT_REMAP_METHOD(isConfigured,
     resolve(@(RCPurchases.isConfigured));
 }
 
+#pragma mark IAM Authentication
+RCT_EXPORT_METHOD(logInWithIdentity:(NSDictionary *)identity
+                  resolve:(RCTPromiseResolveBlock)resolve
+                  reject:(RCTPromiseRejectBlock)reject) {
+    [RCCommonFunctionality logInWithIdentity:identity.mappingNSNullToNil ?: @{}
+                             completionBlock:[self getResponseCompletionBlockWithResolve:resolve reject:reject]];
+}
+
+RCT_REMAP_METHOD(getCurrentAccessToken,
+                 getCurrentAccessTokenWithResolve:(RCTPromiseResolveBlock)resolve
+                 reject:(RCTPromiseRejectBlock)reject) {
+    resolve(RCCommonFunctionality.currentAccessToken);
+}
+
 RCT_EXPORT_METHOD(setLogHandler) {
     [RCCommonFunctionality setLogHanderOnLogReceived:^(NSDictionary<NSString *,NSString *> * _Nonnull logDetails) {
         [self sendEventWithName:RNPurchasesLogHandlerEvent body:logDetails];
@@ -768,6 +795,16 @@ readyForPromotedProduct:(RCStoreProduct *)product
 
 #pragma mark -
 #pragma mark Helper Methods
+
+- (void)setUpAuthenticationListener {
+    __weak typeof(self) weakSelf = self;
+    [RCCommonFunctionality setAuthenticationListenerWithOnError:^(RCErrorContainer * _Nonnull error) {
+        [weakSelf sendEventWithName:RNPurchasesAuthenticationErrorEvent body:error.info];
+    } onAccessTokenUpdated:^(NSString * _Nullable newAccessToken) {
+        [weakSelf sendEventWithName:RNPurchasesAccessTokenUpdatedEvent
+                               body:@{@"accessToken": newAccessToken ?: [NSNull null]}];
+    }];
+}
 
 - (void)rejectPromiseWithBlock:(RCTPromiseRejectBlock)reject error:(RCErrorContainer *)error {
     // React Native forwards only the NSError's userInfo to the JS layer, never the error

@@ -779,6 +779,8 @@ NativeModules.RNPurchases = {
   getCustomerInfo: jest.fn(),
   logIn: jest.fn(),
   logOut: jest.fn(),
+  logInWithIdentity: jest.fn(),
+  getCurrentAccessToken: jest.fn(),
   syncPurchases: jest.fn(),
   syncAmazonPurchase: jest.fn(),
   syncObserverModeAmazonPurchase: jest.fn(),

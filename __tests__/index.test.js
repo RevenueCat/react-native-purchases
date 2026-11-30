@@ -962,6 +962,119 @@ describe("Purchases", () => {
     });
   });
 
+  describe("IAM authentication", () => {
+    const identity = {source: "google", token: "id-token"};
+
+    it("exports IDENTITY_SOURCE as a runtime value", () => {
+      const {IDENTITY_SOURCE} = require("../dist/index");
+      expect(IDENTITY_SOURCE.SIGN_IN_WITH_APPLE).toEqual("apple");
+      expect(Purchases.IDENTITY_SOURCE).toBe(IDENTITY_SOURCE);
+    });
+
+    it("logInWithIdentity passes the identity to the native module and returns the customer info", async () => {
+      NativeModules.RNPurchases.logInWithIdentity.mockResolvedValueOnce(customerInfoStub);
+
+      const customerInfo = await Purchases.logInWithIdentity(identity);
+
+      expect(NativeModules.RNPurchases.logInWithIdentity).toBeCalledWith(identity);
+      expect(customerInfo).toEqual(customerInfoStub);
+    });
+
+    it("logInWithIdentity rejects a missing identity", async () => {
+      await expect(Purchases.logInWithIdentity(null)).rejects.toThrow("identity needs to be an object");
+      expect(NativeModules.RNPurchases.logInWithIdentity).toBeCalledTimes(0);
+    });
+
+    it("logInWithIdentity normalizes native rejections", async () => {
+      const nativeError = new Error("Unsupported identity source 'nope'.");
+      nativeError.code = "12";
+      nativeError.userInfo = {code: 12, readableErrorCode: "UNSUPPORTED_ERROR", message: nativeError.message};
+      NativeModules.RNPurchases.logInWithIdentity.mockRejectedValueOnce(nativeError);
+
+      await expect(Purchases.logInWithIdentity(identity)).rejects.toMatchObject({
+        code: "12",
+        readableErrorCode: "UNSUPPORTED_ERROR",
+      });
+    });
+
+    it("getCurrentAccessToken returns the native token", async () => {
+      NativeModules.RNPurchases.getCurrentAccessToken.mockResolvedValueOnce("access-token");
+      expect(await Purchases.getCurrentAccessToken()).toEqual("access-token");
+    });
+
+    it("getCurrentAccessToken returns null when there's no token", async () => {
+      NativeModules.RNPurchases.getCurrentAccessToken.mockResolvedValueOnce(undefined);
+      expect(await Purchases.getCurrentAccessToken()).toBeNull();
+    });
+
+    it("authentication error listeners receive normalized errors", () => {
+      const listener = jest.fn();
+      Purchases.addAuthenticationErrorListener(listener);
+
+      nativeEmitter.emit("Purchases-AuthenticationError", {
+        code: 39,
+        message: "The token is invalid.",
+        readableErrorCode: "INVALID_CREDENTIALS_ERROR",
+        underlyingErrorMessage: "",
+      });
+
+      expect(listener).toHaveBeenCalledWith(expect.objectContaining({
+        code: "39",
+        message: "The token is invalid.",
+        readableErrorCode: "INVALID_CREDENTIALS_ERROR",
+        userCancelled: false,
+      }));
+      expect(Purchases.removeAuthenticationErrorListener(listener)).toBe(true);
+    });
+
+    it("removing an authentication error listener only removes that listener", () => {
+      const removed = jest.fn();
+      const kept = jest.fn();
+      Purchases.addAuthenticationErrorListener(removed);
+      Purchases.addAuthenticationErrorListener(kept);
+      expect(Purchases.removeAuthenticationErrorListener(removed)).toBe(true);
+      expect(Purchases.removeAuthenticationErrorListener(removed)).toBe(false);
+
+      nativeEmitter.emit("Purchases-AuthenticationError", {code: 39, message: "m"});
+
+      expect(removed).toHaveBeenCalledTimes(0);
+      expect(kept).toHaveBeenCalledTimes(1);
+      expect(Purchases.removeAuthenticationErrorListener(kept)).toBe(true);
+    });
+
+    it("access token listeners receive new and cleared tokens", () => {
+      const listener = jest.fn();
+      Purchases.addAccessTokenUpdatedListener(listener);
+
+      nativeEmitter.emit("Purchases-AccessTokenUpdated", {accessToken: "new-token"});
+      nativeEmitter.emit("Purchases-AccessTokenUpdated", {accessToken: null});
+
+      expect(listener).toHaveBeenNthCalledWith(1, "new-token");
+      expect(listener).toHaveBeenNthCalledWith(2, null);
+      expect(Purchases.removeAccessTokenUpdatedListener(listener)).toBe(true);
+    });
+
+    it("removing an access token listener only removes that listener", () => {
+      const removed = jest.fn();
+      const kept = jest.fn();
+      Purchases.addAccessTokenUpdatedListener(removed);
+      Purchases.addAccessTokenUpdatedListener(kept);
+      expect(Purchases.removeAccessTokenUpdatedListener(removed)).toBe(true);
+      expect(Purchases.removeAccessTokenUpdatedListener(removed)).toBe(false);
+
+      nativeEmitter.emit("Purchases-AccessTokenUpdated", {accessToken: "new-token"});
+
+      expect(removed).toHaveBeenCalledTimes(0);
+      expect(kept).toHaveBeenCalledWith("new-token");
+      expect(Purchases.removeAccessTokenUpdatedListener(kept)).toBe(true);
+    });
+
+    it("adding a non-function listener throws", () => {
+      expect(() => Purchases.addAuthenticationErrorListener("nope")).toThrow();
+      expect(() => Purchases.addAccessTokenUpdatedListener("nope")).toThrow();
+    });
+  });
+
   it("setDebugLogsEnabled works", () => {
     Purchases.setDebugLogsEnabled(true)
 
@@ -1061,14 +1174,14 @@ describe("Purchases", () => {
 
   it("configure passes undefined appUserID to native when none is given", async () => {
     Purchases.configure({apiKey: "key"});
-    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledWith("key", undefined, "REVENUECAT", undefined, "DEFAULT", false, undefined, undefined, true, undefined, false, false, true, undefined, false, true, undefined);
+    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledWith("key", undefined, "REVENUECAT", undefined, "DEFAULT", false, undefined, undefined, true, undefined, false, false, true, undefined, false, true, undefined, false, undefined);
   })
 
   it("configure works", async () => {
     const defaultVerificationMode = undefined
 
     Purchases.configure({apiKey: "key", appUserID: "user"});
-    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledWith("key", "user", "REVENUECAT", undefined, "DEFAULT", false, undefined, undefined, true, defaultVerificationMode, false, false, true, undefined, false, true, undefined);
+    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledWith("key", "user", "REVENUECAT", undefined, "DEFAULT", false, undefined, undefined, true, defaultVerificationMode, false, false, true, undefined, false, true, undefined, false, undefined);
 
     Purchases.configure({
       apiKey: "key",
@@ -1079,7 +1192,7 @@ describe("Purchases", () => {
       },
       storeKitVersion: STOREKIT_VERSION.DEFAULT,
     });
-    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledWith("key", "user", "MY_APP", undefined, "STOREKIT_1", false, undefined, undefined, true, defaultVerificationMode, false, false, true, undefined, false, true, undefined);
+    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledWith("key", "user", "MY_APP", undefined, "STOREKIT_1", false, undefined, undefined, true, defaultVerificationMode, false, false, true, undefined, false, true, undefined, false, undefined);
 
     Purchases.configure({
       apiKey: "key",
@@ -1088,7 +1201,7 @@ describe("Purchases", () => {
       userDefaultsSuiteName: "suite name",
       storeKitVersion: STOREKIT_VERSION.DEFAULT,
     });
-    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledWith("key", "user", "REVENUECAT", "suite name", "DEFAULT", false, undefined, undefined, true, defaultVerificationMode, false, false, true, undefined, false, true, undefined);
+    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledWith("key", "user", "REVENUECAT", "suite name", "DEFAULT", false, undefined, undefined, true, defaultVerificationMode, false, false, true, undefined, false, true, undefined, false, undefined);
 
     Purchases.configure({
       apiKey: "key",
@@ -1102,7 +1215,7 @@ describe("Purchases", () => {
         Purchases.ENTITLEMENT_VERIFICATION_MODE.INFORMATIONAL,
       pendingTransactionsForPrepaidPlansEnabled: true,
     });
-    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledWith("key", "user", "REVENUECAT", "suite name", "DEFAULT", true, undefined, undefined, true, Purchases.ENTITLEMENT_VERIFICATION_MODE.INFORMATIONAL, true, false, true, undefined, false, true, undefined);
+    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledWith("key", "user", "REVENUECAT", "suite name", "DEFAULT", true, undefined, undefined, true, Purchases.ENTITLEMENT_VERIFICATION_MODE.INFORMATIONAL, true, false, true, undefined, false, true, undefined, false, undefined);
 
     Purchases.configure({
       apiKey: "key",
@@ -1114,7 +1227,7 @@ describe("Purchases", () => {
       shouldShowInAppMessagesAutomatically: false,
       diagnosticsEnabled: true,
     });
-    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledWith("key", "user", "REVENUECAT", "suite name", "DEFAULT", true, undefined, undefined, false, defaultVerificationMode, false, true, true, undefined, false, true, undefined);
+    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledWith("key", "user", "REVENUECAT", "suite name", "DEFAULT", true, undefined, undefined, false, defaultVerificationMode, false, true, true, undefined, false, true, undefined, false, undefined);
 
     Purchases.configure({
       apiKey: "key",
@@ -1127,7 +1240,7 @@ describe("Purchases", () => {
       diagnosticsEnabled: true,
       automaticDeviceIdentifierCollectionEnabled: false,
     });
-    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledWith("key", "user", "REVENUECAT", "suite name", "DEFAULT", true, undefined, undefined, false, defaultVerificationMode, false, true, false, undefined, false, true, undefined);
+    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledWith("key", "user", "REVENUECAT", "suite name", "DEFAULT", true, undefined, undefined, false, defaultVerificationMode, false, true, false, undefined, false, true, undefined, false, undefined);
 
     Purchases.configure({
       apiKey: "key",
@@ -1141,7 +1254,7 @@ describe("Purchases", () => {
       automaticDeviceIdentifierCollectionEnabled: false,
       preferredUILocaleOverride: "es_ES",
     });
-    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledWith("key", "user", "REVENUECAT", "suite name", "DEFAULT", true, undefined, undefined, false, defaultVerificationMode, false, true, false, "es_ES", false, true, undefined);
+    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledWith("key", "user", "REVENUECAT", "suite name", "DEFAULT", true, undefined, undefined, false, defaultVerificationMode, false, true, false, "es_ES", false, true, undefined, false, undefined);
 
     Purchases.configure({
       apiKey: "key",
@@ -1149,7 +1262,7 @@ describe("Purchases", () => {
       useExternalPurchaseCustomLinks: true,
       enableExternalPurchasesInSimulator: false,
     });
-    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledWith("key", "user", "REVENUECAT", undefined, "DEFAULT", false, undefined, undefined, true, defaultVerificationMode, false, false, true, undefined, true, false, undefined);
+    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledWith("key", "user", "REVENUECAT", undefined, "DEFAULT", false, undefined, undefined, true, defaultVerificationMode, false, false, true, undefined, true, false, undefined, false, undefined);
 
     Purchases.configure({
       apiKey: "key",
@@ -1157,7 +1270,7 @@ describe("Purchases", () => {
       entitlementVerificationMode:
         Purchases.ENTITLEMENT_VERIFICATION_MODE.DISABLED,
     });
-    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledWith("key", "user", "REVENUECAT", undefined, "DEFAULT", false, undefined, undefined, true, Purchases.ENTITLEMENT_VERIFICATION_MODE.DISABLED, false, false, true, undefined, false, true, undefined);
+    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledWith("key", "user", "REVENUECAT", undefined, "DEFAULT", false, undefined, undefined, true, Purchases.ENTITLEMENT_VERIFICATION_MODE.DISABLED, false, false, true, undefined, false, true, undefined, false, undefined);
 
     const warnSpy = jest.spyOn(console, "warn").mockImplementation(() => {});
     Purchases.configure({
@@ -1167,11 +1280,19 @@ describe("Purchases", () => {
         forceAllowTestStoreInReleaseBuilds: true,
       },
     });
-    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledWith("key", "user", "REVENUECAT", undefined, "DEFAULT", false, undefined, undefined, true, defaultVerificationMode, false, false, true, undefined, false, true, {forceAllowTestStoreInReleaseBuilds: true});
+    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledWith("key", "user", "REVENUECAT", undefined, "DEFAULT", false, undefined, undefined, true, defaultVerificationMode, false, false, true, undefined, false, true, {forceAllowTestStoreInReleaseBuilds: true}, false, undefined);
     expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining("forceAllowTestStoreInReleaseBuilds"));
     warnSpy.mockRestore();
 
-    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledTimes(10);
+    Purchases.configure({
+      apiKey: "key",
+      appUserID: "user",
+      iamEnabled: true,
+      keychainAccessGroup: "group.com.example",
+    });
+    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledWith("key", "user", "REVENUECAT", undefined, "DEFAULT", false, undefined, undefined, true, defaultVerificationMode, false, false, true, undefined, false, true, undefined, true, "group.com.example");
+
+    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledTimes(11);
   })
 
   it("configure passes Galaxy store and billing mode through", async () => {
@@ -1183,7 +1304,7 @@ describe("Purchases", () => {
       store: "GALAXY",
       galaxyBillingMode: "PRODUCTION",
     });
-    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledWith("key", "user", "REVENUECAT", undefined, "DEFAULT", false, "GALAXY", "PRODUCTION", true, defaultVerificationMode, false, false, true, undefined, false, true, undefined);
+    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledWith("key", "user", "REVENUECAT", undefined, "DEFAULT", false, "GALAXY", "PRODUCTION", true, defaultVerificationMode, false, false, true, undefined, false, true, undefined, false, undefined);
 
     Purchases.configure({
       apiKey: "key",
@@ -1191,7 +1312,7 @@ describe("Purchases", () => {
       store: "GALAXY",
       galaxyBillingMode: "TEST",
     });
-    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledWith("key", "user", "REVENUECAT", undefined, "DEFAULT", false, "GALAXY", "TEST", true, defaultVerificationMode, false, false, true, undefined, false, true, undefined);
+    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledWith("key", "user", "REVENUECAT", undefined, "DEFAULT", false, "GALAXY", "TEST", true, defaultVerificationMode, false, false, true, undefined, false, true, undefined, false, undefined);
 
     Purchases.configure({
       apiKey: "key",
@@ -1199,7 +1320,7 @@ describe("Purchases", () => {
       store: "GALAXY",
       galaxyBillingMode: "ALWAYS_FAIL",
     });
-    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledWith("key", "user", "REVENUECAT", undefined, "DEFAULT", false, "GALAXY", "ALWAYS_FAIL", true, defaultVerificationMode, false, false, true, undefined, false, true, undefined);
+    expect(NativeModules.RNPurchases.setupPurchases).toBeCalledWith("key", "user", "REVENUECAT", undefined, "DEFAULT", false, "GALAXY", "ALWAYS_FAIL", true, defaultVerificationMode, false, false, true, undefined, false, true, undefined, false, undefined);
 
     expect(NativeModules.RNPurchases.setupPurchases).toBeCalledTimes(3);
   })
@@ -1679,6 +1800,10 @@ describe("Purchases", () => {
       "parseAsWebPurchaseRedemption",
       "removeTrackedEventListener",
       "removeDebugEventListener",
+      "addAuthenticationErrorListener",
+      "removeAuthenticationErrorListener",
+      "addAccessTokenUpdatedListener",
+      "removeAccessTokenUpdatedListener",
     ];
     const functionsThatRequireAndroidAndInstance = [
       "syncAmazonPurchase",

@@ -46,6 +46,11 @@ import {
   StoreProductChangeInfo,
   BILLING_PLAN_TYPE,
   normalizePurchasesError,
+  PurchasesError,
+  IDENTITY_SOURCE,
+  IdentityCredential,
+  AuthenticationErrorListener,
+  AccessTokenUpdatedListener,
 } from "@revenuecat/purchases-typescript-internal";
 
 /**
@@ -71,6 +76,7 @@ export {
   LOG_LEVEL,
   STOREKIT_VERSION,
   WebPurchaseRedemptionResultType,
+  IDENTITY_SOURCE,
 } from "@revenuecat/purchases-typescript-internal";
 export type {
   PurchasesAreCompletedBy,
@@ -83,6 +89,9 @@ export type {
   WebPurchaseRedemption,
   WebPurchaseRedemptionResult,
   DangerousSettings,
+  IdentityCredential,
+  AuthenticationErrorListener,
+  AccessTokenUpdatedListener,
 } from "@revenuecat/purchases-typescript-internal";
 
 import { Platform } from "react-native";
@@ -140,6 +149,9 @@ let shouldPurchasePromoProductListeners: ShouldPurchasePromoProductListener[] =
   [];
 
 let customLogHandler: LogHandler;
+
+let authenticationErrorListeners: AuthenticationErrorListener[] = [];
+let accessTokenUpdatedListeners: AccessTokenUpdatedListener[] = [];
 
 /**
  * Represents a tracked feature event from RevenueCatUI.
@@ -454,6 +466,23 @@ eventEmitter?.addListener(
 );
 
 eventEmitter?.addListener(
+  "Purchases-AuthenticationError",
+  (event: unknown) => {
+    // Same shape as a rejected promise's error.
+    const error = normalizePurchasesError({ userInfo: event }) as PurchasesError;
+    authenticationErrorListeners.forEach((listener) => listener(error));
+  }
+);
+
+eventEmitter?.addListener(
+  "Purchases-AccessTokenUpdated",
+  (event: unknown) => {
+    const { accessToken } = event as { accessToken: string | null };
+    accessTokenUpdatedListeners.forEach((listener) => listener(accessToken ?? null));
+  }
+);
+
+eventEmitter?.addListener(
   "Purchases-TrackedEvent",
   (event: unknown) => {
     const eventDictionary = event as Record<string, unknown>;
@@ -591,6 +620,14 @@ export default class Purchases {
    * @readonly
    * @enum {string}
    */
+  /**
+   * The identity providers accepted by {@link Purchases.logInWithIdentity}.
+   * @experimental This API is experimental and may be changed or removed in a future release.
+   * @readonly
+   * @enum {string}
+   */
+  public static IDENTITY_SOURCE = IDENTITY_SOURCE;
+
   public static PURCHASES_ARE_COMPLETED_BY_TYPE =
     PURCHASES_ARE_COMPLETED_BY_TYPE;
 
@@ -616,6 +653,8 @@ export default class Purchases {
    * @param {boolean} [useExternalPurchaseCustomLinks=false] Experimental. An optional boolean. iOS-only. Set this to true to make web purchase buttons that open in the external browser go through Apple's external purchase custom link flow.
    * @param {boolean} [enableExternalPurchasesInSimulator=true] Experimental. An optional boolean. iOS-only. Set this to false to make the simulator behave as a device does for a customer who is not eligible for external purchases.
    * @param {DangerousSettings} [dangerousSettings] An optional object with settings that turn off safeguards of the SDK. Set forceAllowTestStoreInReleaseBuilds to true to allow a Test Store API key in a release build. Only do this for builds that never reach the stores, such as internal builds compiled in release mode.
+   * @param {boolean} [iamEnabled=false] Experimental. An optional boolean. Set this to true to use token-based (IAM) user sessions. Required for {@link Purchases.logInWithIdentity}.
+   * @param {String?} [keychainAccessGroup] Experimental. An optional string. iOS-only. The keychain access group IAM tokens are stored in, to share them with app extensions. Ignored unless iamEnabled is true.
    *
    * @warning If you use purchasesAreCompletedBy=PurchasesAreCompletedByMyApp, you must also provide a value for storeKitVersion.
    */
@@ -636,6 +675,8 @@ export default class Purchases {
     useExternalPurchaseCustomLinks = false,
     enableExternalPurchasesInSimulator = true,
     dangerousSettings,
+    iamEnabled = false,
+    keychainAccessGroup,
     } = configuration;
     const {
       store,
@@ -738,6 +779,8 @@ export default class Purchases {
       useExternalPurchaseCustomLinks,
       enableExternalPurchasesInSimulator,
       dangerousSettings,
+      iamEnabled,
+      keychainAccessGroup,
     );
   }
 
@@ -1147,6 +1190,89 @@ export default class Purchases {
   public static async logOut(): Promise<CustomerInfo> {
     await throwIfNotConfigured();
     return RNPurchases.logOut();
+  }
+
+  /**
+   * Logs in through IAM with an identity from an external provider. If the current user isn't anonymous, the two
+   * identities are linked. Requires configuring with `iamEnabled: true`.
+   * @experimental This API is experimental and may be changed or removed in a future release.
+   * @param {IdentityCredential} identity The provider and the raw ID token it returned.
+   * @returns {Promise<CustomerInfo>} A promise of the new user's customer info. The promise will be rejected if
+   * configure has not been called yet or if there's an issue logging in.
+   */
+  public static async logInWithIdentity(identity: IdentityCredential): Promise<CustomerInfo> {
+    await throwIfNotConfigured();
+    if (typeof identity !== "object" || identity === null) {
+      throw new Error("identity needs to be an object");
+    }
+    return RNPurchases.logInWithIdentity(identity);
+  }
+
+  /**
+   * The current user's IAM access token, which can be used to call the RevenueCat backend on their behalf.
+   * @experimental This API is experimental and may be changed or removed in a future release.
+   * @returns {Promise<string | null>} The access token, or null if there isn't one. The promise will be rejected if
+   * configure has not been called yet.
+   */
+  public static async getCurrentAccessToken(): Promise<string | null> {
+    await throwIfNotConfigured();
+    const accessToken = await RNPurchases.getCurrentAccessToken();
+    return accessToken ?? null;
+  }
+
+  /**
+   * Adds a listener for IAM authentication errors that no explicit call reports, such as a failed token refresh.
+   * After one, treat every access token received so far as invalid; this usually means calling
+   * {@link Purchases.logInWithIdentity} with a fresh identity.
+   * @experimental This API is experimental and may be changed or removed in a future release.
+   * @param {AuthenticationErrorListener} listener Called with the error
+   */
+  public static addAuthenticationErrorListener(listener: AuthenticationErrorListener): void {
+    if (typeof listener !== "function") {
+      throw new Error("addAuthenticationErrorListener needs a function");
+    }
+    authenticationErrorListeners.push(listener);
+  }
+
+  /**
+   * Removes a listener added with {@link Purchases.addAuthenticationErrorListener}.
+   * @experimental This API is experimental and may be changed or removed in a future release.
+   * @param {AuthenticationErrorListener} listenerToRemove The listener to remove
+   * @returns {boolean} True if listener was removed, false otherwise
+   */
+  public static removeAuthenticationErrorListener(listenerToRemove: AuthenticationErrorListener): boolean {
+    if (!authenticationErrorListeners.includes(listenerToRemove)) {
+      return false;
+    }
+    authenticationErrorListeners = authenticationErrorListeners.filter((listener) => listener !== listenerToRemove);
+    return true;
+  }
+
+  /**
+   * Adds a listener for changes to the current user's IAM access token: a new one after login or refresh, or null
+   * once cleared.
+   * @experimental This API is experimental and may be changed or removed in a future release.
+   * @param {AccessTokenUpdatedListener} listener Called with the new access token
+   */
+  public static addAccessTokenUpdatedListener(listener: AccessTokenUpdatedListener): void {
+    if (typeof listener !== "function") {
+      throw new Error("addAccessTokenUpdatedListener needs a function");
+    }
+    accessTokenUpdatedListeners.push(listener);
+  }
+
+  /**
+   * Removes a listener added with {@link Purchases.addAccessTokenUpdatedListener}.
+   * @experimental This API is experimental and may be changed or removed in a future release.
+   * @param {AccessTokenUpdatedListener} listenerToRemove The listener to remove
+   * @returns {boolean} True if listener was removed, false otherwise
+   */
+  public static removeAccessTokenUpdatedListener(listenerToRemove: AccessTokenUpdatedListener): boolean {
+    if (!accessTokenUpdatedListeners.includes(listenerToRemove)) {
+      return false;
+    }
+    accessTokenUpdatedListeners = accessTokenUpdatedListeners.filter((listener) => listener !== listenerToRemove);
+    return true;
   }
 
   /**
