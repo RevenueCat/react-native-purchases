@@ -1,4 +1,5 @@
 import {
+  DEVICE_IDENTIFIER_COLLECTION_MODE,
   ENTITLEMENT_VERIFICATION_MODE,
   IN_APP_MESSAGE_TYPE,
   PurchasesError,
@@ -221,6 +222,8 @@ async function checkConfigure() {
   const shouldShowInAppMessagesAutomatically: boolean = true;
   const diagnosticsEnabled: boolean = true;
   const automaticDeviceIdentifierCollectionEnabled: boolean = true;
+  const deviceIdentifierCollectionMode: DEVICE_IDENTIFIER_COLLECTION_MODE =
+    Purchases.DEVICE_IDENTIFIER_COLLECTION_MODE.FUNCTIONAL;
   const preferredUILocaleOverride: string = "";
   const useExternalPurchaseCustomLinks: boolean = false;
   const enableExternalPurchasesInSimulator: boolean = true;
@@ -322,6 +325,10 @@ async function checkConfigure() {
   });
   Purchases.configure({
     apiKey,
+    deviceIdentifierCollectionMode,
+  });
+  Purchases.configure({
+    apiKey,
     dangerousSettings,
   });
   Purchases.configure({
@@ -404,6 +411,16 @@ async function checkLogLevelEnum(level: LOG_LEVEL) {
     case LOG_LEVEL.INFO:
     case LOG_LEVEL.WARN:
     case LOG_LEVEL.ERROR:
+  }
+}
+
+async function checkDeviceIdentifierCollectionModeEnum(
+  mode: DEVICE_IDENTIFIER_COLLECTION_MODE
+) {
+  switch (mode) {
+    case DEVICE_IDENTIFIER_COLLECTION_MODE.AUTOMATIC:
+    case DEVICE_IDENTIFIER_COLLECTION_MODE.FUNCTIONAL:
+    case DEVICE_IDENTIFIER_COLLECTION_MODE.MANUAL_ONLY:
   }
 }
 

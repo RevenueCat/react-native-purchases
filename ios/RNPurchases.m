@@ -92,13 +92,14 @@ RCT_EXPORT_METHOD(setupPurchases:(NSString *)apiKey
                   entitlementVerificationMode:(nullable NSString *)entitlementVerificationMode
                   pendingTransactionsForPrepaidPlansEnabled:(BOOL)pendingTransactionsForPrepaidPlansEnabled 
                   diagnosticsEnabled:(BOOL)diagnosticsEnabled 
-                  automaticDeviceIdentifierCollectionEnabled:(BOOL)automaticDeviceIdentifierCollectionEnabled
+                  automaticDeviceIdentifierCollectionEnabled:(nullable NSNumber *)automaticDeviceIdentifierCollectionEnabled
                   preferredUILocaleOverride:(nullable NSString *)preferredUILocaleOverride
                   useExternalPurchaseCustomLinks:(BOOL)useExternalPurchaseCustomLinks
                   enableExternalPurchasesInSimulator:(BOOL)enableExternalPurchasesInSimulator
                   dangerousSettings:(nullable NSDictionary *)dangerousSettingsDictionary
                   iamEnabled:(BOOL)iamEnabled
-                  keychainAccessGroup:(nullable NSString *)keychainAccessGroup) {
+                  keychainAccessGroup:(nullable NSString *)keychainAccessGroup
+                  deviceIdentifierCollectionMode:(nullable NSString *)deviceIdentifierCollectionMode) {
     // isEqual:@YES instead of boolValue, which would crash on NSNull.
     BOOL forceAllowTestStoreInReleaseBuilds = [[dangerousSettingsDictionary.mappingNSNullToNil objectForKey:@"forceAllowTestStoreInReleaseBuilds"] isEqual:@YES];
     // YES is RCDangerousSettings' default for autoSyncPurchases, which this initializer requires.
@@ -116,12 +117,13 @@ RCT_EXPORT_METHOD(setupPurchases:(NSString *)apiKey
                          shouldShowInAppMessagesAutomatically:shouldShowInAppMessagesAutomatically
                                              verificationMode:entitlementVerificationMode.mappingNSNullToNil
                                            diagnosticsEnabled:diagnosticsEnabled
-                   automaticDeviceIdentifierCollectionEnabled:automaticDeviceIdentifierCollectionEnabled
+                   automaticDeviceIdentifierCollectionEnabled:automaticDeviceIdentifierCollectionEnabled.mappingNSNullToNil
                                               preferredLocale:preferredUILocaleOverride.mappingNSNullToNil
                                useExternalPurchaseCustomLinks:useExternalPurchaseCustomLinks
                            enableExternalPurchasesInSimulator:enableExternalPurchasesInSimulator
                                                    iamEnabled:iamEnabled
-                                          keychainAccessGroup:keychainAccessGroup.mappingNSNullToNil];
+                                          keychainAccessGroup:keychainAccessGroup.mappingNSNullToNil
+                               deviceIdentifierCollectionMode:deviceIdentifierCollectionMode.mappingNSNullToNil];
     purchases.delegate = self;
 
     // Set here rather than lazily so errors from the SDK's first silent login aren't missed.

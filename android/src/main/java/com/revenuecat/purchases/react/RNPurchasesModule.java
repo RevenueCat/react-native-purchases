@@ -111,13 +111,14 @@ public class RNPurchasesModule extends ReactContextBaseJavaModule implements Upd
                                @Nullable String entitlementVerificationMode,
                                boolean pendingTransactionsForPrepaidPlansEnabled,
                                boolean diagnosticsEnabled,
-                               boolean automaticDeviceIdentifierCollectionEnabled,
+                               @Nullable Boolean automaticDeviceIdentifierCollectionEnabled,
                                @Nullable String preferredUILocaleOverride,
                                boolean useExternalPurchaseCustomLinks,
                                boolean enableExternalPurchasesInSimulator,
                                @Nullable ReadableMap dangerousSettingsMap,
                                boolean iamEnabled,
-                               @Nullable String keychainAccessGroup) {
+                               @Nullable String keychainAccessGroup,
+                               @Nullable String deviceIdentifierCollectionMode) {
         PlatformInfo platformInfo = new PlatformInfo(PLATFORM_NAME, PLUGIN_VERSION);
         Store store = Store.PLAY_STORE;
         if ("GALAXY".equals(storeString)) {
@@ -147,7 +148,8 @@ public class RNPurchasesModule extends ReactContextBaseJavaModule implements Upd
             automaticDeviceIdentifierCollectionEnabled,
             preferredUILocaleOverride,
             galaxyBillingMode,
-            iamEnabled
+            iamEnabled,
+            deviceIdentifierCollectionMode
         );
         Purchases.getSharedInstance().setUpdatedCustomerInfoListener(this);
 

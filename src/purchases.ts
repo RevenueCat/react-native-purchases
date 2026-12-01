@@ -30,6 +30,7 @@ import {
   LogInResult,
   IN_APP_MESSAGE_TYPE,
   ENTITLEMENT_VERIFICATION_MODE,
+  DEVICE_IDENTIFIER_COLLECTION_MODE,
   VERIFICATION_RESULT,
   STOREKIT_VERSION,
   PurchasesStoreTransaction,
@@ -75,6 +76,7 @@ export {
   REFUND_REQUEST_STATUS,
   LOG_LEVEL,
   STOREKIT_VERSION,
+  DEVICE_IDENTIFIER_COLLECTION_MODE,
   WebPurchaseRedemptionResultType,
   IDENTITY_SOURCE,
 } from "@revenuecat/purchases-typescript-internal";
@@ -602,6 +604,13 @@ export default class Purchases {
   public static ENTITLEMENT_VERIFICATION_MODE = ENTITLEMENT_VERIFICATION_MODE;
 
   /**
+   * Enum of device identifier collection modes.
+   * @readonly
+   * @enum {string}
+   */
+  public static DEVICE_IDENTIFIER_COLLECTION_MODE = DEVICE_IDENTIFIER_COLLECTION_MODE;
+
+  /**
    * The result of the verification process.
    * @readonly
    * @enum {string}
@@ -648,7 +657,8 @@ export default class Purchases {
    * Default is null, which will make the SDK use standardUserDefaults.
    * @param {boolean} [pendingTransactionsForPrepaidPlansEnabled=false] An optional boolean. Android-only. Set this to true to enable pending transactions for prepaid subscriptions in Google Play.
    * @param {boolean} [diagnosticsEnabled=false] An optional boolean. Set this to true to enable SDK diagnostics.
-   * @param {boolean} [automaticDeviceIdentifierCollectionEnabled=true] An optional boolean. Set this to true to allow the collection of identifiers when setting the identifier for an attribution network.
+   * @param {boolean} [automaticDeviceIdentifierCollectionEnabled] Deprecated, use deviceIdentifierCollectionMode. An optional boolean. Set this to true to allow the collection of identifiers when setting the identifier for an attribution network. If not set, the native SDK's default is used.
+   * @param {DEVICE_IDENTIFIER_COLLECTION_MODE} [deviceIdentifierCollectionMode] Which device identifiers the SDK collects and sends on its own. Takes precedence over automaticDeviceIdentifierCollectionEnabled. If not set, the native SDK's default is used (DEVICE_IDENTIFIER_COLLECTION_MODE.AUTOMATIC).
    * @param {String?} [preferredUILocaleOverride] An optional string. Set this to the preferred UI locale to use for RevenueCat UI components.
    * @param {boolean} [useExternalPurchaseCustomLinks=false] Experimental. An optional boolean. iOS-only. Set this to true to make web purchase buttons that open in the external browser go through Apple's external purchase custom link flow.
    * @param {boolean} [enableExternalPurchasesInSimulator=true] Experimental. An optional boolean. iOS-only. Set this to false to make the simulator behave as a device does for a customer who is not eligible for external purchases.
@@ -670,7 +680,8 @@ export default class Purchases {
     entitlementVerificationMode,
     pendingTransactionsForPrepaidPlansEnabled = false,
     diagnosticsEnabled = false,
-    automaticDeviceIdentifierCollectionEnabled = true,
+    automaticDeviceIdentifierCollectionEnabled,
+    deviceIdentifierCollectionMode,
     preferredUILocaleOverride,
     useExternalPurchaseCustomLinks = false,
     enableExternalPurchasesInSimulator = true,
@@ -781,6 +792,7 @@ export default class Purchases {
       dangerousSettings,
       iamEnabled,
       keychainAccessGroup,
+      deviceIdentifierCollectionMode,
     );
   }
 
