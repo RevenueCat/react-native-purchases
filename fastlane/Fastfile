@@ -117,30 +117,26 @@ desc "Creates GitHub release and publishes react-native-purchases, react-native-
 lane :release do |options|
   version_number = current_version_number
   is_prerelease = prerelease?
-  is_hotfix = !is_prerelease ? hotfix?(package_name) : false
-
-  if is_hotfix
-    UI.important("ℹ️  Hotfix detected, publishing to hotfix tag")
+  args = ['npm', 'publish']
+  if is_prerelease
+    args.push('--tag', 'next')
+  elsif hotfix?(package_name)
+    tag = version_number.start_with?('10.') ? 'hotfix-10' : 'hotfix'
+    UI.important("ℹ️  Hotfix detected, publishing to #{tag} tag")
+    args.push('--tag', tag)
   end
-
-  args = [
-    'npm',
-    'publish',
-    is_prerelease ? '--tag next' : nil,
-    is_hotfix ? '--tag hotfix' : nil,
-  ].compact
 
   Dir.chdir(get_root_folder) do
-    sh(args)
+    sh(*args)
   end
   Dir.chdir(File.expand_path('react-native-purchases-ui', get_root_folder)) do
-      sh(args)
+    sh(*args)
   end
   Dir.chdir(File.expand_path('react-native-purchases-store-galaxy', get_root_folder)) do
-      sh(args)
+    sh(*args)
   end
   Dir.chdir(File.expand_path('react-native-purchases-admob', get_root_folder)) do
-      sh(args)
+    sh(*args)
   end
   github_release(version: version_number)
 end
