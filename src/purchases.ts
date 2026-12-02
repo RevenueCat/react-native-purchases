@@ -650,7 +650,7 @@ export default class Purchases {
    * @param {String?} appUserID An optional unique id for identifying the user. Needs to be a string.
    * @param {PurchasesAreCompletedBy} [purchasesAreCompletedBy=PURCHASES_ARE_COMPLETED_BY_TYPE.REVENUECAT] Set this to an instance of PurchasesAreCompletedByMyApp if you have your own IAP implementation and want to use only RevenueCat's backend. Default is PURCHASES_ARE_COMPLETED_BY_TYPE.REVENUECAT.
    * @param {STOREKIT_VERSION} [storeKitVersion=DEFAULT] iOS-only. Defaults to STOREKIT_2. StoreKit 2 is only available on iOS 16+. StoreKit 1 will be used for previous iOS versions regardless of this setting.
-   * @param {ENTITLEMENT_VERIFICATION_MODE} [entitlementVerificationMode] Sets the entitlement verifciation mode to use. If not set, the native SDK's default is used (ENTITLEMENT_VERIFICATION_MODE.INFORMATIONAL). For more details, check https://rev.cat/trusted-entitlements
+   * @param {ENTITLEMENT_VERIFICATION_MODE} [entitlementVerificationMode] Sets the entitlement verification mode to use. If not set, the native SDK's default is used (ENTITLEMENT_VERIFICATION_MODE.INFORMATIONAL). For more details, check https://rev.cat/trusted-entitlements
    * @param {boolean} [useAmazon=false] An optional boolean. Android-only. Set this to true to enable Amazon on compatible devices.
    * @param {String?} userDefaultsSuiteName An optional string. iOS-only, will be ignored for Android.
    * Set this if you would like the RevenueCat SDK to store its preferences in a different NSUserDefaults suite, otherwise it will use standardUserDefaults.
@@ -909,7 +909,7 @@ export default class Purchases {
   /**
    * Retrieves a current offering for a placement identifier, use this to access offerings defined by targeting
    * placements configured in the RevenueCat dashboard.
-   * @param {String} placementIdentifier The placement identifier to fetch a current offeringn for
+   * @param {String} placementIdentifier The placement identifier to fetch a current offering for
    * @returns {Promise<PurchasesOffering | null>} Promise of an optional offering. The promise will be rejected if configure
    * has not been called yet.
    */
@@ -1496,7 +1496,7 @@ export default class Purchases {
    * @warning You need to finish the transaction yourself after calling this method.
    *
    * @param {string} productID Product ID that was just purchased
-   * @returns {Promise<PurchasesStoreTransaction>} If there was a transacton found and handled for the provided product ID.
+   * @returns {Promise<PurchasesStoreTransaction>} If there was a transaction found and handled for the provided product ID.
    */
   public static async recordPurchase(
     productID: string
@@ -1578,7 +1578,7 @@ export default class Purchases {
 
   /**
    * iOS only. Use this function to retrieve the eligible `PurchasesWinBackOffer`s that a subscriber
-   * is eligible for for a given `PurchasesProduct`.
+   * is eligible for a given `PurchasesProduct`.
    *
    * @param product The `PurchasesStoreProduct` the user intends to purchase.
    * @returns { Promise<[PurchasesWinBackOffer]> } Returns an array of win-back offers that the subscriber is eligible for.
@@ -1600,7 +1600,7 @@ export default class Purchases {
 
   /**
    * iOS only. Use this function to retrieve the eligible `PurchasesWinBackOffer`s that a subscriber
-   * is eligible for for a given `PurchasesPackage`.
+   * is eligible for a given `PurchasesPackage`.
    *
    * @param aPackage The `PurchasesPackage` the user intends to purchase.
    * @returns { Promise<[PurchasesWinBackOffer]> } Returns an array of win-back offers that the subscriber is eligible for.
