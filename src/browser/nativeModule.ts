@@ -11,7 +11,7 @@ import { purchaseSimulatedPackage } from './simulatedstore/purchaseSimulatedPack
 import type { RewardedAdTrackingMetadata, SyncAmazonPurchaseOptions } from '../purchases';
 
 
-const packageVersion = '11.1.0';
+const packageVersion = '12.1.0';
 
 /**
  * Browser implementation of the native module. This will be used in the browser and Expo Go.
@@ -30,11 +30,14 @@ export const browserNativeModuleRNPurchases = {
     _entitlementVerificationMode: string | null,
     _pendingTransactionsForPrepaidPlansEnabled: boolean,
     _diagnosticsEnabled: boolean,
-    _automaticDeviceIdentifierCollectionEnabled: boolean,
+    _automaticDeviceIdentifierCollectionEnabled: boolean | undefined,
     _preferredUILocaleOverride: string | null,
     _useExternalPurchaseCustomLinks: boolean,
     _enableExternalPurchasesInSimulator: boolean,
-    _dangerousSettings: DangerousSettings | undefined
+    _dangerousSettings: DangerousSettings | undefined,
+    _iamEnabled: boolean,
+    _keychainAccessGroup: string | null,
+    _deviceIdentifierCollectionMode: string | undefined
   ) => {
     try {
       // Make sure that when running in Expo Go or Rork sandbox a web-compatible API key is used, because the underlying purchases-js error message isn't super clear when a non-compatible API key type is used in this case
@@ -124,6 +127,12 @@ export const browserNativeModuleRNPurchases = {
     ensurePurchasesConfigured();
     const customerInfo = await PurchasesCommon.getInstance().logOut();
     return validateAndTransform(customerInfo, isCustomerInfo, 'CustomerInfo');
+  },
+  logInWithIdentity: async (_identity: unknown) => {
+    methodNotSupportedOnWeb('logInWithIdentity');
+  },
+  getCurrentAccessToken: async () => {
+    methodNotSupportedOnWeb('getCurrentAccessToken');
   },
   syncPurchases: async () => {
     methodNotSupportedOnWeb('syncPurchases');

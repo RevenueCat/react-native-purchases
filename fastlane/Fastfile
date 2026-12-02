@@ -233,6 +233,7 @@ lane :update_hybrid_common do |options|
     new_version_number, ENV["GITHUB_TOKEN"]
   )
 
+  root_folder = get_root_folder
   bump_phc_version(
     repo_name: internal_repo_name,
     files_to_update: files_to_update_phc_version,
@@ -242,13 +243,13 @@ lane :update_hybrid_common do |options|
     automatic_release: options[:automatic_release] || false,
     before_commit: lambda do
       cocoapods_test_podfiles.each do |path|
-        podfile = File.join(get_root_folder, path)
+        podfile = File.join(root_folder, path)
         contents = File.read(podfile)
         updated = contents.sub(/native_ios_version = '[^']+'/, "native_ios_version = '#{native_ios_version}'")
         next if updated == contents
         File.write(podfile, updated)
       end
-      expo_config_path = File.join(get_root_folder, 'examples/purchaseTesterExpo/app.json')
+      expo_config_path = File.join(root_folder, 'examples/purchaseTesterExpo/app.json')
       expo_config = JSON.parse(File.read(expo_config_path))
       build_properties = expo_config.fetch('expo').fetch('plugins').find { |plugin| plugin.is_a?(Array) && plugin.first == 'expo-build-properties' }
       build_properties.last.fetch('ios').fetch('extraPods').each do |pod|

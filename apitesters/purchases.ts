@@ -1,4 +1,5 @@
 import {
+  DEVICE_IDENTIFIER_COLLECTION_MODE,
   ENTITLEMENT_VERIFICATION_MODE,
   IN_APP_MESSAGE_TYPE,
   PurchasesError,
@@ -34,6 +35,10 @@ import {
   WebPurchaseRedemptionResultType,
   SyncPurchasesResult,
   DangerousSettings,
+  IDENTITY_SOURCE,
+  IdentityCredential,
+  AuthenticationErrorListener,
+  AccessTokenUpdatedListener,
 } from "../dist";
 
 import Purchases from "../dist/purchases";
@@ -79,6 +84,17 @@ async function checkUsers(purchases: Purchases) {
 
   const result: LogInResult = await Purchases.logIn(userId);
   const info1: CustomerInfo = await Purchases.logOut();
+
+  const identity: IdentityCredential = { source: IDENTITY_SOURCE.GOOGLE, token: "" };
+  const facebookIdentity: IdentityCredential = {
+    source: Purchases.IDENTITY_SOURCE.FACEBOOK,
+    token: "",
+    email: "",
+  };
+  const identityInfo: CustomerInfo = await Purchases.logInWithIdentity(identity);
+  const facebookInfo: CustomerInfo =
+    await Purchases.logInWithIdentity(facebookIdentity);
+  const accessToken: string | null = await Purchases.getCurrentAccessToken();
   const info2: CustomerInfo = await Purchases.getCustomerInfo();
   const anonymous: boolean = await Purchases.isAnonymous();
 }
@@ -206,6 +222,8 @@ async function checkConfigure() {
   const shouldShowInAppMessagesAutomatically: boolean = true;
   const diagnosticsEnabled: boolean = true;
   const automaticDeviceIdentifierCollectionEnabled: boolean = true;
+  const deviceIdentifierCollectionMode: DEVICE_IDENTIFIER_COLLECTION_MODE =
+    Purchases.DEVICE_IDENTIFIER_COLLECTION_MODE.FUNCTIONAL;
   const preferredUILocaleOverride: string = "";
   const useExternalPurchaseCustomLinks: boolean = false;
   const enableExternalPurchasesInSimulator: boolean = true;
@@ -307,7 +325,17 @@ async function checkConfigure() {
   });
   Purchases.configure({
     apiKey,
+    deviceIdentifierCollectionMode,
+  });
+  Purchases.configure({
+    apiKey,
     dangerousSettings,
+  });
+  Purchases.configure({
+    apiKey,
+    appUserID,
+    iamEnabled: true,
+    keychainAccessGroup: "",
   });
 
   // PurchasesAreCompletedBy == MY_APP
@@ -386,6 +414,16 @@ async function checkLogLevelEnum(level: LOG_LEVEL) {
   }
 }
 
+async function checkDeviceIdentifierCollectionModeEnum(
+  mode: DEVICE_IDENTIFIER_COLLECTION_MODE
+) {
+  switch (mode) {
+    case DEVICE_IDENTIFIER_COLLECTION_MODE.AUTOMATIC:
+    case DEVICE_IDENTIFIER_COLLECTION_MODE.FUNCTIONAL:
+    case DEVICE_IDENTIFIER_COLLECTION_MODE.MANUAL_ONLY:
+  }
+}
+
 async function checkEntitlementVerificationModeEnum(
   mode: ENTITLEMENT_VERIFICATION_MODE
 ) {
@@ -410,6 +448,20 @@ function checkListeners() {
 
   Purchases.addShouldPurchasePromoProductListener(shouldPurchaseListener);
   Purchases.removeShouldPurchasePromoProductListener(shouldPurchaseListener);
+
+  const authenticationErrorListener: AuthenticationErrorListener = (
+    error: PurchasesError
+  ) => {};
+  const accessTokenUpdatedListener: AccessTokenUpdatedListener = (
+    accessToken: string | null
+  ) => {};
+
+  Purchases.addAuthenticationErrorListener(authenticationErrorListener);
+  const removedErrorListener: boolean =
+    Purchases.removeAuthenticationErrorListener(authenticationErrorListener);
+  Purchases.addAccessTokenUpdatedListener(accessTokenUpdatedListener);
+  const removedTokenListener: boolean =
+    Purchases.removeAccessTokenUpdatedListener(accessTokenUpdatedListener);
 }
 
 async function checkBeginRefundRequest(

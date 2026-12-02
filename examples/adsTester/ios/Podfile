@@ -16,8 +16,8 @@ end
 
 target 'adsTester' do
   # Git-sourced dependencies for the internal CocoaPods compatibility check.
-  phc_version = '21.0.0'
-  native_ios_version = '5.103.2'
+  phc_version = '21.3.0'
+  native_ios_version = '5.106.0'
   pod 'RevenueCat', :git => 'https://github.com/RevenueCat/purchases-ios.git', :tag => native_ios_version
   pod 'RevenueCatUI', :git => 'https://github.com/RevenueCat/purchases-ios.git', :tag => native_ios_version
   pod 'PurchasesHybridCommon', :git => 'https://github.com/RevenueCat/purchases-hybrid-common.git', :tag => phc_version
@@ -39,5 +39,15 @@ target 'adsTester' do
       :mac_catalyst_enabled => false,
       # :ccache_enabled => true
     )
+
+    # Xcode 27 rejects old deployment targets on pod resource bundles too.
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |build_config|
+        settings = build_config.build_settings
+        if settings['IPHONEOS_DEPLOYMENT_TARGET'].to_f < min_ios_version_supported.to_f
+          settings['IPHONEOS_DEPLOYMENT_TARGET'] = min_ios_version_supported
+        end
+      end
+    end
   end
 end

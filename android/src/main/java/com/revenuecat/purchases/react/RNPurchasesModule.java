@@ -16,12 +16,14 @@ import com.facebook.react.bridge.ReadableArray;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.bridge.ReadableType;
 import com.facebook.react.bridge.WritableArray;
+import com.facebook.react.bridge.WritableMap;
 import com.facebook.react.modules.core.DeviceEventManagerModule;
 import com.revenuecat.purchases.CustomerInfo;
 import com.revenuecat.purchases.DangerousSettings;
 import com.revenuecat.purchases.Purchases;
 import com.revenuecat.purchases.Store;
 import com.revenuecat.purchases.common.PlatformInfo;
+import com.revenuecat.purchases.hybridcommon.AuthenticationKt;
 import com.revenuecat.purchases.hybridcommon.CommonKt;
 import com.revenuecat.purchases.hybridcommon.ErrorContainer;
 import com.revenuecat.purchases.hybridcommon.OnNullableResult;
@@ -37,6 +39,7 @@ import com.revenuecat.purchases.models.InAppMessageType;
 
 import org.jetbrains.annotations.NotNull;
 
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -51,10 +54,16 @@ public class RNPurchasesModule extends ReactContextBaseJavaModule implements Upd
     private static final String LOG_HANDLER_EVENT = "Purchases-LogHandlerEvent";
     private static final String TRACKED_EVENT = "Purchases-TrackedEvent";
     private static final String DEBUG_EVENT = "Purchases-DebugEvent";
+    private static final String AUTHENTICATION_ERROR_EVENT = "Purchases-AuthenticationError";
+    private static final String ACCESS_TOKEN_UPDATED_EVENT = "Purchases-AccessTokenUpdated";
     public static final String PLATFORM_NAME = "react-native";
-    public static final String PLUGIN_VERSION = "11.1.0";
+    public static final String PLUGIN_VERSION = "12.1.0";
 
     private final ReactApplicationContext reactContext;
+
+    // The instance this module set the authentication listener on, so invalidate() only removes its own.
+    @Nullable
+    private Purchases authenticationListenerOwner;
 
     @SuppressWarnings("WeakerAccess")
     public RNPurchasesModule(ReactApplicationContext reactContext) {
@@ -66,6 +75,12 @@ public class RNPurchasesModule extends ReactContextBaseJavaModule implements Upd
     @Override
     public String getName() {
         return "RNPurchases";
+    }
+
+    @Override
+    public void invalidate() {
+        removeAuthenticationListener();
+        super.invalidate();
     }
 
     public void onCatalystInstanceDestroy() {
@@ -96,11 +111,14 @@ public class RNPurchasesModule extends ReactContextBaseJavaModule implements Upd
                                @Nullable String entitlementVerificationMode,
                                boolean pendingTransactionsForPrepaidPlansEnabled,
                                boolean diagnosticsEnabled,
-                               boolean automaticDeviceIdentifierCollectionEnabled,
+                               @Nullable Boolean automaticDeviceIdentifierCollectionEnabled,
                                @Nullable String preferredUILocaleOverride,
                                boolean useExternalPurchaseCustomLinks,
                                boolean enableExternalPurchasesInSimulator,
-                               @Nullable ReadableMap dangerousSettingsMap) {
+                               @Nullable ReadableMap dangerousSettingsMap,
+                               boolean iamEnabled,
+                               @Nullable String keychainAccessGroup,
+                               @Nullable String deviceIdentifierCollectionMode) {
         PlatformInfo platformInfo = new PlatformInfo(PLATFORM_NAME, PLUGIN_VERSION);
         Store store = Store.PLAY_STORE;
         if ("GALAXY".equals(storeString)) {
@@ -129,9 +147,16 @@ public class RNPurchasesModule extends ReactContextBaseJavaModule implements Upd
             diagnosticsEnabled,
             automaticDeviceIdentifierCollectionEnabled,
             preferredUILocaleOverride,
-            galaxyBillingMode
+            galaxyBillingMode,
+            iamEnabled,
+            deviceIdentifierCollectionMode
         );
         Purchases.getSharedInstance().setUpdatedCustomerInfoListener(this);
+
+        // Set here rather than lazily so errors from the SDK's first silent login aren't missed.
+        if (iamEnabled) {
+            setUpAuthenticationListener();
+        }
     }
 
     @ReactMethod
@@ -306,6 +331,65 @@ public class RNPurchasesModule extends ReactContextBaseJavaModule implements Upd
     public void logIn(String appUserID, final Promise promise) {
         CommonKt.logIn(appUserID, getOnResult(promise));
     }
+
+    // region IAM Authentication
+
+    @ReactMethod
+    public void logInWithIdentity(ReadableMap identity, final Promise promise) {
+        AuthenticationKt.logInWithIdentity(mapWithoutNullValues(identity), getOnResult(promise));
+    }
+
+    @ReactMethod
+    public void getCurrentAccessToken(final Promise promise) {
+        promise.resolve(AuthenticationKt.getCurrentAccessToken());
+    }
+
+    private void setUpAuthenticationListener() {
+        // PHC keeps the listener in a static, so hold the context weakly to not leak it past this host.
+        WeakReference<ReactApplicationContext> contextReference = new WeakReference<>(reactContext);
+        AuthenticationKt.setAuthenticationListener(
+            errorContainer -> {
+                emitEvent(contextReference, AUTHENTICATION_ERROR_EVENT,
+                    convertMapToWriteableMap(errorContainer.getInfo()));
+                return Unit.INSTANCE;
+            },
+            accessToken -> {
+                WritableMap body = Arguments.createMap();
+                body.putString("accessToken", accessToken);
+                emitEvent(contextReference, ACCESS_TOKEN_UPDATED_EVENT, body);
+                return Unit.INSTANCE;
+            }
+        );
+        authenticationListenerOwner = Purchases.getSharedInstance();
+    }
+
+    private static void emitEvent(WeakReference<ReactApplicationContext> contextReference,
+                                  String eventName,
+                                  WritableMap body) {
+        ReactApplicationContext context = contextReference.get();
+        if (context == null || !context.hasActiveReactInstance()) {
+            return;
+        }
+        context.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class).emit(eventName, body);
+    }
+
+    private void removeAuthenticationListener() {
+        Purchases owner = authenticationListenerOwner;
+        authenticationListenerOwner = null;
+        if (owner == null) {
+            return;
+        }
+        try {
+            // A newer host may have configured a new instance already; leave its listener alone.
+            if (Purchases.getSharedInstance() == owner) {
+                AuthenticationKt.removeAuthenticationListener();
+            }
+        } catch (UninitializedPropertyAccessException e) {
+            // there's no instance so all good
+        }
+    }
+
+    // endregion IAM Authentication
 
     @Deprecated // Use setLogLevel instead
     @ReactMethod

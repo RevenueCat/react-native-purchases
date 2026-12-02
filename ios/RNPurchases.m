@@ -30,6 +30,8 @@ NSString *RNPurchasesShouldPurchasePromoProductEvent = @"Purchases-ShouldPurchas
 NSString *RNPurchasesLogHandlerEvent = @"Purchases-LogHandlerEvent";
 NSString *RNPurchasesTrackedEvent = @"Purchases-TrackedEvent";
 NSString *RNPurchasesDebugEvent = @"Purchases-DebugEvent";
+NSString *RNPurchasesAuthenticationErrorEvent = @"Purchases-AuthenticationError";
+NSString *RNPurchasesAccessTokenUpdatedEvent = @"Purchases-AccessTokenUpdated";
 
 @implementation RNPurchases
 
@@ -42,7 +44,9 @@ NSString *RNPurchasesDebugEvent = @"Purchases-DebugEvent";
              RNPurchasesShouldPurchasePromoProductEvent,
              RNPurchasesLogHandlerEvent, 
              RNPurchasesTrackedEvent,
-             RNPurchasesDebugEvent];
+             RNPurchasesDebugEvent,
+             RNPurchasesAuthenticationErrorEvent,
+             RNPurchasesAccessTokenUpdatedEvent];
 }
 
 - (void)sendEventWithName:(NSString *)name body:(id)body {
@@ -88,11 +92,14 @@ RCT_EXPORT_METHOD(setupPurchases:(NSString *)apiKey
                   entitlementVerificationMode:(nullable NSString *)entitlementVerificationMode
                   pendingTransactionsForPrepaidPlansEnabled:(BOOL)pendingTransactionsForPrepaidPlansEnabled 
                   diagnosticsEnabled:(BOOL)diagnosticsEnabled 
-                  automaticDeviceIdentifierCollectionEnabled:(BOOL)automaticDeviceIdentifierCollectionEnabled
+                  automaticDeviceIdentifierCollectionEnabled:(nullable NSNumber *)automaticDeviceIdentifierCollectionEnabled
                   preferredUILocaleOverride:(nullable NSString *)preferredUILocaleOverride
                   useExternalPurchaseCustomLinks:(BOOL)useExternalPurchaseCustomLinks
                   enableExternalPurchasesInSimulator:(BOOL)enableExternalPurchasesInSimulator
-                  dangerousSettings:(nullable NSDictionary *)dangerousSettingsDictionary) {
+                  dangerousSettings:(nullable NSDictionary *)dangerousSettingsDictionary
+                  iamEnabled:(BOOL)iamEnabled
+                  keychainAccessGroup:(nullable NSString *)keychainAccessGroup
+                  deviceIdentifierCollectionMode:(nullable NSString *)deviceIdentifierCollectionMode) {
     // isEqual:@YES instead of boolValue, which would crash on NSNull.
     BOOL forceAllowTestStoreInReleaseBuilds = [[dangerousSettingsDictionary.mappingNSNullToNil objectForKey:@"forceAllowTestStoreInReleaseBuilds"] isEqual:@YES];
     // YES is RCDangerousSettings' default for autoSyncPurchases, which this initializer requires.
@@ -110,11 +117,19 @@ RCT_EXPORT_METHOD(setupPurchases:(NSString *)apiKey
                          shouldShowInAppMessagesAutomatically:shouldShowInAppMessagesAutomatically
                                              verificationMode:entitlementVerificationMode.mappingNSNullToNil
                                            diagnosticsEnabled:diagnosticsEnabled
-                   automaticDeviceIdentifierCollectionEnabled:automaticDeviceIdentifierCollectionEnabled
+                   automaticDeviceIdentifierCollectionEnabled:automaticDeviceIdentifierCollectionEnabled.mappingNSNullToNil
                                               preferredLocale:preferredUILocaleOverride.mappingNSNullToNil
                                useExternalPurchaseCustomLinks:useExternalPurchaseCustomLinks
-                           enableExternalPurchasesInSimulator:enableExternalPurchasesInSimulator];
+                           enableExternalPurchasesInSimulator:enableExternalPurchasesInSimulator
+                                                   iamEnabled:iamEnabled
+                                          keychainAccessGroup:keychainAccessGroup.mappingNSNullToNil
+                               deviceIdentifierCollectionMode:deviceIdentifierCollectionMode.mappingNSNullToNil];
     purchases.delegate = self;
+
+    // Set here rather than lazily so errors from the SDK's first silent login aren't missed.
+    if (iamEnabled) {
+        [self setUpAuthenticationListener];
+    }
 }
 
 RCT_EXPORT_METHOD(setAllowSharingStoreAccount:(BOOL)allowSharingStoreAccount) {
@@ -601,6 +616,20 @@ RCT_REMAP_METHOD(isConfigured,
     resolve(@(RCPurchases.isConfigured));
 }
 
+#pragma mark IAM Authentication
+RCT_EXPORT_METHOD(logInWithIdentity:(NSDictionary *)identity
+                  resolve:(RCTPromiseResolveBlock)resolve
+                  reject:(RCTPromiseRejectBlock)reject) {
+    [RCCommonFunctionality logInWithIdentity:identity.mappingNSNullToNil ?: @{}
+                             completionBlock:[self getResponseCompletionBlockWithResolve:resolve reject:reject]];
+}
+
+RCT_REMAP_METHOD(getCurrentAccessToken,
+                 getCurrentAccessTokenWithResolve:(RCTPromiseResolveBlock)resolve
+                 reject:(RCTPromiseRejectBlock)reject) {
+    resolve(RCCommonFunctionality.currentAccessToken);
+}
+
 RCT_EXPORT_METHOD(setLogHandler) {
     [RCCommonFunctionality setLogHanderOnLogReceived:^(NSDictionary<NSString *,NSString *> * _Nonnull logDetails) {
         [self sendEventWithName:RNPurchasesLogHandlerEvent body:logDetails];
@@ -769,6 +798,16 @@ readyForPromotedProduct:(RCStoreProduct *)product
 #pragma mark -
 #pragma mark Helper Methods
 
+- (void)setUpAuthenticationListener {
+    __weak typeof(self) weakSelf = self;
+    [RCCommonFunctionality setAuthenticationListenerWithOnError:^(RCErrorContainer * _Nonnull error) {
+        [weakSelf sendEventWithName:RNPurchasesAuthenticationErrorEvent body:error.info];
+    } onAccessTokenUpdated:^(NSString * _Nullable newAccessToken) {
+        [weakSelf sendEventWithName:RNPurchasesAccessTokenUpdatedEvent
+                               body:@{@"accessToken": newAccessToken ?: [NSNull null]}];
+    }];
+}
+
 - (void)rejectPromiseWithBlock:(RCTPromiseRejectBlock)reject error:(RCErrorContainer *)error {
     // React Native forwards only the NSError's userInfo to the JS layer, never the error
     // container's info dictionary, so the payload has to travel inside userInfo.
@@ -820,7 +859,7 @@ readyForPromotedProduct:(RCStoreProduct *)product
 }
 
 - (NSString *)platformFlavorVersion {
-    return @"11.1.0";
+    return @"12.1.0";
 }
 
 @end

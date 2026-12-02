@@ -1,3 +1,51 @@
+## 12.1.0
+## RevenueCat SDK
+### ✨ New Features
+* feat: add deviceIdentifierCollectionMode configuration option via Álvaro Brey (@AlvaroBrey)
+### 📦 Dependency Updates
+* [AUTOMATIC BUMP] Updates purchases-hybrid-common to 21.3.0 via RevenueCat Git Bot (@RCGitBot)
+  * [Android 11.5.0](https://github.com/RevenueCat/purchases-android/releases/tag/11.5.0)
+  * [iOS 5.106.0](https://github.com/RevenueCat/purchases-ios/releases/tag/5.106.0)
+  * [iOS 5.105.0](https://github.com/RevenueCat/purchases-ios/releases/tag/5.105.0)
+  * [iOS 5.104.0](https://github.com/RevenueCat/purchases-ios/releases/tag/5.104.0)
+  * [Web 1.79.0](https://github.com/RevenueCat/purchases-js/releases/tag/1.79.0)
+* [RENOVATE] Update dependency revenuecat to v4.17.1 via RevenueCat Git Bot (@RCGitBot)
+* [RENOVATE] Update dependency revenuecat to v4.17.0 via RevenueCat Git Bot (@RCGitBot)
+* [AUTOMATIC BUMP] Updates purchases-hybrid-common to 21.2.0 via RevenueCat Git Bot (@RCGitBot)
+
+### 🔄 Other Changes
+* Expose IAM APIs via Dave DeLong (@davedelong)
+* docs: add the 11.1.1 changelog entry via Cesar de la Vega (@vegaro)
+* docs: restore missing hotfix release records via Cesar de la Vega (@vegaro)
+* ci: fix the PHC bump lane resolving the repo root inside before_commit via Álvaro Brey (@AlvaroBrey)
+* Clarify the React Native 12.0.0 changelog via Antonio Pallares (@ajpallares)
+
+## 12.0.0
+## RevenueCat SDK
+### 💥 Breaking Changes
+
+**Drop CocoaPods support.** RevenueCat’s iOS dependencies require Swift Package Manager. Migrate before upgrading or stay on 11.x. [React Native migration guide](https://rev.cat/react-native-spm-migration)
+
+**Require React Native 0.88.** SDK 12 and its add-ons require React Native 0.88+ on all platforms. The 0.88 release improves the SwiftPM tooling used by the SDK on iOS. Expo apps require Expo SDK 58+.
+
+**Change JavaScript packaging.** Metro and Re.Pack compile SDK TypeScript from `node_modules`. Custom Babel configurations must support this. Precompiled `dist` output, used by Jest and Node, targets ES2016.
+
+**Make static `Purchases` methods non-enumerable.** `Object.keys(Purchases)` and `{...Purchases}` omit static methods. Mock them explicitly or use `jest.spyOn`.
+
+### 📦 Dependency Updates
+* Updates purchases-hybrid-common to 21.0.0 ([#94](https://github.com/RevenueCat/react-native-purchases_internal/pull/94)) via Antonio Pallares ([@ajpallares](https://github.com/ajpallares))
+* Updates RevenueCat CircleCI orb to 4.15.0 ([#97](https://github.com/RevenueCat/react-native-purchases_internal/pull/97)) via [@RCGitBot](https://github.com/RCGitBot)
+
+### 🔄 Other Changes
+* Upgrade sample apps to React Native 0.88 ([#99](https://github.com/RevenueCat/react-native-purchases_internal/pull/99))
+* Mirror main and release tags ([#100](https://github.com/RevenueCat/react-native-purchases_internal/pull/100))
+* Add CircleCI success check ([#95](https://github.com/RevenueCat/react-native-purchases_internal/pull/95))
+
+## 11.1.1
+## RevenueCat SDK
+### 📦 Dependency Updates
+* Update purchases-hybrid-common from 20.15.0 to 20.16.0.
+
 ## 11.1.0
 ## RevenueCat SDK
 ### ✨ New Features
@@ -164,6 +212,11 @@ React Native 0.80 (previously 0.73). On Android, Kotlin 2.1.0 (previously 1.8.0)
 * Build against purchases-hybrid-common 20.0.0-SNAPSHOT (#2047) via Álvaro Brey (@AlvaroBrey)
 * Add the v11 migration guide (#2031) via Álvaro Brey (@AlvaroBrey)
 * Use PHC 20.0-dev TypeScript types via a temporary tarball (#1978) via Álvaro Brey (@AlvaroBrey)
+
+## 10.16.1
+## RevenueCat SDK
+### 🐞 Bugfixes
+* fix: Use the native default for entitlementVerificationMode via Álvaro Brey (@AlvaroBrey)
 
 ## 10.16.0
 ## RevenueCat SDK
@@ -823,6 +876,15 @@ This release updates to Billing Library 8.3.0 with min SDK supported of Android 
 * Bump addressable from 2.8.9 to 2.9.0 (#1723) via dependabot[bot] (@dependabot[bot])
 * Bump addressable from 2.8.7 to 2.9.0 in /examples/purchaseTesterTypescript (#1721) via dependabot[bot] (@dependabot[bot])
 * Bump addressable from 2.8.7 to 2.9.0 in /examples/MagicWeather (#1720) via dependabot[bot] (@dependabot[bot])
+
+## 9.15.3
+## RevenueCat SDK
+### 🐞 Bugfixes
+* Fix iOS ignoring `automaticDeviceIdentifierCollectionEnabled` in `configure` (RevenueCat/purchases-hybrid-common#1956) via Álvaro Brey (@AlvaroBrey)
+### 📦 Dependency Updates
+* Updates purchases-hybrid-common to 17.55.2 (#2011) via Álvaro Brey (@AlvaroBrey)
+  * [Android 9.29.0](https://github.com/RevenueCat/purchases-android/releases/tag/9.29.0)
+  * [iOS 5.67.1](https://github.com/RevenueCat/purchases-ios/releases/tag/5.67.1)
 
 ## 9.15.2
 ## RevenueCat SDK
@@ -2750,7 +2812,7 @@ InApp Messages are shown by default in both platforms. If you want to disable th
 
 ## 6.7.1
 ### Dependency Updates
-* Updates purchases-hybrid-common to 6.3.1 (#965)
+* Updates purchases-hybrid-common to 6.3.1 (#892) via Toni Rico (@tonidero)
   * [Android 6.9.6](https://github.com/RevenueCat/purchases-android/releases/tag/6.9.6)
 
 ## 6.7.0
@@ -3376,6 +3438,14 @@ New types that wrap native types from Apple, Google and Amazon, and we cleaned u
 ### Known issues:
 - Amazon support currently doesn't work correctly.
 
+## 4.6.3
+
+- Update `purchases-ios` to version [3.14.4](https://github.com/RevenueCat/purchases-ios/releases/tag/3.14.4)
+
+## 4.6.2
+
+- Updated kotlin version to 1.6.21
+
 ## 4.6.1
 
 - Replaced `jcenter` with `mavenCentral` (https://github.com/RevenueCat/react-native-purchases/pull/369)
@@ -3763,6 +3833,11 @@ and `purchaseDatesForActiveEntitlements` have been removed from PurchaserInfo
 - **BREAKING CHANGE** errors now contain a `userInfo` object with the message, an underlying error and a readable error code. The error codes have completely changed too and updated to the SDK 2.1.0.
 - Updates RN and React versions.
 - Fixes Windows installation
+
+## 2.0.1
+
+- If using an app ejected from Expo to ExpoKit, the Android project wouldn't build since it couldn't find the react-native dependency. This release should fix it for 2.0.0
+- Adds setFinishTransactions for iOS
 
 ## 2.0.0
 

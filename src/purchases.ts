@@ -30,6 +30,7 @@ import {
   LogInResult,
   IN_APP_MESSAGE_TYPE,
   ENTITLEMENT_VERIFICATION_MODE,
+  DEVICE_IDENTIFIER_COLLECTION_MODE,
   VERIFICATION_RESULT,
   STOREKIT_VERSION,
   PurchasesStoreTransaction,
@@ -46,6 +47,11 @@ import {
   StoreProductChangeInfo,
   BILLING_PLAN_TYPE,
   normalizePurchasesError,
+  PurchasesError,
+  IDENTITY_SOURCE,
+  IdentityCredential,
+  AuthenticationErrorListener,
+  AccessTokenUpdatedListener,
 } from "@revenuecat/purchases-typescript-internal";
 
 /**
@@ -70,7 +76,9 @@ export {
   REFUND_REQUEST_STATUS,
   LOG_LEVEL,
   STOREKIT_VERSION,
+  DEVICE_IDENTIFIER_COLLECTION_MODE,
   WebPurchaseRedemptionResultType,
+  IDENTITY_SOURCE,
 } from "@revenuecat/purchases-typescript-internal";
 export type {
   PurchasesAreCompletedBy,
@@ -83,6 +91,9 @@ export type {
   WebPurchaseRedemption,
   WebPurchaseRedemptionResult,
   DangerousSettings,
+  IdentityCredential,
+  AuthenticationErrorListener,
+  AccessTokenUpdatedListener,
 } from "@revenuecat/purchases-typescript-internal";
 
 import { Platform } from "react-native";
@@ -140,6 +151,9 @@ let shouldPurchasePromoProductListeners: ShouldPurchasePromoProductListener[] =
   [];
 
 let customLogHandler: LogHandler;
+
+let authenticationErrorListeners: AuthenticationErrorListener[] = [];
+let accessTokenUpdatedListeners: AccessTokenUpdatedListener[] = [];
 
 /**
  * Represents a tracked feature event from RevenueCatUI.
@@ -454,6 +468,23 @@ eventEmitter?.addListener(
 );
 
 eventEmitter?.addListener(
+  "Purchases-AuthenticationError",
+  (event: unknown) => {
+    // Same shape as a rejected promise's error.
+    const error = normalizePurchasesError({ userInfo: event }) as PurchasesError;
+    authenticationErrorListeners.forEach((listener) => listener(error));
+  }
+);
+
+eventEmitter?.addListener(
+  "Purchases-AccessTokenUpdated",
+  (event: unknown) => {
+    const { accessToken } = event as { accessToken: string | null };
+    accessTokenUpdatedListeners.forEach((listener) => listener(accessToken ?? null));
+  }
+);
+
+eventEmitter?.addListener(
   "Purchases-TrackedEvent",
   (event: unknown) => {
     const eventDictionary = event as Record<string, unknown>;
@@ -573,6 +604,13 @@ export default class Purchases {
   public static ENTITLEMENT_VERIFICATION_MODE = ENTITLEMENT_VERIFICATION_MODE;
 
   /**
+   * Enum of device identifier collection modes.
+   * @readonly
+   * @enum {string}
+   */
+  public static DEVICE_IDENTIFIER_COLLECTION_MODE = DEVICE_IDENTIFIER_COLLECTION_MODE;
+
+  /**
    * The result of the verification process.
    * @readonly
    * @enum {string}
@@ -591,6 +629,14 @@ export default class Purchases {
    * @readonly
    * @enum {string}
    */
+  /**
+   * The identity providers accepted by {@link Purchases.logInWithIdentity}.
+   * @experimental This API is experimental and may be changed or removed in a future release.
+   * @readonly
+   * @enum {string}
+   */
+  public static IDENTITY_SOURCE = IDENTITY_SOURCE;
+
   public static PURCHASES_ARE_COMPLETED_BY_TYPE =
     PURCHASES_ARE_COMPLETED_BY_TYPE;
 
@@ -604,18 +650,21 @@ export default class Purchases {
    * @param {String?} appUserID An optional unique id for identifying the user. Needs to be a string.
    * @param {PurchasesAreCompletedBy} [purchasesAreCompletedBy=PURCHASES_ARE_COMPLETED_BY_TYPE.REVENUECAT] Set this to an instance of PurchasesAreCompletedByMyApp if you have your own IAP implementation and want to use only RevenueCat's backend. Default is PURCHASES_ARE_COMPLETED_BY_TYPE.REVENUECAT.
    * @param {STOREKIT_VERSION} [storeKitVersion=DEFAULT] iOS-only. Defaults to STOREKIT_2. StoreKit 2 is only available on iOS 16+. StoreKit 1 will be used for previous iOS versions regardless of this setting.
-   * @param {ENTITLEMENT_VERIFICATION_MODE} [entitlementVerificationMode] Sets the entitlement verifciation mode to use. If not set, the native SDK's default is used (ENTITLEMENT_VERIFICATION_MODE.INFORMATIONAL). For more details, check https://rev.cat/trusted-entitlements
+   * @param {ENTITLEMENT_VERIFICATION_MODE} [entitlementVerificationMode] Sets the entitlement verification mode to use. If not set, the native SDK's default is used (ENTITLEMENT_VERIFICATION_MODE.INFORMATIONAL). For more details, check https://rev.cat/trusted-entitlements
    * @param {boolean} [useAmazon=false] An optional boolean. Android-only. Set this to true to enable Amazon on compatible devices.
    * @param {String?} userDefaultsSuiteName An optional string. iOS-only, will be ignored for Android.
    * Set this if you would like the RevenueCat SDK to store its preferences in a different NSUserDefaults suite, otherwise it will use standardUserDefaults.
    * Default is null, which will make the SDK use standardUserDefaults.
    * @param {boolean} [pendingTransactionsForPrepaidPlansEnabled=false] An optional boolean. Android-only. Set this to true to enable pending transactions for prepaid subscriptions in Google Play.
    * @param {boolean} [diagnosticsEnabled=false] An optional boolean. Set this to true to enable SDK diagnostics.
-   * @param {boolean} [automaticDeviceIdentifierCollectionEnabled=true] An optional boolean. Set this to true to allow the collection of identifiers when setting the identifier for an attribution network.
+   * @param {boolean} [automaticDeviceIdentifierCollectionEnabled] Deprecated, use deviceIdentifierCollectionMode. An optional boolean. Set this to true to allow the collection of identifiers when setting the identifier for an attribution network. If not set, the native SDK's default is used.
+   * @param {DEVICE_IDENTIFIER_COLLECTION_MODE} [deviceIdentifierCollectionMode] Which device identifiers the SDK collects and sends on its own. Takes precedence over automaticDeviceIdentifierCollectionEnabled. If not set, the native SDK's default is used (DEVICE_IDENTIFIER_COLLECTION_MODE.AUTOMATIC).
    * @param {String?} [preferredUILocaleOverride] An optional string. Set this to the preferred UI locale to use for RevenueCat UI components.
    * @param {boolean} [useExternalPurchaseCustomLinks=false] Experimental. An optional boolean. iOS-only. Set this to true to make web purchase buttons that open in the external browser go through Apple's external purchase custom link flow.
    * @param {boolean} [enableExternalPurchasesInSimulator=true] Experimental. An optional boolean. iOS-only. Set this to false to make the simulator behave as a device does for a customer who is not eligible for external purchases.
    * @param {DangerousSettings} [dangerousSettings] An optional object with settings that turn off safeguards of the SDK. Set forceAllowTestStoreInReleaseBuilds to true to allow a Test Store API key in a release build. Only do this for builds that never reach the stores, such as internal builds compiled in release mode.
+   * @param {boolean} [iamEnabled=false] Experimental. An optional boolean. Set this to true to use token-based (IAM) user sessions. Required for {@link Purchases.logInWithIdentity}.
+   * @param {String?} [keychainAccessGroup] Experimental. An optional string. iOS-only. The keychain access group IAM tokens are stored in, to share them with app extensions. Ignored unless iamEnabled is true.
    *
    * @warning If you use purchasesAreCompletedBy=PurchasesAreCompletedByMyApp, you must also provide a value for storeKitVersion.
    */
@@ -631,11 +680,14 @@ export default class Purchases {
     entitlementVerificationMode,
     pendingTransactionsForPrepaidPlansEnabled = false,
     diagnosticsEnabled = false,
-    automaticDeviceIdentifierCollectionEnabled = true,
+    automaticDeviceIdentifierCollectionEnabled,
+    deviceIdentifierCollectionMode,
     preferredUILocaleOverride,
     useExternalPurchaseCustomLinks = false,
     enableExternalPurchasesInSimulator = true,
     dangerousSettings,
+    iamEnabled = false,
+    keychainAccessGroup,
     } = configuration;
     const {
       store,
@@ -738,6 +790,9 @@ export default class Purchases {
       useExternalPurchaseCustomLinks,
       enableExternalPurchasesInSimulator,
       dangerousSettings,
+      iamEnabled,
+      keychainAccessGroup,
+      deviceIdentifierCollectionMode,
     );
   }
 
@@ -854,7 +909,7 @@ export default class Purchases {
   /**
    * Retrieves a current offering for a placement identifier, use this to access offerings defined by targeting
    * placements configured in the RevenueCat dashboard.
-   * @param {String} placementIdentifier The placement identifier to fetch a current offeringn for
+   * @param {String} placementIdentifier The placement identifier to fetch a current offering for
    * @returns {Promise<PurchasesOffering | null>} Promise of an optional offering. The promise will be rejected if configure
    * has not been called yet.
    */
@@ -1150,6 +1205,89 @@ export default class Purchases {
   }
 
   /**
+   * Logs in through IAM with an identity from an external provider. If the current user isn't anonymous, the two
+   * identities are linked. Requires configuring with `iamEnabled: true`.
+   * @experimental This API is experimental and may be changed or removed in a future release.
+   * @param {IdentityCredential} identity The provider and the raw ID token it returned.
+   * @returns {Promise<CustomerInfo>} A promise of the new user's customer info. The promise will be rejected if
+   * configure has not been called yet or if there's an issue logging in.
+   */
+  public static async logInWithIdentity(identity: IdentityCredential): Promise<CustomerInfo> {
+    await throwIfNotConfigured();
+    if (typeof identity !== "object" || identity === null) {
+      throw new Error("identity needs to be an object");
+    }
+    return RNPurchases.logInWithIdentity(identity);
+  }
+
+  /**
+   * The current user's IAM access token, which can be used to call the RevenueCat backend on their behalf.
+   * @experimental This API is experimental and may be changed or removed in a future release.
+   * @returns {Promise<string | null>} The access token, or null if there isn't one. The promise will be rejected if
+   * configure has not been called yet.
+   */
+  public static async getCurrentAccessToken(): Promise<string | null> {
+    await throwIfNotConfigured();
+    const accessToken = await RNPurchases.getCurrentAccessToken();
+    return accessToken ?? null;
+  }
+
+  /**
+   * Adds a listener for IAM authentication errors that no explicit call reports, such as a failed token refresh.
+   * After one, treat every access token received so far as invalid; this usually means calling
+   * {@link Purchases.logInWithIdentity} with a fresh identity.
+   * @experimental This API is experimental and may be changed or removed in a future release.
+   * @param {AuthenticationErrorListener} listener Called with the error
+   */
+  public static addAuthenticationErrorListener(listener: AuthenticationErrorListener): void {
+    if (typeof listener !== "function") {
+      throw new Error("addAuthenticationErrorListener needs a function");
+    }
+    authenticationErrorListeners.push(listener);
+  }
+
+  /**
+   * Removes a listener added with {@link Purchases.addAuthenticationErrorListener}.
+   * @experimental This API is experimental and may be changed or removed in a future release.
+   * @param {AuthenticationErrorListener} listenerToRemove The listener to remove
+   * @returns {boolean} True if listener was removed, false otherwise
+   */
+  public static removeAuthenticationErrorListener(listenerToRemove: AuthenticationErrorListener): boolean {
+    if (!authenticationErrorListeners.includes(listenerToRemove)) {
+      return false;
+    }
+    authenticationErrorListeners = authenticationErrorListeners.filter((listener) => listener !== listenerToRemove);
+    return true;
+  }
+
+  /**
+   * Adds a listener for changes to the current user's IAM access token: a new one after login or refresh, or null
+   * once cleared.
+   * @experimental This API is experimental and may be changed or removed in a future release.
+   * @param {AccessTokenUpdatedListener} listener Called with the new access token
+   */
+  public static addAccessTokenUpdatedListener(listener: AccessTokenUpdatedListener): void {
+    if (typeof listener !== "function") {
+      throw new Error("addAccessTokenUpdatedListener needs a function");
+    }
+    accessTokenUpdatedListeners.push(listener);
+  }
+
+  /**
+   * Removes a listener added with {@link Purchases.addAccessTokenUpdatedListener}.
+   * @experimental This API is experimental and may be changed or removed in a future release.
+   * @param {AccessTokenUpdatedListener} listenerToRemove The listener to remove
+   * @returns {boolean} True if listener was removed, false otherwise
+   */
+  public static removeAccessTokenUpdatedListener(listenerToRemove: AccessTokenUpdatedListener): boolean {
+    if (!accessTokenUpdatedListeners.includes(listenerToRemove)) {
+      return false;
+    }
+    accessTokenUpdatedListeners = accessTokenUpdatedListeners.filter((listener) => listener !== listenerToRemove);
+    return true;
+  }
+
+  /**
    * Enables/Disables debugs logs
    * @param {boolean} enabled Enable or not debug logs
    * @deprecated, use setLogLevel instead
@@ -1358,7 +1496,7 @@ export default class Purchases {
    * @warning You need to finish the transaction yourself after calling this method.
    *
    * @param {string} productID Product ID that was just purchased
-   * @returns {Promise<PurchasesStoreTransaction>} If there was a transacton found and handled for the provided product ID.
+   * @returns {Promise<PurchasesStoreTransaction>} If there was a transaction found and handled for the provided product ID.
    */
   public static async recordPurchase(
     productID: string
@@ -1440,7 +1578,7 @@ export default class Purchases {
 
   /**
    * iOS only. Use this function to retrieve the eligible `PurchasesWinBackOffer`s that a subscriber
-   * is eligible for for a given `PurchasesProduct`.
+   * is eligible for a given `PurchasesProduct`.
    *
    * @param product The `PurchasesStoreProduct` the user intends to purchase.
    * @returns { Promise<[PurchasesWinBackOffer]> } Returns an array of win-back offers that the subscriber is eligible for.
@@ -1462,7 +1600,7 @@ export default class Purchases {
 
   /**
    * iOS only. Use this function to retrieve the eligible `PurchasesWinBackOffer`s that a subscriber
-   * is eligible for for a given `PurchasesPackage`.
+   * is eligible for a given `PurchasesPackage`.
    *
    * @param aPackage The `PurchasesPackage` the user intends to purchase.
    * @returns { Promise<[PurchasesWinBackOffer]> } Returns an array of win-back offers that the subscriber is eligible for.

@@ -4713,20 +4713,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@react-native/metro-babel-transformer@npm:0.87.1":
-  version: 0.87.1
-  resolution: "@react-native/metro-babel-transformer@npm:0.87.1"
-  dependencies:
-    "@babel/core": ^7.25.2
-    "@react-native/babel-preset": 0.87.1
-    hermes-parser: 0.36.1
-    nullthrows: ^1.1.1
-  peerDependencies:
-    "@babel/core": "*"
-  checksum: c6e0b231bd8992c957a71b214f53ab0ac29620b93c8e63be569821aff89b7555351737e32d49dac96ae8235ddd3fa635d60527169eccc8ee895f3b0bc2ecd577
-  languageName: node
-  linkType: hard
-
 "@react-native/metro-babel-transformer@npm:0.88.0":
   version: 0.88.0
   resolution: "@react-native/metro-babel-transformer@npm:0.88.0"
@@ -4738,18 +4724,6 @@ __metadata:
   peerDependencies:
     "@babel/core": "*"
   checksum: 060ac3b91502a66ab28ee21d45ddeba8249d92b817244ff02dbb53ffe88fac1355420cdb1d14ec7cfea268b13a23208defaaae4b4f60ab971bae063b541193ff
-  languageName: node
-  linkType: hard
-
-"@react-native/metro-config@npm:0.87.1":
-  version: 0.87.1
-  resolution: "@react-native/metro-config@npm:0.87.1"
-  dependencies:
-    "@react-native/js-polyfills": 0.87.1
-    "@react-native/metro-babel-transformer": 0.87.1
-    metro-config: ^0.87.0
-    metro-runtime: ^0.87.0
-  checksum: c96da0498ade835dc31081c7db786d7741156c5b63aeda9fc0818b470e403eadb94f6c8f92b299ee78217154f550e8e023e038f35627ab3c3edbacfb6766b287
   languageName: node
   linkType: hard
 
@@ -4786,10 +4760,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@react-native/typescript-config@npm:0.87.1":
-  version: 0.87.1
-  resolution: "@react-native/typescript-config@npm:0.87.1"
-  checksum: 7641dbc89e0ea3ab37026eb221a2be98088f7f9b1e56f82714ab8f7e7be57e35ed5d9eb576d990dbd9f90a2f39ca8fd6fb5ebfe1137983752e6d764d83293df0
+"@react-native/typescript-config@npm:0.88.0":
+  version: 0.88.0
+  resolution: "@react-native/typescript-config@npm:0.88.0"
+  checksum: 4454c78548b1ca89ce1b52986c8a99ed56a8db2d4c047cbc54d34b2d1b8506d29d4891e4e59ab3c661c4519585f9700dbea8aed80d6c75ec7833b31c54d7607d
   languageName: node
   linkType: hard
 
@@ -5010,26 +4984,26 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@revenuecat/purchases-js-hybrid-mappings@npm:21.0.0":
-  version: 21.0.0
-  resolution: "@revenuecat/purchases-js-hybrid-mappings@npm:21.0.0"
+"@revenuecat/purchases-js-hybrid-mappings@npm:21.3.0":
+  version: 21.3.0
+  resolution: "@revenuecat/purchases-js-hybrid-mappings@npm:21.3.0"
   dependencies:
-    "@revenuecat/purchases-js": 1.78.1
-  checksum: 38948301fcee541305c1b12f602c8f8471f6bf32bf62c177043fbe7eb3ae53ce359e26ce32bceace8af667cc0fe5b4a8b300079bc107717a70c44ebf251c36d2
+    "@revenuecat/purchases-js": 1.79.0
+  checksum: 9aea77486d5b281fe96e3dbf74a63685da7a73ad711de40aab704e8e535797f7fcbfa0cb898bf1a85ee76147e051b4d73c4296be524bcf05e85eed930c2d55d2
   languageName: node
   linkType: hard
 
-"@revenuecat/purchases-js@npm:1.78.1":
-  version: 1.78.1
-  resolution: "@revenuecat/purchases-js@npm:1.78.1"
-  checksum: f4c3a83928ce4ee5691f987e9cc35cea540bad65f2d4f6e7ea46c079c5afd2020cc5e8532ef9bfb8f19a52fe1e9602ff58e1b75434b0b383453b41b94cfd1f61
+"@revenuecat/purchases-js@npm:1.79.0":
+  version: 1.79.0
+  resolution: "@revenuecat/purchases-js@npm:1.79.0"
+  checksum: 9162d1529cabf9648000b1643f6c45c97173929da6527ded941dfc3b3cb2a96373c85b341d06ec300e683487aaf2b733c911680aa09d29e2bc44f0ebbccfca0d
   languageName: node
   linkType: hard
 
-"@revenuecat/purchases-typescript-internal@npm:21.0.0":
-  version: 21.0.0
-  resolution: "@revenuecat/purchases-typescript-internal@npm:21.0.0"
-  checksum: 6dfac417c66d7011b71de4e36ddd3d50c42a7c9bac1a73451a2f7b5e896a94c837f1e5961ec6bc8d0b05d9a21a45233f5d4f5cc6e2bef05c7488621a1575fb0b
+"@revenuecat/purchases-typescript-internal@npm:21.3.0":
+  version: 21.3.0
+  resolution: "@revenuecat/purchases-typescript-internal@npm:21.3.0"
+  checksum: d3c2536ecacec7094463e632f20683044bcd864331d772e561aa55a2391673fef88b1c9f24487ce43bac39aea82788d714b35fe28cab69f08af2b98a7c355ccb
   languageName: node
   linkType: hard
 
@@ -8900,7 +8874,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"metro-config@npm:0.87.1, metro-config@npm:^0.87.0, metro-config@npm:^0.87.1":
+"metro-config@npm:0.87.1, metro-config@npm:^0.87.1":
   version: 0.87.1
   resolution: "metro-config@npm:0.87.1"
   dependencies:
@@ -10080,17 +10054,17 @@ __metadata:
     "@react-native-community/cli": 20.2.0
     "@react-native-community/cli-platform-android": 20.2.0
     "@react-native-community/cli-platform-ios": 20.2.0
-    "@react-native/babel-preset": 0.87.1
-    "@react-native/metro-config": 0.87.1
-    "@react-native/typescript-config": 0.87.1
+    "@react-native/babel-preset": 0.88.0
+    "@react-native/metro-config": 0.88.0
+    "@react-native/typescript-config": 0.88.0
     "@react-navigation/bottom-tabs": ^6.5.11
     "@react-navigation/native": ^6.0.8
     "@react-navigation/native-stack": ^6.0
     "@rnx-kit/align-deps": ^3.0.3
     babel-plugin-module-resolver: ^5.0.0
-    react: 19.2.3
-    react-native: 0.87.1
-    react-native-purchases-store-galaxy: 11.1.0
+    react: 19.3.0
+    react-native: 0.88.0
+    react-native-purchases-store-galaxy: 12.1.0
     react-native-safe-area-context: ^5.10.1
     react-native-screens: ^4.28.0
     typescript: ^6.0.3
@@ -10293,17 +10267,17 @@ __metadata:
     typescript: ^5.2.2
   peerDependencies:
     react: "*"
-    react-native: ">= 0.76.0"
+    react-native: ">= 0.88.0"
     react-native-google-mobile-ads: ">= 17.0.0 < 18.0.0"
-    react-native-purchases: 11.1.0
+    react-native-purchases: 12.1.0
   languageName: unknown
   linkType: soft
 
-"react-native-purchases-store-galaxy@11.1.0, react-native-purchases-store-galaxy@workspace:react-native-purchases-store-galaxy":
+"react-native-purchases-store-galaxy@12.1.0, react-native-purchases-store-galaxy@workspace:react-native-purchases-store-galaxy":
   version: 0.0.0-use.local
   resolution: "react-native-purchases-store-galaxy@workspace:react-native-purchases-store-galaxy"
   dependencies:
-    "@revenuecat/purchases-typescript-internal": 21.0.0
+    "@revenuecat/purchases-typescript-internal": 21.3.0
     "@types/jest": ^29.5.12
     "@types/react": ^18.2.44
     "@types/react-dom": ~18.2.0
@@ -10320,8 +10294,8 @@ __metadata:
     typescript: ^5.2.2
   peerDependencies:
     react: "*"
-    react-native: ">= 0.80.0"
-    react-native-purchases: 11.1.0
+    react-native: ">= 0.88.0"
+    react-native-purchases: 12.1.0
     react-native-web: "*"
   peerDependenciesMeta:
     react-native-web:
@@ -10333,7 +10307,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "react-native-purchases-ui@workspace:react-native-purchases-ui"
   dependencies:
-    "@revenuecat/purchases-typescript-internal": 21.0.0
+    "@revenuecat/purchases-typescript-internal": 21.3.0
     "@types/jest": ^29.5.12
     "@types/react": ^18.2.44
     "@types/react-dom": ~18.2.0
@@ -10352,8 +10326,8 @@ __metadata:
     typescript: ^5.2.2
   peerDependencies:
     react: "*"
-    react-native: ">= 0.80.0"
-    react-native-purchases: 11.1.0
+    react-native: ">= 0.88.0"
+    react-native-purchases: 12.1.0
     react-native-web: "*"
   peerDependenciesMeta:
     react-native-web:
@@ -10368,8 +10342,8 @@ __metadata:
     "@babel/core": ^7.25.2
     "@react-native/babel-preset": 0.87.1
     "@react-native/jest-preset": 0.87.1
-    "@revenuecat/purchases-js-hybrid-mappings": 21.0.0
-    "@revenuecat/purchases-typescript-internal": 21.0.0
+    "@revenuecat/purchases-js-hybrid-mappings": 21.3.0
+    "@revenuecat/purchases-typescript-internal": 21.3.0
     "@types/jest": ^29.5.12
     "@types/react": ^18.2.44
     "@types/react-dom": ~18.2.0
@@ -10388,7 +10362,7 @@ __metadata:
     typescript: ^5.2.2
   peerDependencies:
     react: ">= 16.6.3"
-    react-native: ">= 0.80.0"
+    react-native: ">= 0.88.0"
     react-native-web: "*"
   peerDependenciesMeta:
     react-native-web:
@@ -10613,13 +10587,6 @@ __metadata:
   dependencies:
     loose-envify: ^1.1.0
   checksum: 88e38092da8839b830cda6feef2e8505dec8ace60579e46aa5490fc3dc9bba0bd50336507dc166f43e3afc1c42939c09fe33b25fae889d6f402721dcd78fca1b
-  languageName: node
-  linkType: hard
-
-"react@npm:19.2.3":
-  version: 19.2.3
-  resolution: "react@npm:19.2.3"
-  checksum: 506e369ae13cb46b7f303c0201aadf856642f482cdf5b1c3730c3a6d1762fd5a3ae1dd31196a4686bfbbe56456dcd0c48a4656c75cbcb45620e3028c54789ae9
   languageName: node
   linkType: hard
 

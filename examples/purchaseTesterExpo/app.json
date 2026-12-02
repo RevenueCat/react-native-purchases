@@ -7,7 +7,6 @@
     "icon": "./assets/images/icon.png",
     "scheme": "purchasetesterexpo",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
     "splash": {
       "image": "./assets/images/splash-icon.png",
       "resizeMode": "contain",
@@ -22,7 +21,6 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true,
       "package": "com.revenuecat.purchases_sample"
     },
     "web": {
@@ -42,22 +40,22 @@
               {
                 "name": "RevenueCat",
                 "git": "https://github.com/RevenueCat/purchases-ios.git",
-                "tag": "5.103.2"
+                "tag": "5.106.0"
               },
               {
                 "name": "RevenueCatUI",
                 "git": "https://github.com/RevenueCat/purchases-ios.git",
-                "tag": "5.103.2"
+                "tag": "5.106.0"
               },
               {
                 "name": "PurchasesHybridCommon",
                 "git": "https://github.com/RevenueCat/purchases-hybrid-common.git",
-                "tag": "21.0.0"
+                "tag": "21.3.0"
               },
               {
                 "name": "PurchasesHybridCommonUI",
                 "git": "https://github.com/RevenueCat/purchases-hybrid-common.git",
-                "tag": "21.0.0"
+                "tag": "21.3.0"
               }
             ]
           }
