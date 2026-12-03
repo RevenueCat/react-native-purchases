@@ -20,7 +20,6 @@ import {
 } from "@revenuecat/purchases-typescript-internal";
 import React, { type ReactNode, useEffect, useState } from "react";
 import { shouldUsePreviewAPIMode } from "./utils/environment";
-import { previewNativeModuleRNCustomerCenter, previewNativeModuleRNPaywalls } from "./preview/nativeModules";
 import { PreviewCustomerCenter, PreviewPaywall } from "./preview/previewComponents";
 import {
   type CustomVariables,
@@ -98,11 +97,23 @@ const NATIVE_MODULE_NOT_FOUND_ERROR =
   `- Make sure react-native-purchases is installed and you have rebuilt the app\n`;
 
 
+// Preview API Mode is only used on web, and in development builds in Expo Go / Rork Sandbox.
+// In production iOS/Android bundles, Metro inlines `Platform.OS` and `__DEV__`, removes this
+// `require()` and so doesn't bundle the web SDK (`@revenuecat/purchases-js-hybrid-mappings`).
+// See: https://github.com/RevenueCat/react-native-purchases/issues/1643
+const previewNativeModules: typeof import("./preview/nativeModules") | null =
+  // tslint:disable-next-line:no-var-requires
+  Platform.OS === "web" || __DEV__ ? require("./preview/nativeModules") : null;
+
 // Get the native module or use the preview implementation
 const usingPreviewAPIMode = shouldUsePreviewAPIMode();
 
-const RNPaywalls = usingPreviewAPIMode ? previewNativeModuleRNPaywalls : NativeModules.RNPaywalls;
-const RNCustomerCenter = usingPreviewAPIMode ? previewNativeModuleRNCustomerCenter : NativeModules.RNCustomerCenter;
+const RNPaywalls = usingPreviewAPIMode
+  ? previewNativeModules?.previewNativeModuleRNPaywalls
+  : NativeModules.RNPaywalls;
+const RNCustomerCenter = usingPreviewAPIMode
+  ? previewNativeModules?.previewNativeModuleRNCustomerCenter
+  : NativeModules.RNCustomerCenter;
 
 // Helper function to check native module availability - called at usage time, not import time
 function throwIfNativeModulesNotAvailable(): void {
