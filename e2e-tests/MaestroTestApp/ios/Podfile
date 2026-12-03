@@ -16,7 +16,7 @@ end
 
 target 'MaestroTestApp' do
   # Git-sourced dependencies for the internal CocoaPods compatibility check.
-  phc_version = '21.3.0'
+  phc_version = '21.4.0'
   native_ios_version = '5.106.0'
   pod 'RevenueCat', :git => 'https://github.com/RevenueCat/purchases-ios.git', :tag => native_ios_version
   pod 'RevenueCatUI', :git => 'https://github.com/RevenueCat/purchases-ios.git', :tag => native_ios_version
