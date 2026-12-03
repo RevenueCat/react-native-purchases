@@ -797,6 +797,11 @@ public class RNPurchasesModule extends ReactContextBaseJavaModule implements Upd
     }
 
     @ReactMethod
+    public void getAdRewards(String adUnitId, final Promise promise) {
+        CommonKt.getAdRewards(adUnitId, getOnNullableResult(promise));
+    }
+
+    @ReactMethod
     public void pollRewardVerification(String clientTransactionId,
                                        @Nullable ReadableMap trackingMetadata,
                                        final Promise promise) {

@@ -383,6 +383,9 @@ export const browserNativeModuleRNPurchases = {
   trackRewardedAdPromptAccepted: async (_data: any) => {
     methodNotSupportedOnWeb('trackRewardedAdPromptAccepted');
   },
+  getAdRewards: async (_adUnitId: string) => {
+    methodNotSupportedOnWeb('getAdRewards');
+  },
   generateRewardVerificationToken: async (_impressionId: string) => {
     methodNotSupportedOnWeb('generateRewardVerificationToken');
   },

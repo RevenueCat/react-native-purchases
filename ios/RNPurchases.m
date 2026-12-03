@@ -761,6 +761,14 @@ RCT_EXPORT_METHOD(trackRewardedAdPromptAccepted:(NSDictionary *)data) {
     }
 }
 
+RCT_EXPORT_METHOD(getAdRewards:(NSString *)adUnitId
+                      resolve:(RCTPromiseResolveBlock)resolve
+                       reject:(RCTPromiseRejectBlock)reject) {
+    [RCCommonFunctionality getAdRewardsWithAdUnitId:adUnitId
+                                       completion:[self getResponseCompletionBlockWithResolve:resolve
+                                                                                     reject:reject]];
+}
+
 RCT_EXPORT_METHOD(generateRewardVerificationToken:(NSString *)impressionId
                   resolve:(RCTPromiseResolveBlock)resolve
                   reject:(RCTPromiseRejectBlock)reject) {

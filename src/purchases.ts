@@ -67,6 +67,7 @@ export interface SyncPurchasesResult {
 import { normalizingRejections } from "./normalizingRejections";
 import { shouldUseBrowserMode } from "./utils/environment";
 import { browserNativeModuleRNPurchases } from "./browser/nativeModule";
+import { ConfiguredAdRewards } from "./adRewards";
 
 // This export is kept to keep backwards compatibility to any possible users using this file directly
 export {
@@ -2362,6 +2363,33 @@ export default class Purchases {
       offeringId: offeringId ?? null,
       presentedOfferingContext: presentedOfferingContext ?? null,
     });
+  }
+
+  /**
+   * Returns the rewards configured for an exact, case-sensitive ad unit ID.
+   *
+   * Uses cached validated configuration when available and fetches it on demand
+   * otherwise. A null result means configuration is unavailable or malformed,
+   * or the ad unit ID is empty.
+   * A result with `reward: null` and an empty `moreRewards` means configuration
+   * resolved successfully, but no reward is configured for this ad unit.
+   *
+   * These rewards describe what can be advertised before showing an ad. Use
+   * {@link Purchases.pollRewardVerification} for the rewards actually granted.
+   * Entitlement configurations contain a duration in seconds, not an expiration date.
+   * Include a default fallback when switching on reward types so your offer text
+   * can handle additional reward types introduced by future SDK versions.
+   *
+   * @param adUnitId - The ad unit identifier, used without normalization.
+   * @returns A promise with the primary reward and ordered additional rewards, or null.
+   * The promise rejects if Purchases is not configured or browser mode is in use.
+   * Supported on iOS 15+ and Android. Older iOS versions resolve to null.
+   * Unavailable on web, Expo Go, and Rork Sandbox.
+   */
+  public static async getAdRewards(adUnitId: string): Promise<ConfiguredAdRewards | null> {
+    await throwIfNotConfigured();
+    const result = await RNPurchases.getAdRewards(adUnitId);
+    return result ?? null;
   }
 
   /**
