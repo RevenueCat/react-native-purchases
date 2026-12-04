@@ -14,10 +14,10 @@ PODS:
   - hermes-engine (260318099.0.4):
     - hermes-engine/Pre-built (= 260318099.0.4)
   - hermes-engine/Pre-built (260318099.0.4)
-  - PurchasesHybridCommon (21.5.0):
+  - PurchasesHybridCommon (21.6.0):
     - RevenueCat (= 5.107.0)
-  - PurchasesHybridCommonUI (21.5.0):
-    - PurchasesHybridCommon (= 21.5.0)
+  - PurchasesHybridCommonUI (21.6.0):
+    - PurchasesHybridCommon (= 21.6.0)
     - RevenueCatUI (= 5.107.0)
   - RCT-Folly (2024.11.18.00):
     - RCT-Folly/Default (= 2024.11.18.00)
@@ -1822,10 +1822,10 @@ PODS:
   - RevenueCatUI (5.107.0):
     - RevenueCat (= 5.107.0)
   - RNPaywalls (12.1.0):
-    - PurchasesHybridCommonUI (= 21.5.0)
+    - PurchasesHybridCommonUI (= 21.6.0)
     - React-Core
   - RNPurchases (12.1.0):
-    - PurchasesHybridCommon (= 21.5.0)
+    - PurchasesHybridCommon (= 21.6.0)
     - React-Core
   - RNScreens (4.28.0):
     - hermes-engine
@@ -1889,8 +1889,8 @@ DEPENDENCIES:
   - fmt (from `build/rndeps-facades/fmt`)
   - glog (from `build/rndeps-facades/glog`)
   - hermes-engine (from `../node_modules/react-native/sdks/hermes-engine/hermes-engine.podspec`)
-  - PurchasesHybridCommon (from `https://github.com/RevenueCat/purchases-hybrid-common.git`, tag `21.5.0`)
-  - PurchasesHybridCommonUI (from `https://github.com/RevenueCat/purchases-hybrid-common.git`, tag `21.5.0`)
+  - PurchasesHybridCommon (from `https://github.com/RevenueCat/purchases-hybrid-common.git`, tag `21.6.0`)
+  - PurchasesHybridCommonUI (from `https://github.com/RevenueCat/purchases-hybrid-common.git`, tag `21.6.0`)
   - RCT-Folly (from `build/rndeps-facades/RCT-Folly`)
   - RCTDeprecation (from `build/rncore-facades/RCTDeprecation`)
   - RCTRequired (from `build/rncore-facades/RCTRequired`)
@@ -1996,10 +1996,10 @@ EXTERNAL SOURCES:
     :tag: hermes-v260318099.0.2
   PurchasesHybridCommon:
     :git: https://github.com/RevenueCat/purchases-hybrid-common.git
-    :tag: 21.5.0
+    :tag: 21.6.0
   PurchasesHybridCommonUI:
     :git: https://github.com/RevenueCat/purchases-hybrid-common.git
-    :tag: 21.5.0
+    :tag: 21.6.0
   RCT-Folly:
     :path: build/rndeps-facades/RCT-Folly
   RCTDeprecation:
@@ -2176,10 +2176,10 @@ EXTERNAL SOURCES:
 CHECKOUT OPTIONS:
   PurchasesHybridCommon:
     :git: https://github.com/RevenueCat/purchases-hybrid-common.git
-    :tag: 21.5.0
+    :tag: 21.6.0
   PurchasesHybridCommonUI:
     :git: https://github.com/RevenueCat/purchases-hybrid-common.git
-    :tag: 21.5.0
+    :tag: 21.6.0
   RevenueCat:
     :git: https://github.com/RevenueCat/purchases-ios.git
     :tag: 5.107.0
@@ -2195,8 +2195,8 @@ SPEC CHECKSUMS:
   fmt: ba0886e864ebb21d14c98b2e12e164b8002f5b93
   glog: 3cf7cb46f743c4bc758ae3e6d9c15bd1b4cfd6d4
   hermes-engine: a1158910bb7e300b9e3d2f1e2d433f817ec1a4b5
-  PurchasesHybridCommon: a29be3c8d6f6a74cf8fbd67fdf7955c142180d7f
-  PurchasesHybridCommonUI: f516e6d0328741e6fb1ebded39a97fe93a15b096
+  PurchasesHybridCommon: 31b2a1edeff6cf2933611656a8f700a2d7d49126
+  PurchasesHybridCommonUI: c4ba8eaaf6ec999a63ea0f5aed2253fc2c1fffb3
   RCT-Folly: 82921e585c0400eda46fac1068297aa9dfb035e4
   RCTDeprecation: e134f2a2c096a6450f5fcbbe949531f913a2ff04
   RCTRequired: f1a68295837ee8f91e112ed1b5694d12e7ff1784
@@ -2277,12 +2277,12 @@ SPEC CHECKSUMS:
   ReactNativeDependencies: d3b7423ba1e52525e42085c8470109abde583d2e
   RevenueCat: cb79e75e99ed5b38ea77a297093335a6ff57bdbb
   RevenueCatUI: 087ba1ba05e5cbca19bb61148d6ddbb651792817
-  RNPaywalls: 6d6d021384bcfe800610b395bb1b29fab0124f54
-  RNPurchases: 0e9fff06bcec326f114a958283f6709838f128d3
+  RNPaywalls: 5f1cb66bbfcd56408ccd5e5f1ef1f8d8405095f4
+  RNPurchases: 931279fbedf851fb4830359f704c258de1bf3f78
   RNScreens: 3d3d94d97ee39a20fa35de959c32e356439991c7
   SocketRocket: 37aec555668fb852ec12e3c0de59a86ca58f0871
   Yoga: d1c536142c5ff8ec8cd856ab2a7c227a1d875c8e
 
-PODFILE CHECKSUM: 6f9e1397177004b1dadf22e3eabbdc59a2437e28
+PODFILE CHECKSUM: 1b1796b038803e0c6464ca353965647a1bd206c0
 
 COCOAPODS: 1.17.0
