@@ -50,12 +50,12 @@
               {
                 "name": "PurchasesHybridCommon",
                 "git": "https://github.com/RevenueCat/purchases-hybrid-common.git",
-                "tag": "21.6.0"
+                "tag": "21.7.0"
               },
               {
                 "name": "PurchasesHybridCommonUI",
                 "git": "https://github.com/RevenueCat/purchases-hybrid-common.git",
-                "tag": "21.6.0"
+                "tag": "21.7.0"
               }
             ]
           }
