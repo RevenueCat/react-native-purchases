@@ -40,22 +40,22 @@
               {
                 "name": "RevenueCat",
                 "git": "https://github.com/RevenueCat/purchases-ios.git",
-                "tag": "5.107.0"
+                "tag": "5.108.0"
               },
               {
                 "name": "RevenueCatUI",
                 "git": "https://github.com/RevenueCat/purchases-ios.git",
-                "tag": "5.107.0"
+                "tag": "5.108.0"
               },
               {
                 "name": "PurchasesHybridCommon",
                 "git": "https://github.com/RevenueCat/purchases-hybrid-common.git",
-                "tag": "21.7.0"
+                "tag": "21.8.0"
               },
               {
                 "name": "PurchasesHybridCommonUI",
                 "git": "https://github.com/RevenueCat/purchases-hybrid-common.git",
-                "tag": "21.7.0"
+                "tag": "21.8.0"
               }
             ]
           }

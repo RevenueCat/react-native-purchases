@@ -130,7 +130,7 @@
     ]
   },
   "dependencies": {
-    "@revenuecat/purchases-js-hybrid-mappings": "21.7.0",
-    "@revenuecat/purchases-typescript-internal": "21.7.0"
+    "@revenuecat/purchases-js-hybrid-mappings": "21.8.0",
+    "@revenuecat/purchases-typescript-internal": "21.8.0"
   }
 }
