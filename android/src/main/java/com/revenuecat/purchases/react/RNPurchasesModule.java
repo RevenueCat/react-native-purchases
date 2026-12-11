@@ -57,7 +57,7 @@ public class RNPurchasesModule extends ReactContextBaseJavaModule implements Upd
     private static final String AUTHENTICATION_ERROR_EVENT = "Purchases-AuthenticationError";
     private static final String ACCESS_TOKEN_UPDATED_EVENT = "Purchases-AccessTokenUpdated";
     public static final String PLATFORM_NAME = "react-native";
-    public static final String PLUGIN_VERSION = "12.1.0";
+    public static final String PLUGIN_VERSION = "12.2.0";
 
     private final ReactApplicationContext reactContext;
 
