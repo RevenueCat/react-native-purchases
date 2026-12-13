@@ -44,7 +44,7 @@ cocoapods_test_podfiles.each do |podfile|
   files_to_update_phc_version[podfile] = ["phc_version = '{x}'"]
 end
 files_to_update_phc_version['examples/purchaseTesterExpo/app.json'] = ['"tag": "{x}"']
-internal_repo_name = 'react-native-purchases_internal'
+internal_repo_name = current_repo_name
 public_repo_name = 'react-native-purchases'
 package_name = 'react-native-purchases'
 changelog_latest_path = './CHANGELOG.latest.md'
@@ -75,7 +75,7 @@ lane :bump do |options|
     versions_file_path: versions_path,
     is_prerelease: options[:is_prerelease],
     include_purchases_js: true,
-    omit_pr_references_in_changelog_files: true
+    public_repo_name: public_repo_name
   )
   update_hybrids_versions_file(
     versions_file_path: versions_path,
@@ -126,7 +126,7 @@ lane :hotfix do |options|
     files_to_update: files_with_version_number,
     files_to_update_on_latest_stable_releases: files_to_update_on_latest_stable_releases,
     repo_name: internal_repo_name,
-    omit_pr_references_in_changelog_files: true,
+    public_repo_name: public_repo_name,
     dry_run: options[:dry_run]
   )
 end
@@ -332,11 +332,7 @@ end
 
 desc "Tag current branch with current version number"
 lane :tag_current_branch do |options|
-  version_number = current_version_number
-  check_no_git_tag_exists(version_number)
-
-  add_git_tag(tag: version_number)
-  push_git_tags(tag: version_number)
+  create_release_tag(version: current_version_number)
 end
 
 desc "Trigger bump"
@@ -401,12 +397,6 @@ end
 
 def current_version_number
   File.read("../.version").strip
-end
-
-def check_no_git_tag_exists(version_number)
-  if git_tag_exists(tag: version_number, remote: true, remote_name: 'origin')
-    raise "git tag with version #{version_number} already exists!"
-  end
 end
 
 desc "Run maestro E2E tests on iOS"

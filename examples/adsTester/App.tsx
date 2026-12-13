@@ -24,6 +24,7 @@ import {
   TrackableAd,
   useTrackingBannerAdProps,
 } from 'react-native-purchases-admob';
+import ConfiguredRewards from './ConfiguredRewards';
 
 /**
  * Configuration. Everything ships with placeholder / Google test values that
@@ -66,12 +67,13 @@ type FullScreenAd = TrackableAd;
 
 interface FormatProps {
   title: string;
+  rewardAdUnitId?: string;
   create: () => Promise<FullScreenAd> | FullScreenAd;
   show: (ad: FullScreenAd, onResult: (text: string) => void) => Promise<void>;
 }
 
 /** One load/show card per full-screen format. */
-function FormatCard({title, create, show}: FormatProps) {
+function FormatCard({title, rewardAdUnitId, create, show}: FormatProps) {
   const [ad, setAd] = useState<FullScreenAd | null>(null);
   const [status, setStatus] = useState('No ad loaded');
   const [result, setResult] = useState<string | null>(null);
@@ -137,6 +139,9 @@ function FormatCard({title, create, show}: FormatProps) {
   return (
     <View style={styles.card}>
       <Text style={styles.title}>{title}</Text>
+      {rewardAdUnitId !== undefined && (
+        <ConfiguredRewards adUnitId={rewardAdUnitId} />
+      )}
       <Text style={styles.status}>{status}</Text>
       {result != null && <Text style={styles.result}>{result}</Text>}
       <TouchableOpacity
@@ -207,6 +212,7 @@ export default function App() {
         />
         <FormatCard
           title="Rewarded"
+          rewardAdUnitId={AD_UNITS.rewarded}
           create={() =>
             RevenueCatAdMob.createRewardedAd(AD_UNITS.rewarded, {
               placement: 'rewarded_card',
@@ -217,6 +223,7 @@ export default function App() {
         />
         <FormatCard
           title="Rewarded Interstitial"
+          rewardAdUnitId={AD_UNITS.rewardedInterstitial}
           create={() =>
             RevenueCatAdMob.createRewardedInterstitialAd(
               AD_UNITS.rewardedInterstitial,

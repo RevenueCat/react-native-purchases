@@ -86,6 +86,8 @@ function checkErrorCodes(errorCode: PURCHASES_ERROR_CODE): boolean {
       return true;
     case PURCHASES_ERROR_CODE.TEST_STORE_SIMULATED_PURCHASE_ERROR:
       return true;
+    case PURCHASES_ERROR_CODE.ITEM_NOT_PURCHASED_ERROR:
+      return true;
   }
 }
 

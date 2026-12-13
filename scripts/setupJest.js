@@ -826,6 +826,7 @@ NativeModules.RNPurchases = {
   trackAdRewardEarnedUnverified: jest.fn(),
   trackRewardedAdPromptShown: jest.fn(),
   trackRewardedAdPromptAccepted: jest.fn(),
+  getAdRewards: jest.fn(),
   generateRewardVerificationToken: jest.fn(),
   pollRewardVerification: jest.fn()
 };

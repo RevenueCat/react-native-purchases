@@ -11,7 +11,7 @@ import { purchaseSimulatedPackage } from './simulatedstore/purchaseSimulatedPack
 import type { RewardedAdTrackingMetadata, SyncAmazonPurchaseOptions } from '../purchases';
 
 
-const packageVersion = '12.1.0';
+const packageVersion = '12.2.0';
 
 /**
  * Browser implementation of the native module. This will be used in the browser and Expo Go.
@@ -382,6 +382,9 @@ export const browserNativeModuleRNPurchases = {
   },
   trackRewardedAdPromptAccepted: async (_data: any) => {
     methodNotSupportedOnWeb('trackRewardedAdPromptAccepted');
+  },
+  getAdRewards: async (_adUnitId: string) => {
+    methodNotSupportedOnWeb('getAdRewards');
   },
   generateRewardVerificationToken: async (_impressionId: string) => {
     methodNotSupportedOnWeb('generateRewardVerificationToken');
