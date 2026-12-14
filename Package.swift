@@ -1,6 +1,7 @@
 // swift-tools-version: 5.9
 
-// Experimental SwiftPM integration requires React Native 0.88 or later.
+// SwiftPM integration requires React Native 0.88 or later.
+// It is experimental in React Native 0.88 and the default from 0.89.
 
 import PackageDescription
 
