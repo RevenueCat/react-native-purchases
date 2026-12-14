@@ -8,26 +8,33 @@ import {
 import { CustomVariableValue, convertCustomVariablesToNativeMap, type CustomVariables } from './customVariables';
 import { shouldUsePreviewAPIMode } from './utils/environment';
 
-/** How the SDK presents the flow selected by a checkpoint. */
+/**
+ * How the SDK presents the flow selected by a checkpoint.
+ * @experimental This API is experimental and may be changed or removed in a future release.
+ */
 export enum FLOW_PRESENTATION_MODE {
   DEFAULT = 'DEFAULT',
   MODAL_FULL_SCREEN = 'MODAL_FULL_SCREEN',
   MODAL_SHEET = 'MODAL_SHEET',
 }
 
+/** @experimental This API is experimental and may be changed or removed in a future release. */
 export interface ObtainedEntitlement {
   entitlementInfo: PurchasesEntitlementInfo;
 }
 
+/** @experimental This API is experimental and may be changed or removed in a future release. */
 export interface ObtainedProduct {
   product: PurchasesStoreProduct;
 }
 
+/** @experimental This API is experimental and may be changed or removed in a future release. */
 export interface FlowResult {
   obtainedEntitlements: ObtainedEntitlement[];
   obtainedProducts: ObtainedProduct[];
 }
 
+/** @experimental This API is experimental and may be changed or removed in a future release. */
 export interface CheckpointResult {
   /** Null when the checkpoint had nothing to present. */
   flow: FlowResult | null;
@@ -35,28 +42,41 @@ export interface CheckpointResult {
   customer: CustomerInfo;
 }
 
-/** What kind of failure the native SDK needs an error dialog for. */
+/**
+ * What kind of failure the native SDK needs an error dialog for.
+ * @experimental This API is experimental and may be changed or removed in a future release.
+ */
 export type CheckpointErrorKind = 'flowCouldNotBeShown' | 'flowActionFailed' | 'flowResultSyncFailed';
 
+/** @experimental This API is experimental and may be changed or removed in a future release. */
 export interface CheckpointError {
   kind: CheckpointErrorKind;
   code: number;
   message: string;
 }
 
-/** The content of the native error dialog. */
+/**
+ * The content of the native error dialog.
+ * @experimental This API is experimental and may be changed or removed in a future release.
+ */
 export interface CheckpointErrorDialog {
   message: string;
   primaryButtonTitle: string;
 }
 
-/** What to do with a checkpoint error. The SDK owns dialog presentation and acknowledgement. */
+/**
+ * What to do with a checkpoint error. The SDK owns dialog presentation and acknowledgement.
+ * @experimental This API is experimental and may be changed or removed in a future release.
+ */
 export type CheckpointErrorDialogOutcome =
   | { type: 'show'; dialog: CheckpointErrorDialog }
   | { type: 'useDefault' }
   | { type: 'suppress' };
 
-/** How an app-owned checkpoint paywall presentation ended. */
+/**
+ * How an app-owned checkpoint paywall presentation ended.
+ * @experimental This API is experimental and may be changed or removed in a future release.
+ */
 export enum PAYWALL_PRESENTATION_RESULT {
   /** The user continued. Permit checkpoint continuation after purchase synchronization. */
   CONTINUED = 'CONTINUED',
@@ -66,6 +86,7 @@ export enum PAYWALL_PRESENTATION_RESULT {
   NAVIGATED_BACK = 'NAVIGATED_BACK',
 }
 
+/** @experimental This API is experimental and may be changed or removed in a future release. */
 export interface PaywallPresentationParams {
   checkpointIdentifier: string;
   customVariables: CustomVariables;
@@ -77,6 +98,7 @@ export interface PaywallPresentationParams {
  * Presents a checkpoint-selected offering. Dismiss the app-owned UI, then call completion.
  * Throwing or rejecting a returned promise reports NAVIGATED_BACK. Resolving a promise alone
  * does not complete presentation; the completion callback determines the outcome.
+ * @experimental This API is experimental and may be changed or removed in a future release.
  */
 export type PaywallPresenter = (
   params: PaywallPresentationParams,
@@ -88,6 +110,7 @@ type NativeCheckpointErrorDialogOutcome =
   | { type: 'useDefault' }
   | { type: 'suppress' };
 
+/** @experimental This API is experimental and may be changed or removed in a future release. */
 export interface CheckpointParams {
   customVariables?: CustomVariables;
   presentationMode?: FLOW_PRESENTATION_MODE;
@@ -154,11 +177,13 @@ function toNativeErrorDialogOutcome(outcome: CheckpointErrorDialogOutcome): Nati
 /**
  * Calls onPassed only when the app can continue past the checkpoint. It is not called when
  * the user backs out, a blocking error occurs, or another checkpoint owns presentation.
- * Requires iOS 15+ or Android. Checkpoints are an invite-only API.
+ * Requires iOS 15+ or Android and a native development build, including when using Expo.
+ * Not supported in Expo Go, Preview API Mode, or on Web.
  *
  * Returns a function that removes the callback. Call it when the owning screen unmounts;
  * cleanup cancels custom presentation if its handler has not run yet. Already shown UI stays
  * open; dismiss it and call its presentation completion as usual.
+ * @experimental This API is experimental and may be changed or removed in a future release.
  */
 export function checkpoint(
   identifier: string,
@@ -269,6 +294,7 @@ export function checkpoint(
  * `paywallPresenter` overrides this handler. Pass `null` to restore the SDK presenter.
  * Changes affect future checkpoint calls. Each call captures its presenter when `checkpoint` is called,
  * even if presentation starts after the global presenter changes.
+ * @experimental This API is experimental and may be changed or removed in a future release.
  */
 export function setPaywallPresenter(presenter: PaywallPresenter | null): void {
   globalPaywallPresenter = presenter;

@@ -30,6 +30,7 @@ import {
 } from "./customVariables";
 import { checkpoint, setPaywallPresenter } from "./checkpoints";
 
+// Checkpoints exports carry @experimental documentation in their declarations.
 export * from "./checkpoints";
 
 export { PAYWALL_RESULT, type PaywallInteractionEvent } from "@revenuecat/purchases-typescript-internal";
@@ -587,7 +588,15 @@ export interface PresentCustomerCenterParams {
 }
 
 export default class RevenueCatUI {
+  /**
+   * See {@link checkpoint} for native availability and callback lifecycle.
+   * @experimental This API is experimental and may be changed or removed in a future release.
+   */
   public static checkpoint = checkpoint;
+  /**
+   * See {@link setPaywallPresenter} for the global checkpoint presenter.
+   * @experimental This API is experimental and may be changed or removed in a future release.
+   */
   public static setPaywallPresenter = setPaywallPresenter;
 
 
