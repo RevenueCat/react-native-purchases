@@ -8,9 +8,9 @@ Sign up for a free RevenueCat account [here](https://www.revenuecat.com).
 
 This sample uses:
 
-- React Native 0.88.0
+- React Native 0.89.0
 - [react-native-purchases: ^11.0.4](https://www.npmjs.com/package/react-native-purchases)
-- React Native's Swift Package Manager integration on iOS, which is experimental. See the [CocoaPods to SPM migration guide](https://www.revenuecat.com/docs/sdk-guides/react-native-cocoapods-to-spm-migration).
+- React Native's Swift Package Manager integration on iOS. See the [CocoaPods to SPM migration guide](https://www.revenuecat.com/docs/sdk-guides/react-native-cocoapods-to-spm-migration).
 
 See minimum react-native version requirements for RevenueCat's _Purchases_ SDK [here](https://github.com/RevenueCat/react-native-purchases#requirements).
 
@@ -42,19 +42,19 @@ See minimum react-native version requirements for RevenueCat's _Purchases_ SDK [
 
    > git clone https://github.com/RevenueCat/react-native-purchases.git
 
-2. Ensure you have [node package manager (npm)](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) installed on your machine.
+2. Install Node.js and use the repository’s Yarn version (3.6.1).
 
-3. Navigate into the `MagicWeather` directory and install the dependencies using npm
+3. Navigate into the `MagicWeather` directory and install the pinned dependencies
 
    ```
    cd react-native-purchases/examples/MagicWeather
-   npm install
+   yarn install --immutable
    ```
 
 4. On macOS, generate the Swift packages that the iOS project depends on.
 
    ```
-   npx react-native spm update --yes
+   yarn react-native spm update --yes
    ```
 
 5. Open the `Xcode project` file (ios/MagicWeatherReactNative.xcodeproj) and match the `bundle ID` to your App Store package in App Store Connect and RevenueCat.
@@ -74,13 +74,13 @@ See minimum react-native version requirements for RevenueCat's _Purchases_ SDK [
 8. Run the app on a simulator or physical device.
 
 ```
-npm run ios
+yarn ios
 ```
 
 or
 
 ```
-npm run android
+yarn android
 ```
 
 ### Example Flow: Purchasing a Subscription
