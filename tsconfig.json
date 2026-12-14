@@ -3,7 +3,7 @@
     "baseUrl": ".",
     "paths": {
       "react-native-purchases": ["./src/index"],
-      "react-native": ["./node_modules/react-native/types/index.d.ts"]
+      "react-native": ["./node_modules/react-native/types_DEPRECATED/index.d.ts"]
     },
     "allowUnreachableCode": false,
     "allowUnusedLabels": false,

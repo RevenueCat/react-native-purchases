@@ -4,7 +4,8 @@
     "baseUrl": "..",
     "paths": {
       "react-native-purchases": ["../dist/index"],
-      "react-native-purchases-admob": ["./src/index"]
+      "react-native-purchases-admob": ["./src/index"],
+      "react-native": ["./node_modules/react-native/types_DEPRECATED/index.d.ts"]
     },
     "noEmit": true,
     "noUnusedLocals": false,
