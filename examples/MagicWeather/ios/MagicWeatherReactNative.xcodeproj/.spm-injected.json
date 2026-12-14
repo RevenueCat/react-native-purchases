@@ -3,6 +3,7 @@
   "target": "MagicWeatherReactNative",
   "targetUuid": "13B07F861A680F5B00A75B9A",
   "injectedUuids": [
+    "074F3370C5D61C114F081477",
     "17CA21E30A8FFCB9D0FC1E35",
     "27BDE9D743CB351F53154525",
     "3AFDEFB917B01458307FDE0A",
@@ -31,155 +32,34 @@
       "key": "packageProductDependencies"
     }
   ],
-  "buildSettingChanges": [
-    {
-      "configUuid": "13B07F941A680F5B00A75B9A",
-      "createdArrayKeys": [
-        "HEADER_SEARCH_PATHS",
-        "SWIFT_ACTIVE_COMPILATION_CONDITIONS",
-        "FRAMEWORK_SEARCH_PATHS"
-      ],
-      "appendedArrayValues": {
-        "OTHER_LDFLAGS": [
-          "\"$(RN_SPM_REACT_BINARY)\"",
-          "\"$(RN_SPM_REACT_NATIVE_DEPENDENCIES_BINARY)\"",
-          "\"$(RN_SPM_HERMES_BINARY)\""
-        ]
-      },
-      "createdScalars": [
-        "CLANG_CXX_LANGUAGE_STANDARD",
-        "REACT_NATIVE_PATH",
-        "RN_SPM_FLAVOR",
-        "\"RN_SPM_REACT_FRAMEWORK[sdk=iphoneos*]\"",
-        "\"RN_SPM_REACT_BINARY[sdk=iphoneos*]\"",
-        "\"RN_SPM_REACT_SEARCH_PATH[sdk=iphoneos*]\"",
-        "\"RN_SPM_REACT_FRAMEWORK[sdk=iphonesimulator*]\"",
-        "\"RN_SPM_REACT_BINARY[sdk=iphonesimulator*]\"",
-        "\"RN_SPM_REACT_SEARCH_PATH[sdk=iphonesimulator*]\"",
-        "\"RN_SPM_REACT_FRAMEWORK[sdk=macosx*]\"",
-        "\"RN_SPM_REACT_BINARY[sdk=macosx*]\"",
-        "\"RN_SPM_REACT_SEARCH_PATH[sdk=macosx*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_FRAMEWORK[sdk=appletvos*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_BINARY[sdk=appletvos*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_SEARCH_PATH[sdk=appletvos*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_FRAMEWORK[sdk=appletvsimulator*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_BINARY[sdk=appletvsimulator*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_SEARCH_PATH[sdk=appletvsimulator*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_FRAMEWORK[sdk=iphoneos*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_BINARY[sdk=iphoneos*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_SEARCH_PATH[sdk=iphoneos*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_FRAMEWORK[sdk=iphonesimulator*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_BINARY[sdk=iphonesimulator*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_SEARCH_PATH[sdk=iphonesimulator*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_FRAMEWORK[sdk=macosx*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_BINARY[sdk=macosx*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_SEARCH_PATH[sdk=macosx*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_FRAMEWORK[sdk=xros*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_BINARY[sdk=xros*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_SEARCH_PATH[sdk=xros*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_FRAMEWORK[sdk=xrsimulator*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_BINARY[sdk=xrsimulator*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_SEARCH_PATH[sdk=xrsimulator*]\"",
-        "\"RN_SPM_HERMES_FRAMEWORK[sdk=appletvos*]\"",
-        "\"RN_SPM_HERMES_BINARY[sdk=appletvos*]\"",
-        "\"RN_SPM_HERMES_SEARCH_PATH[sdk=appletvos*]\"",
-        "\"RN_SPM_HERMES_FRAMEWORK[sdk=appletvsimulator*]\"",
-        "\"RN_SPM_HERMES_BINARY[sdk=appletvsimulator*]\"",
-        "\"RN_SPM_HERMES_SEARCH_PATH[sdk=appletvsimulator*]\"",
-        "\"RN_SPM_HERMES_FRAMEWORK[sdk=iphoneos*]\"",
-        "\"RN_SPM_HERMES_BINARY[sdk=iphoneos*]\"",
-        "\"RN_SPM_HERMES_SEARCH_PATH[sdk=iphoneos*]\"",
-        "\"RN_SPM_HERMES_FRAMEWORK[sdk=iphonesimulator*]\"",
-        "\"RN_SPM_HERMES_BINARY[sdk=iphonesimulator*]\"",
-        "\"RN_SPM_HERMES_SEARCH_PATH[sdk=iphonesimulator*]\"",
-        "\"RN_SPM_HERMES_FRAMEWORK[sdk=macosx*]\"",
-        "\"RN_SPM_HERMES_BINARY[sdk=macosx*]\"",
-        "\"RN_SPM_HERMES_SEARCH_PATH[sdk=macosx*]\"",
-        "\"RN_SPM_HERMES_FRAMEWORK[sdk=xros*]\"",
-        "\"RN_SPM_HERMES_BINARY[sdk=xros*]\"",
-        "\"RN_SPM_HERMES_SEARCH_PATH[sdk=xros*]\"",
-        "\"RN_SPM_HERMES_FRAMEWORK[sdk=xrsimulator*]\"",
-        "\"RN_SPM_HERMES_BINARY[sdk=xrsimulator*]\"",
-        "\"RN_SPM_HERMES_SEARCH_PATH[sdk=xrsimulator*]\""
-      ],
-      "replacedScalars": {}
-    },
-    {
-      "configUuid": "13B07F951A680F5B00A75B9A",
-      "createdArrayKeys": [
-        "HEADER_SEARCH_PATHS",
-        "FRAMEWORK_SEARCH_PATHS"
-      ],
-      "appendedArrayValues": {
-        "OTHER_LDFLAGS": [
-          "\"$(RN_SPM_REACT_BINARY)\"",
-          "\"$(RN_SPM_REACT_NATIVE_DEPENDENCIES_BINARY)\"",
-          "\"$(RN_SPM_HERMES_BINARY)\""
-        ]
-      },
-      "createdScalars": [
-        "CLANG_CXX_LANGUAGE_STANDARD",
-        "REACT_NATIVE_PATH",
-        "RN_SPM_FLAVOR",
-        "\"RN_SPM_REACT_FRAMEWORK[sdk=iphoneos*]\"",
-        "\"RN_SPM_REACT_BINARY[sdk=iphoneos*]\"",
-        "\"RN_SPM_REACT_SEARCH_PATH[sdk=iphoneos*]\"",
-        "\"RN_SPM_REACT_FRAMEWORK[sdk=iphonesimulator*]\"",
-        "\"RN_SPM_REACT_BINARY[sdk=iphonesimulator*]\"",
-        "\"RN_SPM_REACT_SEARCH_PATH[sdk=iphonesimulator*]\"",
-        "\"RN_SPM_REACT_FRAMEWORK[sdk=macosx*]\"",
-        "\"RN_SPM_REACT_BINARY[sdk=macosx*]\"",
-        "\"RN_SPM_REACT_SEARCH_PATH[sdk=macosx*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_FRAMEWORK[sdk=appletvos*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_BINARY[sdk=appletvos*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_SEARCH_PATH[sdk=appletvos*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_FRAMEWORK[sdk=appletvsimulator*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_BINARY[sdk=appletvsimulator*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_SEARCH_PATH[sdk=appletvsimulator*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_FRAMEWORK[sdk=iphoneos*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_BINARY[sdk=iphoneos*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_SEARCH_PATH[sdk=iphoneos*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_FRAMEWORK[sdk=iphonesimulator*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_BINARY[sdk=iphonesimulator*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_SEARCH_PATH[sdk=iphonesimulator*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_FRAMEWORK[sdk=macosx*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_BINARY[sdk=macosx*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_SEARCH_PATH[sdk=macosx*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_FRAMEWORK[sdk=xros*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_BINARY[sdk=xros*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_SEARCH_PATH[sdk=xros*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_FRAMEWORK[sdk=xrsimulator*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_BINARY[sdk=xrsimulator*]\"",
-        "\"RN_SPM_REACT_NATIVE_DEPENDENCIES_SEARCH_PATH[sdk=xrsimulator*]\"",
-        "\"RN_SPM_HERMES_FRAMEWORK[sdk=appletvos*]\"",
-        "\"RN_SPM_HERMES_BINARY[sdk=appletvos*]\"",
-        "\"RN_SPM_HERMES_SEARCH_PATH[sdk=appletvos*]\"",
-        "\"RN_SPM_HERMES_FRAMEWORK[sdk=appletvsimulator*]\"",
-        "\"RN_SPM_HERMES_BINARY[sdk=appletvsimulator*]\"",
-        "\"RN_SPM_HERMES_SEARCH_PATH[sdk=appletvsimulator*]\"",
-        "\"RN_SPM_HERMES_FRAMEWORK[sdk=iphoneos*]\"",
-        "\"RN_SPM_HERMES_BINARY[sdk=iphoneos*]\"",
-        "\"RN_SPM_HERMES_SEARCH_PATH[sdk=iphoneos*]\"",
-        "\"RN_SPM_HERMES_FRAMEWORK[sdk=iphonesimulator*]\"",
-        "\"RN_SPM_HERMES_BINARY[sdk=iphonesimulator*]\"",
-        "\"RN_SPM_HERMES_SEARCH_PATH[sdk=iphonesimulator*]\"",
-        "\"RN_SPM_HERMES_FRAMEWORK[sdk=macosx*]\"",
-        "\"RN_SPM_HERMES_BINARY[sdk=macosx*]\"",
-        "\"RN_SPM_HERMES_SEARCH_PATH[sdk=macosx*]\"",
-        "\"RN_SPM_HERMES_FRAMEWORK[sdk=xros*]\"",
-        "\"RN_SPM_HERMES_BINARY[sdk=xros*]\"",
-        "\"RN_SPM_HERMES_SEARCH_PATH[sdk=xros*]\"",
-        "\"RN_SPM_HERMES_FRAMEWORK[sdk=xrsimulator*]\"",
-        "\"RN_SPM_HERMES_BINARY[sdk=xrsimulator*]\"",
-        "\"RN_SPM_HERMES_SEARCH_PATH[sdk=xrsimulator*]\""
-      ],
-      "replacedScalars": {}
-    }
-  ],
+  "xcconfig": {
+    "fileRefUuid": "074F3370C5D61C114F081477",
+    "configUuids": [
+      "13B07F941A680F5B00A75B9A",
+      "13B07F951A680F5B00A75B9A"
+    ],
+    "includedByConfigUuids": [],
+    "removedPodsRootReactNativePath": false
+  },
   "generatedSources": {},
   "scriptPhases": {},
+  "linkedFrameworks": [
+    {
+      "id": "react",
+      "frameworkName": "React"
+    },
+    {
+      "id": "react-native-dependencies",
+      "frameworkName": "ReactNativeDependencies"
+    },
+    {
+      "id": "hermes",
+      "frameworkName": "hermesvm"
+    }
+  ],
   "artifactsVersionOverride": null,
   "configCommand": null,
+  "cxxApiDefines": [],
   "scheme": {
     "file": "MagicWeatherReactNative.xcscheme",
     "created": false

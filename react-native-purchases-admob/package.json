@@ -1,7 +1,7 @@
 {
   "name": "react-native-purchases-admob",
   "title": "React Native Purchases AdMob",
-  "version": "12.2.0",
+  "version": "12.3.0",
   "description": "RevenueCat adapter for react-native-google-mobile-ads: automatic ad tracking and rewarded-ad reward verification.",
   "main": "lib/commonjs/index",
   "module": "lib/module/index",
@@ -41,31 +41,31 @@
   "readmeFilename": "README.md",
   "devDependencies": {
     "@types/jest": "^29.5.12",
-    "@types/react": "^18.2.44",
-    "@types/react-dom": "~18.2.0",
-    "@types/react-test-renderer": "^18.0.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "~19.3.0",
+    "@types/react-test-renderer": "^19.1.0",
     "jest": "^29.7.0",
     "jest-react-native": "^18.0.0",
     "prettier": "^2.0.5",
-    "react": "18.2.0",
-    "react-native": "0.78.0",
+    "react": "19.3.0",
+    "react-native": "0.88.0",
     "react-native-builder-bob": "^0.20.0",
     "react-native-google-mobile-ads": "^17.0.0",
-    "react-test-renderer": "18.2.0",
+    "react-test-renderer": "19.3.0",
     "ts-jest": "^29.1.2",
     "tslint": "^5.20.0",
     "tslint-config-prettier": "^1.18.0",
     "typescript": "^5.2.2"
   },
   "resolutions": {
-    "@types/react": "^18.2.44",
-    "@types/react-dom": "18.2.0"
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "19.3.0"
   },
   "peerDependencies": {
     "react": "*",
     "react-native": ">= 0.88.0",
     "react-native-google-mobile-ads": ">= 17.0.0 < 18.0.0",
-    "react-native-purchases": "12.2.0"
+    "react-native-purchases": "12.3.0"
   },
   "packageManager": "yarn@3.6.1+sha512.de524adec81a6c3d7a26d936d439d2832e351cdfc5728f9d91f3fc85dd20b04391c038e9b4ecab11cae2b0dd9f0d55fd355af766bc5c1a7f8d25d96bb2a0b2ca",
   "jest": {

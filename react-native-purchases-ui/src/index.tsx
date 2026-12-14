@@ -30,6 +30,7 @@ import {
 } from "./customVariables";
 import { checkpoint, setPaywallPresenter } from "./checkpoints";
 
+// Checkpoints exports carry @experimental documentation in their declarations.
 export * from "./checkpoints";
 
 export { PAYWALL_RESULT, type PaywallInteractionEvent } from "@revenuecat/purchases-typescript-internal";
@@ -130,9 +131,31 @@ const NativePaywallFooter = !usingPreviewAPIMode && UIManager.getViewManagerConf
   ? requireNativeComponent<NativeFooterPaywallViewProps>('RCPaywallFooterView')
   : null;
 
+type PresentedPaywallEvent = `${typeof PRESENTED_PAYWALL_EVENT_PREFIX}${string}`;
+
+type PaywallEvents = {
+  safeAreaInsetsDidChange: [{ bottom: number }];
+  [presentedPaywallEvent: PresentedPaywallEvent]: [any];
+};
+
+type CustomerCenterEvents = {
+  onFeedbackSurveyCompleted: [{ feedbackSurveyOptionId: string }];
+  onShowingManageSubscriptions: [];
+  onRestoreCompleted: [{ customerInfo: CustomerInfo }];
+  onRestoreFailed: [{ error: unknown }];
+  onRestoreStarted: [];
+  onRefundRequestStarted: [{ productIdentifier: string }];
+  onRefundRequestCompleted: [{ productIdentifier: string; refundRequestStatus: REFUND_REQUEST_STATUS }];
+  onManagementOptionSelected: [CustomerCenterManagementOptionEvent];
+  onCustomActionSelected: [{ actionId: string; purchaseIdentifier: string | null }];
+  onPromotionalOfferSucceeded: [{ customerInfo: CustomerInfo; transaction: PurchasesStoreTransaction; offerId: string }];
+};
+
 // Only create event emitters if native modules are available
-const eventEmitter = !usingPreviewAPIMode && RNPaywalls ? new NativeEventEmitter(RNPaywalls) : null;
-const customerCenterEventEmitter = !usingPreviewAPIMode && RNCustomerCenter ? new NativeEventEmitter(RNCustomerCenter) : null;
+const eventEmitter = !usingPreviewAPIMode && RNPaywalls ? new NativeEventEmitter<PaywallEvents>(RNPaywalls) : null;
+const customerCenterEventEmitter = !usingPreviewAPIMode && RNCustomerCenter
+  ? new NativeEventEmitter<CustomerCenterEvents>(RNCustomerCenter)
+  : null;
 
 // Native error events carry the flat ErrorContainer.info dictionary, whose code is a number.
 function withNormalizedError(event: any): { error: PurchasesError } {
@@ -587,7 +610,15 @@ export interface PresentCustomerCenterParams {
 }
 
 export default class RevenueCatUI {
+  /**
+   * See {@link checkpoint} for native availability and callback lifecycle.
+   * @experimental This API is experimental and may be changed or removed in a future release.
+   */
   public static checkpoint = checkpoint;
+  /**
+   * See {@link setPaywallPresenter} for the global checkpoint presenter.
+   * @experimental This API is experimental and may be changed or removed in a future release.
+   */
   public static setPaywallPresenter = setPaywallPresenter;
 
 
@@ -700,7 +731,7 @@ export default class RevenueCatUI {
     const jsResumesPurchase = typeof callbacks.onPurchasePackageInitiated === 'function';
     const subscribedNames = callbackNames.filter(name => name !== 'onPurchasePackageInitiated' || jsResumesPurchase);
     const subscriptions = subscribedNames.map(name =>
-      emitter.addListener(PRESENTED_PAYWALL_EVENT_PREFIX + name, (payload: any) => {
+      emitter.addListener((PRESENTED_PAYWALL_EVENT_PREFIX + name) as PresentedPaywallEvent, (payload: any) => {
         if (payload?.presentationId !== presentationId) return;
         const eventPayload = { ...payload };
         delete eventPayload.presentationId;
@@ -945,7 +976,7 @@ export default class RevenueCatUI {
       if (callbacks.onRestoreFailed) {
         const subscription = customerCenterEventEmitter?.addListener(
           'onRestoreFailed',
-          (event: { error: PurchasesError }) => callbacks.onRestoreFailed &&
+          (event: { error: unknown }) => callbacks.onRestoreFailed &&
             callbacks.onRestoreFailed(withNormalizedError(event))
         );
         if (subscription) {

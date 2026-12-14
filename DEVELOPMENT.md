@@ -6,7 +6,7 @@ Setup the development by running:
 yarn bootstrap
 ```
 
-That will link the local package so that changes are automatically applied to the purchaseTesterTypescript example. MagicWeather will not point to the local package and will point to the latest release instead.
+That links the local SDK into the `purchaseTesterTypescript` example. The example uses React Native 0.89.0 and keeps its existing Git-sourced CocoaPods setup on iOS. To set up only this bare example, without preparing the Expo app, run `yarn install --immutable`, `yarn build`, and `yarn ui prepare` from the repository root, followed by `yarn example pods` for iOS. Magic Weather uses the published SDK version declared in its own project.
 
 ---
 
@@ -18,7 +18,7 @@ If you have a connected device, the app will run on that device. If not, it will
 
 You can install Flipper https://fbflipper.com/docs/features/index in your machine as a helper for debugging. I don't think it works with physical iOS devices.
 
-MagicWeather should be run from its directory directly since it's a completely separate proyect. Do `yarn` to build the dependencies then `yarn pods` and `yarn ios` or `yarn android` to run it.
+Magic Weather is a separate project. Follow its [setup instructions](examples/MagicWeather/README.md); the iOS app uses Swift Package Manager and does not run CocoaPods.
 
 ---
 

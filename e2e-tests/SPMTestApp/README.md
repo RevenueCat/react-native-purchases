@@ -1,7 +1,7 @@
 # SPMTestApp
 
-A minimal iOS app based on the React Native 0.88.0 community template, with
-its Xcode project already configured for Swift Package Manager. This version
+A minimal iOS app using React Native 0.89.0, with its Xcode project already
+configured for Swift Package Manager. This version
 includes React Native's fix for preserving library symlinks during autolinking
 resyncs. The app imports both SDKs so Metro bundles their JavaScript; it does not
 configure purchases or require an API key.
@@ -9,7 +9,7 @@ configure purchases or require an API key.
 React Native generates the Xcode scheme's autolinking pre-action and the matching
 build phase. Keep these scripts generated; `spm update` refreshes them.
 
-React Native Community CLI 21.0.0 discovers the SPM-configured project without
+React Native Community CLI 21.1.2 discovers the SPM-configured project without
 a Podfile. The fixture declares `@react-native/community-cli-plugin` at the same
 version as React Native so the CLI can load the SPM and Metro commands. It is
 installed independently of the root Yarn workspace.
@@ -31,7 +31,7 @@ yarn workspace react-native-purchases-ui pack --out "$PWD/build/spm-ci/react-nat
 
 cd e2e-tests/SPMTestApp
 npm ci --ignore-scripts --no-audit --no-fund
-npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund \
+npm install --no-save --ignore-scripts --no-audit --no-fund \
   ../../build/spm-ci/react-native-purchases.tgz ../../build/spm-ci/react-native-purchases-ui.tgz
 cd ios
 node ../node_modules/react-native/scripts/setup-apple-spm.js update --yes

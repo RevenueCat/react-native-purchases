@@ -1,6 +1,7 @@
 // swift-tools-version: 5.9
 
-// Experimental SwiftPM integration requires React Native 0.88 or later.
+// SwiftPM integration requires React Native 0.88 or later.
+// It is experimental in React Native 0.88 and the default from 0.89.
 
 import PackageDescription
 
@@ -15,7 +16,7 @@ let package = Package(
         // Resolved from the autolinker's ios/build/generated/autolinking/libs/<SwiftPM name>
         // symlink: four levels up reaches ios/build, where RN generates xcframeworks.
         .package(name: "ReactNative", path: "../../../../xcframeworks"),
-        .package(url: "https://github.com/RevenueCat/purchases-hybrid-common", exact: "21.8.0"),
+        .package(url: "https://github.com/RevenueCat/purchases-hybrid-common", exact: "21.9.1"),
     ],
     targets: [
         .target(
