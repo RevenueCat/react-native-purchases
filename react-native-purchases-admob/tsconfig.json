@@ -4,7 +4,7 @@
     "paths": {
       "react-native-purchases": ["../dist/index"],
       "react-native-purchases-admob": ["./src/index"],
-      "react-native": ["./node_modules/react-native/types_DEPRECATED/index.d.ts"]
+      "react-native": ["./node_modules/react-native/types_generated/index.d.ts"]
     },
     "allowUnreachableCode": false,
     "allowUnusedLabels": false,

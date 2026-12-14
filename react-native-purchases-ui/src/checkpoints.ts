@@ -129,6 +129,18 @@ const PASSED_EVENT = 'Checkpoints-onPassed';
 const ERROR_DIALOG_REQUESTED_EVENT = 'Checkpoints-onErrorDialogRequested';
 const ERROR_EVENT = 'Checkpoints-onError';
 const PRESENT_PAYWALL_EVENT = 'Checkpoints-onPaywallPresentation';
+
+type CheckpointEvents = {
+  [PASSED_EVENT]: [{ callId: string; result: CheckpointResult }];
+  [ERROR_EVENT]: [{ callId: string }];
+  [ERROR_DIALOG_REQUESTED_EVENT]: [{ callId: string; requestId: string; error: CheckpointError }];
+  [PRESENT_PAYWALL_EVENT]: [{
+    callId: string;
+    requestId: string;
+    params: Omit<PaywallPresentationParams, 'customVariables'> & { customVariables?: Record<string, unknown> | null };
+  }];
+};
+
 let nextCallId = 0;
 const callIdPrefix = `${Date.now()}-${Math.random()}`;
 let globalPaywallPresenter: PaywallPresenter | null = null;
@@ -193,7 +205,7 @@ export function checkpoint(
   const native = nativeCheckpoints();
   const callId = `${callIdPrefix}-${++nextCallId}`;
   const paywallPresenter = params.paywallPresenter === undefined ? globalPaywallPresenter : params.paywallPresenter;
-  const emitter = new NativeEventEmitter(native);
+  const emitter = new NativeEventEmitter<CheckpointEvents>(native);
   const errorDialogFactory = params.errorDialogFactory;
   let isCallbackActive = true;
   let detached = false;
