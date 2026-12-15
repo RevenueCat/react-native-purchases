@@ -2,6 +2,10 @@
 
 This file provides guidance to AI coding agents when working with code in this repository.
 
+## Where to make changes
+
+RevenueCat employees should make SDK changes in [`RevenueCat/purchases`](https://github.com/RevenueCat/purchases). External contributors should open pull requests in [`RevenueCat/react-native-purchases`](https://github.com/RevenueCat/react-native-purchases).
+
 ## Project Overview
 
 RevenueCat's official React Native SDK for in-app purchases and subscriptions. Provides a TypeScript API that wraps native iOS and Android SDKs, with web support and browser fallback for web, Expo Go, and Rork Sandbox environments.
