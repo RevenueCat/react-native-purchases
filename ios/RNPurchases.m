@@ -139,24 +139,21 @@ RCT_EXPORT_METHOD(setAllowSharingStoreAccount:(BOOL)allowSharingStoreAccount) {
 #pragma GCC diagnostic pop
 }
 
-RCT_REMAP_METHOD(getOfferings,
-                 getOfferingsWithResolve:(RCTPromiseResolveBlock)resolve
-                 reject:(RCTPromiseRejectBlock)reject) {
+RCT_EXPORT_METHOD(getOfferings:(RCTPromiseResolveBlock)resolve
+                  reject:(RCTPromiseRejectBlock)reject) {
     [RCCommonFunctionality getOfferingsWithCompletionBlock:[self getResponseCompletionBlockWithResolve:resolve
                                                                                                 reject:reject]];
 }
 
-RCT_REMAP_METHOD(syncAttributesAndOfferingsIfNeeded,
-                 syncAttributesAndOfferingsIfNeededWithResolve:(RCTPromiseResolveBlock)resolve
-                 reject:(RCTPromiseRejectBlock)reject) {
+RCT_EXPORT_METHOD(syncAttributesAndOfferingsIfNeeded:(RCTPromiseResolveBlock)resolve
+                  reject:(RCTPromiseRejectBlock)reject) {
     [RCCommonFunctionality syncAttributesAndOfferingsIfNeededWithCompletionBlock:[self getResponseCompletionBlockWithResolve:resolve
                                                                                                 reject:reject]];
 }
 
-RCT_REMAP_METHOD(setAppstackAttributionParams,
-                 setAppstackAttributionParamsWithData:(NSDictionary *)data
-                 resolve:(RCTPromiseResolveBlock)resolve
-                 reject:(RCTPromiseRejectBlock)reject) {
+RCT_EXPORT_METHOD(setAppstackAttributionParams:(NSDictionary *)data
+                  resolve:(RCTPromiseResolveBlock)resolve
+                  reject:(RCTPromiseRejectBlock)reject) {
     [RCCommonFunctionality setAppstackAttributionParams:data completionBlock:[self getResponseCompletionBlockWithResolve:resolve
                                                                                                 reject:reject]];
 }
@@ -181,38 +178,35 @@ RCT_EXPORT_METHOD(getProductInfo:(NSArray *)products
     }];
 }
 
-RCT_REMAP_METHOD(purchaseProduct,
-                 purchaseProduct:(NSString *)productIdentifier
-                 upgradeInfo:(NSDictionary *)upgradeInfo
-                 type:(NSString *)type
-                 signedDiscountTimestamp:(NSString *)signedDiscountTimestamp
-                 googleInfo:(NSDictionary *)googleInfo
-                 presentedOfferingContext:(NSDictionary *)presentedOfferingDictionary
-                 resolve:(RCTPromiseResolveBlock)resolve
-                 reject:(RCTPromiseRejectBlock)reject) {
+RCT_EXPORT_METHOD(purchaseProduct:(NSString *)productIdentifier
+                  upgradeInfo:(NSDictionary *)upgradeInfo
+                  type:(NSString *)type
+                  discountTimestamp:(NSString *)discountTimestamp
+                  googleInfo:(NSDictionary *)googleInfo
+                  presentedOfferingContext:(NSDictionary *)presentedOfferingContext
+                  resolve:(RCTPromiseResolveBlock)resolve
+                  reject:(RCTPromiseRejectBlock)reject) {
     [RCCommonFunctionality purchaseProduct:productIdentifier.mappingNSNullToNil
-                   signedDiscountTimestamp:signedDiscountTimestamp.mappingNSNullToNil
+                   signedDiscountTimestamp:discountTimestamp.mappingNSNullToNil
                            completionBlock:[self getResponseCompletionBlockWithResolve:resolve reject:reject]];
 }
 
 
-RCT_REMAP_METHOD(purchasePackage,
-                 purchasePackage:(NSString *)packageIdentifier
-                 presentedOfferingContext:(NSDictionary *)presentedOfferingContext
-                 upgradeInfo:(NSDictionary *)upgradeInfo
-                 signedDiscountTimestamp:(NSString *)signedDiscountTimestamp
-                 googleInfo:(NSDictionary *)googleInfo
-                 resolve:(RCTPromiseResolveBlock)resolve
-                 reject:(RCTPromiseRejectBlock)reject) {
+RCT_EXPORT_METHOD(purchasePackage:(NSString *)packageIdentifier
+                  presentedOfferingContext:(NSDictionary *)presentedOfferingContext
+                  upgradeInfo:(NSDictionary *)upgradeInfo
+                  discountTimestamp:(NSString *)discountTimestamp
+                  googleInfo:(NSDictionary *)googleInfo
+                  resolve:(RCTPromiseResolveBlock)resolve
+                  reject:(RCTPromiseRejectBlock)reject) {
     [RCCommonFunctionality purchasePackage:packageIdentifier.mappingNSNullToNil
                   presentedOfferingContext:presentedOfferingContext.mappingNSNullToNil
-                   signedDiscountTimestamp:signedDiscountTimestamp.mappingNSNullToNil
+                   signedDiscountTimestamp:discountTimestamp.mappingNSNullToNil
                            completionBlock:[self getResponseCompletionBlockWithResolve:resolve reject:reject]];
 }
 
-RCT_REMAP_METHOD(restorePurchases,
-                 restorePurchasesWithResolve:(RCTPromiseResolveBlock)resolve
-                 reject:(RCTPromiseRejectBlock)reject) {
+RCT_EXPORT_METHOD(restorePurchases:(RCTPromiseResolveBlock)resolve
+                  reject:(RCTPromiseRejectBlock)reject) {
     [RCCommonFunctionality restorePurchasesWithCompletionBlock:[self getResponseCompletionBlockWithResolve:resolve
                                                                                                     reject:reject]];
 }
@@ -221,22 +215,19 @@ RCT_EXPORT_METHOD(syncPurchases) {
     [RCCommonFunctionality syncPurchasesWithCompletionBlock:nil];
 }
 
-RCT_REMAP_METHOD(syncPurchasesForResult,
-                 syncPurchasesForResultWithResolve:(RCTPromiseResolveBlock)resolve
-                 reject:(RCTPromiseRejectBlock)reject) {
+RCT_EXPORT_METHOD(syncPurchasesForResult:(RCTPromiseResolveBlock)resolve
+                  reject:(RCTPromiseRejectBlock)reject) {
     [RCCommonFunctionality syncPurchasesWithCompletionBlock:[self getResponseCompletionBlockWithResolve:resolve
                                                                                                 reject:reject]];
 }
 
-RCT_REMAP_METHOD(getAppUserID,
-                 getAppUserIDWithResolve:(RCTPromiseResolveBlock)resolve
-                 reject:(RCTPromiseRejectBlock)reject) {
+RCT_EXPORT_METHOD(getAppUserID:(RCTPromiseResolveBlock)resolve
+                  reject:(RCTPromiseRejectBlock)reject) {
     resolve([RCCommonFunctionality appUserID]);
 }
 
-RCT_REMAP_METHOD(getStorefront,
-                 getStorefrontWithResolve:(RCTPromiseResolveBlock)resolve
-                 reject:(RCTPromiseRejectBlock)reject) {
+RCT_EXPORT_METHOD(getStorefront:(RCTPromiseResolveBlock)resolve
+                  reject:(RCTPromiseRejectBlock)reject) {
   [RCCommonFunctionality getStorefrontWithCompletion:^(NSDictionary<NSString *,id> * _Nullable storefront) {
     resolve(storefront);
   }];
@@ -249,14 +240,12 @@ RCT_EXPORT_METHOD(logIn:(nonnull NSString *)appUserID
                               completionBlock:[self getResponseCompletionBlockWithResolve:resolve reject:reject]];
 }
 
-RCT_REMAP_METHOD(logOut,
-                 logOutWithResolve:(RCTPromiseResolveBlock)resolve
-                 reject:(RCTPromiseRejectBlock)reject) {
+RCT_EXPORT_METHOD(logOut:(RCTPromiseResolveBlock)resolve
+                  reject:(RCTPromiseRejectBlock)reject) {
     [RCCommonFunctionality logOutWithCompletionBlock:[self getResponseCompletionBlockWithResolve:resolve reject:reject]];
 }
 
-RCT_REMAP_METHOD(setDebugLogsEnabled,
-                 debugLogsEnabled:(BOOL)enabled) {
+RCT_EXPORT_METHOD(setDebugLogsEnabled:(BOOL)enabled) {
     [RCCommonFunctionality setDebugLogsEnabled:enabled];
 }
 
@@ -270,9 +259,8 @@ RCT_EXPORT_METHOD(setSimulatesAskToBuyInSandbox:(BOOL)simulatesAskToBuyInSandbox
     [RCCommonFunctionality setSimulatesAskToBuyInSandbox:simulatesAskToBuyInSandbox];
 }
 
-RCT_REMAP_METHOD(getCustomerInfo,
-                 customerInfoWithResolve:(RCTPromiseResolveBlock)resolve
-                 reject:(RCTPromiseRejectBlock)reject) {
+RCT_EXPORT_METHOD(getCustomerInfo:(RCTPromiseResolveBlock)resolve
+                  reject:(RCTPromiseRejectBlock)reject) {
     [RCCommonFunctionality getCustomerInfoWithCompletionBlock:[self getResponseCompletionBlockWithResolve:resolve reject:reject]];
 }
 
@@ -289,9 +277,8 @@ RCT_EXPORT_METHOD(enableAdServicesAttributionTokenCollection)
     #endif
 }
 
-RCT_REMAP_METHOD(isAnonymous,
-                 isAnonymousWithResolve:(RCTPromiseResolveBlock)resolve
-                 reject:(RCTPromiseRejectBlock)reject) {
+RCT_EXPORT_METHOD(isAnonymous:(RCTPromiseResolveBlock)resolve
+                  reject:(RCTPromiseRejectBlock)reject) {
     resolve(@([RCCommonFunctionality isAnonymous]));
 }
 
@@ -316,11 +303,10 @@ RCT_EXPORT_METHOD(invalidateCustomerInfoCache) {
     [RCCommonFunctionality invalidateCustomerInfoCache];
 }
 
-RCT_REMAP_METHOD(getPromotionalOffer,
-                 getPromotionalOfferForProductIdentifier:(NSString *)productIdentifier
-                 discount:(NSString *)discount
-                 resolve:(RCTPromiseResolveBlock)resolve
-                 reject:(RCTPromiseRejectBlock)reject) {
+RCT_EXPORT_METHOD(getPromotionalOffer:(NSString *)productIdentifier
+                  discount:(NSString *)discount
+                  resolve:(RCTPromiseResolveBlock)resolve
+                  reject:(RCTPromiseRejectBlock)reject) {
     [RCCommonFunctionality promotionalOfferForProductIdentifier:productIdentifier.mappingNSNullToNil
                                                        discount:discount.mappingNSNullToNil
                                                 completionBlock:[self getResponseCompletionBlockWithResolve:resolve reject:reject]];
@@ -392,8 +378,8 @@ RCT_EXPORT_METHOD(purchasePackageWithWinBackOffer:(nonnull NSString *)packageID
 #pragma mark - Subscriber Attributes
 
 RCT_EXPORT_METHOD(setProxyURLString:(nullable NSString *)proxyURLString
-                  resolver:(RCTPromiseResolveBlock)resolve
-                  rejecter:(RCTPromiseRejectBlock)reject) {
+                  resolve:(RCTPromiseResolveBlock)resolve
+                  reject:(RCTPromiseRejectBlock)reject) {
     [RCCommonFunctionality setProxyURLString:proxyURLString.mappingNSNullToNil];
     resolve(nil); // Resolve the promise with no value
 }
@@ -510,10 +496,9 @@ RCT_EXPORT_METHOD(overridePreferredLocale:(nullable NSString *)locale) {
     [RCCommonFunctionality overridePreferredLocale:locale.mappingNSNullToNil];
 }
 
-RCT_REMAP_METHOD(canMakePayments,
-                 canMakePaymentsWithFeatures:(NSArray<NSNumber *> *)features
-                 resolve:(RCTPromiseResolveBlock)resolve
-                 reject:(RCTPromiseRejectBlock)reject) {
+RCT_EXPORT_METHOD(canMakePayments:(NSArray<NSNumber *> *)features
+                  resolve:(RCTPromiseResolveBlock)resolve
+                  reject:(RCTPromiseRejectBlock)reject) {
       resolve(@([RCCommonFunctionality canMakePaymentsWithFeatures:features.mappingNSNullToNil]));
 }
 
@@ -610,9 +595,8 @@ RCT_EXPORT_METHOD(showInAppMessages:(NSArray<NSNumber *> *)messageTypes
     #endif
 }
 
-RCT_REMAP_METHOD(isConfigured,
-                 isConfiguredWithResolve:(RCTPromiseResolveBlock)resolve
-                 reject:(RCTPromiseRejectBlock)reject) {
+RCT_EXPORT_METHOD(isConfigured:(RCTPromiseResolveBlock)resolve
+                  reject:(RCTPromiseRejectBlock)reject) {
     resolve(@(RCPurchases.isConfigured));
 }
 
@@ -624,9 +608,8 @@ RCT_EXPORT_METHOD(logInWithIdentity:(NSDictionary *)identity
                              completionBlock:[self getResponseCompletionBlockWithResolve:resolve reject:reject]];
 }
 
-RCT_REMAP_METHOD(getCurrentAccessToken,
-                 getCurrentAccessTokenWithResolve:(RCTPromiseResolveBlock)resolve
-                 reject:(RCTPromiseRejectBlock)reject) {
+RCT_EXPORT_METHOD(getCurrentAccessToken:(RCTPromiseResolveBlock)resolve
+                  reject:(RCTPromiseRejectBlock)reject) {
     resolve(RCCommonFunctionality.currentAccessToken);
 }
 
@@ -783,6 +766,40 @@ RCT_EXPORT_METHOD(pollRewardVerification:(NSString *)clientTransactionId
                                                         trackingMetadata:trackingMetadata.mappingNSNullToNil
                                                              completion:[self getResponseCompletionBlockWithResolve:resolve
                                                                                                              reject:reject]];
+}
+
+#pragma mark -
+#pragma mark Android-only Methods
+
+RCT_EXPORT_METHOD(purchaseSubscriptionOption:(NSString *)productIdentifier
+                  optionIdentifier:(NSString *)optionIdentifier
+                  upgradeInfo:(NSDictionary *)upgradeInfo
+                  discountTimestamp:(NSString *)discountTimestamp
+                  googleInfo:(NSDictionary *)googleInfo
+                  presentedOfferingContext:(NSDictionary *)presentedOfferingContext
+                  resolve:(RCTPromiseResolveBlock)resolve
+                  reject:(RCTPromiseRejectBlock)reject) {
+    [self rejectPromiseWithBlock:reject unsupportedErrorDescription:@"purchaseSubscriptionOption is only available on Android."];
+}
+
+RCT_EXPORT_METHOD(setDebugEventListener) {
+    // iOS doesn't emit debug events.
+}
+
+RCT_EXPORT_METHOD(syncAmazonPurchase:(NSDictionary *)options
+                  resolve:(RCTPromiseResolveBlock)resolve
+                  reject:(RCTPromiseRejectBlock)reject) {
+    [self rejectPromiseWithBlock:reject unsupportedErrorDescription:@"syncAmazonPurchase is only available on Android."];
+}
+
+RCT_EXPORT_METHOD(syncObserverModeAmazonPurchase:(NSString *)productID
+                  receiptID:(NSString *)receiptID
+                  amazonUserID:(NSString *)amazonUserID
+                  isoCurrencyCode:(nullable NSString *)isoCurrencyCode
+                  price:(nullable NSNumber *)price
+                  resolve:(RCTPromiseResolveBlock)resolve
+                  reject:(RCTPromiseRejectBlock)reject) {
+    [self rejectPromiseWithBlock:reject unsupportedErrorDescription:@"syncObserverModeAmazonPurchase is only available on Android."];
 }
 
 #pragma mark -
