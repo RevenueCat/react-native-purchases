@@ -21,6 +21,7 @@ import com.facebook.react.modules.core.DeviceEventManagerModule;
 import com.revenuecat.purchases.CustomerInfo;
 import com.revenuecat.purchases.DangerousSettings;
 import com.revenuecat.purchases.Purchases;
+import com.revenuecat.purchases.PurchasesErrorCode;
 import com.revenuecat.purchases.Store;
 import com.revenuecat.purchases.common.PlatformInfo;
 import com.revenuecat.purchases.hybridcommon.AuthenticationKt;
@@ -97,7 +98,7 @@ public class RNPurchasesModule extends ReactContextBaseJavaModule implements Upd
     }
 
     @ReactMethod
-    public void removeListeners(Integer count) {
+    public void removeListeners(double count) {
         // Keep: Required for RN built in Event Emitter Calls.
     }
 
@@ -202,8 +203,7 @@ public class RNPurchasesModule extends ReactContextBaseJavaModule implements Upd
 
             @Override
             public void onError(ErrorContainer errorContainer) {
-                promise.reject(errorContainer.getCode() + "", errorContainer.getMessage(),
-                    convertMapToWriteableMap(errorContainer.getInfo()));
+                rejectWithErrorContainer(errorContainer, promise);
             }
         });
     }
@@ -667,8 +667,7 @@ public class RNPurchasesModule extends ReactContextBaseJavaModule implements Upd
         CommonKt.canMakePayments(reactContext, featureList, new OnResultAny<Boolean>() {
             @Override
             public void onError(@Nullable ErrorContainer errorContainer) {
-                promise.reject(errorContainer.getCode() + "", errorContainer.getMessage(),
-                    convertMapToWriteableMap(errorContainer.getInfo()));
+                rejectWithErrorContainer(errorContainer, promise);
             }
 
             @Override
@@ -811,9 +810,100 @@ public class RNPurchasesModule extends ReactContextBaseJavaModule implements Upd
 
     // endregion
 
+    // region iOS-only methods
+
+    @ReactMethod
+    public void setSimulatesAskToBuyInSandbox(boolean simulatesAskToBuyInSandbox) {
+    }
+
+    @ReactMethod
+    public void enableAdServicesAttributionTokenCollection() {
+    }
+
+    @ReactMethod
+    public void presentCodeRedemptionSheet() {
+    }
+
+    @ReactMethod
+    public void makeDeferredPurchase(double callbackID, final Promise promise) {
+        rejectWithUnsupportedError("makeDeferredPurchase", promise);
+    }
+
+    @ReactMethod
+    public void getPromotionalOffer(String productIdentifier, @Nullable String discount, final Promise promise) {
+        rejectWithErrorContainer(unsupportedErrorContainer(CommonKt.getPromotionalOffer().getMessage()), promise);
+    }
+
+    @ReactMethod
+    public void eligibleWinBackOffersForProductIdentifier(String productID, final Promise promise) {
+        rejectWithUnsupportedError("eligibleWinBackOffersForProductIdentifier", promise);
+    }
+
+    @ReactMethod
+    public void purchaseProductWithWinBackOffer(String productID, String winBackOfferID, final Promise promise) {
+        rejectWithUnsupportedError("purchaseProductWithWinBackOffer", promise);
+    }
+
+    @ReactMethod
+    public void purchasePackageWithWinBackOffer(String packageID,
+                                                @Nullable ReadableMap presentedOfferingContext,
+                                                String winBackOfferID,
+                                                final Promise promise) {
+        rejectWithUnsupportedError("purchasePackageWithWinBackOffer", promise);
+    }
+
+    @ReactMethod
+    public void beginRefundRequestForActiveEntitlement(final Promise promise) {
+        rejectWithUnsupportedError("beginRefundRequestForActiveEntitlement", promise);
+    }
+
+    @ReactMethod
+    public void beginRefundRequestForEntitlementId(String entitlementIdentifier, final Promise promise) {
+        rejectWithUnsupportedError("beginRefundRequestForEntitlementId", promise);
+    }
+
+    @ReactMethod
+    public void beginRefundRequestForProductId(String productIdentifier, final Promise promise) {
+        rejectWithUnsupportedError("beginRefundRequestForProductId", promise);
+    }
+
+    @ReactMethod
+    public void showManageSubscriptions(final Promise promise) {
+        rejectWithUnsupportedError("showManageSubscriptions", promise);
+    }
+
+    @ReactMethod
+    public void recordPurchaseForProductID(String productID, final Promise promise) {
+        rejectWithUnsupportedError("recordPurchaseForProductID", promise);
+    }
+
+    // endregion
+
     //================================================================================
     // Private methods
     //================================================================================
+
+    private static void rejectWithUnsupportedError(String methodName, Promise promise) {
+        rejectWithErrorContainer(unsupportedErrorContainer(methodName + " is only available on iOS."), promise);
+    }
+
+    // Mirrors the info keys of PurchasesError.map(), which isn't used because its message is always
+    // the code's generic description rather than the method-specific one passed here.
+    private static ErrorContainer unsupportedErrorContainer(String message) {
+        PurchasesErrorCode code = PurchasesErrorCode.UnsupportedError;
+        Map<String, Object> info = new HashMap<>();
+        info.put("code", code.getCode());
+        info.put("message", message);
+        info.put("readableErrorCode", code.name());
+        info.put("readable_error_code", code.name());
+        info.put("underlyingErrorMessage", "");
+        return new ErrorContainer(code.getCode(), message, info);
+    }
+
+    private static void rejectWithErrorContainer(ErrorContainer errorContainer, Promise promise) {
+        promise.reject(errorContainer.getCode() + "", errorContainer.getMessage(),
+            convertMapToWriteableMap(errorContainer.getInfo()));
+    }
 
     @NotNull
     private OnResult getOnResult(final Promise promise) {
@@ -825,8 +915,7 @@ public class RNPurchasesModule extends ReactContextBaseJavaModule implements Upd
 
             @Override
             public void onError(ErrorContainer errorContainer) {
-                promise.reject(errorContainer.getCode() + "", errorContainer.getMessage(),
-                    convertMapToWriteableMap(errorContainer.getInfo()));
+                rejectWithErrorContainer(errorContainer, promise);
             }
         };
     }
@@ -845,8 +934,7 @@ public class RNPurchasesModule extends ReactContextBaseJavaModule implements Upd
 
       @Override
       public void onError(ErrorContainer errorContainer) {
-        promise.reject(errorContainer.getCode() + "", errorContainer.getMessage(),
-          convertMapToWriteableMap(errorContainer.getInfo()));
+        rejectWithErrorContainer(errorContainer, promise);
       }
     };
   }
