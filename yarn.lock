@@ -9881,6 +9881,7 @@ __metadata:
     react: 19.3.0
     react-native: 0.88.0
     ts-jest: ^29.1.2
+    tslib: ^2.0.1
     tslint: ^5.20.0
     tslint-config-prettier: ^1.18.0
     typedoc: ^0.25.11
@@ -10957,6 +10958,13 @@ __metadata:
   version: 1.14.1
   resolution: "tslib@npm:1.14.1"
   checksum: dbe628ef87f66691d5d2959b3e41b9ca0045c3ee3c7c7b906cc1e328b39f199bb1ad9e671c39025bd56122ac57dfbf7385a94843b1cc07c60a4db74795829acd
+  languageName: node
+  linkType: hard
+
+"tslib@npm:^2.0.1":
+  version: 2.9.1
+  resolution: "tslib@npm:2.9.1"
+  checksum: 40f590cef617a6ad220ac521a0dd8b8c48faf1494468c195c792dc212b293260b7606ffd505aa52328a07954304e5c2631eb8f884034db2286a98efd1aa1686f
   languageName: node
   linkType: hard
 
