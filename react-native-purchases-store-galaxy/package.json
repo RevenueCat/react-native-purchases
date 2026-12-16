@@ -115,6 +115,6 @@
     ]
   },
   "dependencies": {
-    "@revenuecat/purchases-typescript-internal": "21.9.1"
+    "@revenuecat/purchases-typescript-internal": "21.10.0"
   }
 }
