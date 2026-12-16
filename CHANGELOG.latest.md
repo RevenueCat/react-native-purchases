@@ -1,29 +1,19 @@
-## Checkpoints public beta
-
-The React Native SDK now supports the public beta of Targeting by Checkpoint on iOS and Android. Use `RevenueCatUI.checkpoint` from `react-native-purchases-ui` to mark a moment in your app, such as `onboarding_completed`.
-
-From the RevenueCat dashboard, set rules for what each audience sees at that moment. You can show a RevenueCat Flow or paywall, return an Offering for a custom paywall, or let the customer continue. You can change these rules without shipping an app update.
-
-See the [Targeting by Checkpoint documentation](https://www.revenuecat.com/docs/tools/targeting/checkpoints) to get started.
-
 ## RevenueCat SDK
 ### 📦 Dependency Updates
-* \[AUTOMATIC BUMP\] Updates purchases-hybrid-common to 21.9.0 ([`97b4733`](https://github.com/RevenueCat/react-native-purchases/commit/97b47333fe4e8bae15fa61217da70d99617f2e67)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/react-native-purchases_internal#180](https://github.com/RevenueCat/react-native-purchases_internal/pull/180))
-  * [Android 11.10.0](https://github.com/RevenueCat/purchases-android/releases/tag/11.10.0)
-  * [Android 11.9.0](https://github.com/RevenueCat/purchases-android/releases/tag/11.9.0)
-  * [iOS 5.110.0](https://github.com/RevenueCat/purchases-ios/releases/tag/5.110.0)
-  * [iOS 5.109.0](https://github.com/RevenueCat/purchases-ios/releases/tag/5.109.0)
-  * [iOS 5.108.1](https://github.com/RevenueCat/purchases-ios/releases/tag/5.108.1)
-  * [Web 1.83.0](https://github.com/RevenueCat/purchases-js/releases/tag/1.83.0)
-  * [Web 1.82.0](https://github.com/RevenueCat/purchases-js/releases/tag/1.82.0)
-* \[RENOVATE\] Update dependency fastlane-plugin-revenuecat_internal to v0.8.0 ([`cdd0d9a`](https://github.com/RevenueCat/react-native-purchases/commit/cdd0d9a6fb510ae307cda55e337508b7123d096e)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/react-native-purchases_internal#169](https://github.com/RevenueCat/react-native-purchases_internal/pull/169))
-* \[RENOVATE\] Update dependency fastlane-plugin-revenuecat_internal to v0.7.0 ([`49ee439`](https://github.com/RevenueCat/react-native-purchases/commit/49ee439e77f3baccf796f0014167214d47d2a370)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/react-native-purchases_internal#164](https://github.com/RevenueCat/react-native-purchases_internal/pull/164))
-* \[RENOVATE\] Update dependency revenuecat to v6.6.0 ([`617cc4f`](https://github.com/RevenueCat/react-native-purchases/commit/617cc4f531127df62272efbf4fd5f51dc1dd1636)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/react-native-purchases_internal#146](https://github.com/RevenueCat/react-native-purchases_internal/pull/146))
+* \[AUTOMATIC BUMP\] Updates purchases-hybrid-common to 21.10.0 ([`ca793f0`](https://github.com/RevenueCat/react-native-purchases/commit/ca793f0e26503dee701799f1f3147fd3724f3679)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/purchases#243](https://github.com/RevenueCat/purchases/pull/243))
+* \[RENOVATE\] Update dependency fastlane-plugin-revenuecat_internal to v0.9.0 (react-native) ([`10be77d`](https://github.com/RevenueCat/react-native-purchases/commit/10be77d796a44dae9bf392d0e11e4f0117019b28)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/purchases#266](https://github.com/RevenueCat/purchases/pull/266))
+* \[RENOVATE\] Update dependency fastlane to v2.243.0 (react-native) ([`5ad47bd`](https://github.com/RevenueCat/react-native-purchases/commit/5ad47bd6188744ce0d03337bb2279a943144f9cc)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/purchases#199](https://github.com/RevenueCat/purchases/pull/199))
 
 ### 🔄 Other Changes
-* Type-check against React Native's strict TypeScript API ([`381b943`](https://github.com/RevenueCat/react-native-purchases/commit/381b943a7f1b06d8b7580d94ab8b7459f9cffd7f)) via Antonio Pallares (@ajpallares) ([RevenueCat/react-native-purchases_internal#174](https://github.com/RevenueCat/react-native-purchases_internal/pull/174))
-* Pin dev React Native to 0.88.0, the minimum supported version ([`b171266`](https://github.com/RevenueCat/react-native-purchases/commit/b17126687a0fef6f5f1a8fd2894cf003eab3e460)) via Antonio Pallares (@ajpallares) ([RevenueCat/react-native-purchases_internal#167](https://github.com/RevenueCat/react-native-purchases_internal/pull/167))
-* docs(ui): mark checkpoints APIs as experimental ([`77c21d1`](https://github.com/RevenueCat/react-native-purchases/commit/77c21d1a6860a3fd04f54a87b5edd07519d54e17)) via Cesar de la Vega (@vegaro) ([RevenueCat/react-native-purchases_internal#155](https://github.com/RevenueCat/react-native-purchases_internal/pull/155))
-* Update bare React Native samples to 0.89 ([`c604d27`](https://github.com/RevenueCat/react-native-purchases/commit/c604d27aa76acd4741e0c1483f4ee601992e811c)) via Antonio Pallares (@ajpallares) ([RevenueCat/react-native-purchases_internal#153](https://github.com/RevenueCat/react-native-purchases_internal/pull/153))
-* Test React Native 0.89 in Maestro and SwiftPM smoke apps ([`440013b`](https://github.com/RevenueCat/react-native-purchases/commit/440013b385d5761c0dd0522081cfedc5e299116c)) via Antonio Pallares (@ajpallares) ([RevenueCat/react-native-purchases_internal#152](https://github.com/RevenueCat/react-native-purchases_internal/pull/152))
-* docs: note SwiftPM is the default from React Native 0.89 ([`d6f8ba4`](https://github.com/RevenueCat/react-native-purchases/commit/d6f8ba486ddc116f6a4e8ecb7511d26a96f8ec5a)) via Antonio Pallares (@ajpallares) ([RevenueCat/react-native-purchases_internal#163](https://github.com/RevenueCat/react-native-purchases_internal/pull/163))
+* ci(react-native): run releases and docs on Xcode 16.4 ([`25d3954`](https://github.com/RevenueCat/react-native-purchases/commit/25d395460dd05a628cc2c782cd1b9ef73fa914e8)) via Álvaro Brey (@AlvaroBrey) ([RevenueCat/purchases#302](https://github.com/RevenueCat/purchases/pull/302))
+* ci: remove the unused scheduled Maestro workflows ([`cbd9eaa`](https://github.com/RevenueCat/react-native-purchases/commit/cbd9eaa50f8165a78c4a2291a7a028fa00e334bf)) via Antonio Pallares (@ajpallares) ([RevenueCat/purchases#229](https://github.com/RevenueCat/purchases/pull/229))
+* ci: give every SDK's CircleCI schedules unique names ([`58dca8a`](https://github.com/RevenueCat/react-native-purchases/commit/58dca8a5fd9a87944cfd3f3609c5f9f527181930)) via Antonio Pallares (@ajpallares) ([RevenueCat/purchases#228](https://github.com/RevenueCat/purchases/pull/228))
+* ci: run Xcode 27 jobs on Xcode 27.3 ([`e44cfd1`](https://github.com/RevenueCat/react-native-purchases/commit/e44cfd1c36e1ee5a16d0d5e614061aec0067b97b)) via Antonio Pallares (@ajpallares) ([RevenueCat/purchases#205](https://github.com/RevenueCat/purchases/pull/205))
+* ci: replace deprecated pipeline.trigger_source with pipeline.trigger.type ([`02c0307`](https://github.com/RevenueCat/react-native-purchases/commit/02c030765af8c1952e21917e315291002ad3c868)) via Toni Rico (@tonidero) ([RevenueCat/purchases#221](https://github.com/RevenueCat/purchases/pull/221))
+* docs: clarify where to make SDK changes ([`bf2e62e`](https://github.com/RevenueCat/react-native-purchases/commit/bf2e62e9d9a7f2ecb44a1cef2dbe80eefcac086d)) via Antonio Pallares (@ajpallares) ([RevenueCat/purchases#182](https://github.com/RevenueCat/purchases/pull/182))
+* ci: run Renovate on every SDK folder via Álvaro Brey
+* ci: declare fastlane plugins in each SDK's Gemfile via Álvaro Brey
+* refactor(react-native): match iOS native method names to the TurboModule spec via Antonio Pallares
+* refactor(react-native): match Android native signatures to the TurboModule spec via Antonio Pallares
+* \[AUTOMATIC BUMP\] Updates purchases-hybrid-common to 21.9.1 via RevenueCat Git Bot
+* ci(react-native): develop, export and release react-native from the monorepo via Álvaro Brey
