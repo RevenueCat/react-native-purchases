@@ -68,6 +68,9 @@ import { normalizingRejections } from "./normalizingRejections";
 import { shouldUseBrowserMode } from "./utils/environment";
 import { browserNativeModuleRNPurchases } from "./browser/nativeModule";
 import { ConfiguredAdRewards } from "./adRewards";
+import { WebBillingProductChangeInfo } from "./webBillingProductChange";
+
+export type { WebBillingProductChangeInfo } from "./webBillingProductChange";
 
 // This export is kept to keep backwards compatibility to any possible users using this file directly
 export {
@@ -1066,6 +1069,9 @@ export default class Purchases {
    * @param {boolean} googleIsPersonalizedPrice Android and Google only. Optional boolean indicates personalized pricing on products available for purchase in the EU.
    * For compliance with EU regulations. User will see "This price has been customized for you" in the purchase dialog when true.
    * See https://developer.android.com/google/play/billing/integrate#personalized-price for more info.
+   * @param {WebBillingProductChangeInfo} webProductChangeInfo Web Billing only. Changes the customer's
+   * current Web Billing or Stripe subscription to this package. Ignored on iOS and Android.
+   * Play productChangeInfo is not used for this.
    * @returns {Promise<{ productIdentifier: string, customerInfo: CustomerInfo }>} A promise of an object containing
    * a customer info object and a product identifier. Rejections return an error code, a boolean indicating if the
    * user cancelled the purchase, and an object with more information. The promise will be also be rejected if configure
@@ -1075,17 +1081,29 @@ export default class Purchases {
     aPackage: PurchasesPackage,
     upgradeInfo?: UpgradeInfo | null,
     productChangeInfo?: GoogleProductChangeInfo | StoreProductChangeInfo | null,
-    googleIsPersonalizedPrice?: boolean | null
+    googleIsPersonalizedPrice?: boolean | null,
+    webProductChangeInfo?: WebBillingProductChangeInfo | null
   ): Promise<MakePurchaseResult> {
     await throwIfNotConfigured();
+    const googleInfo = googleIsPersonalizedPrice == null
+      ? null
+      : { isPersonalizedPrice: googleIsPersonalizedPrice };
+    if (usingBrowserMode && webProductChangeInfo != null) {
+      return RNPurchases.purchasePackage(
+        aPackage.identifier,
+        aPackage.presentedOfferingContext,
+        productChangeInfo || upgradeInfo,
+        null,
+        googleInfo,
+        webProductChangeInfo,
+      );
+    }
     return RNPurchases.purchasePackage(
       aPackage.identifier,
       aPackage.presentedOfferingContext,
       productChangeInfo || upgradeInfo,
       null,
-      googleIsPersonalizedPrice == null
-        ? null
-        : { isPersonalizedPrice: googleIsPersonalizedPrice }
+      googleInfo,
     );
   }
 
