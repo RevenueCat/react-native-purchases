@@ -99,7 +99,8 @@ RCT_EXPORT_METHOD(setupPurchases:(NSString *)apiKey
                   dangerousSettings:(nullable NSDictionary *)dangerousSettingsDictionary
                   iamEnabled:(BOOL)iamEnabled
                   keychainAccessGroup:(nullable NSString *)keychainAccessGroup
-                  deviceIdentifierCollectionMode:(nullable NSString *)deviceIdentifierCollectionMode) {
+                  deviceIdentifierCollectionMode:(nullable NSString *)deviceIdentifierCollectionMode
+                  adTrackingEnabled:(nullable NSNumber *)adTrackingEnabled) {
     // isEqual:@YES instead of boolValue, which would crash on NSNull.
     BOOL forceAllowTestStoreInReleaseBuilds = [[dangerousSettingsDictionary.mappingNSNullToNil objectForKey:@"forceAllowTestStoreInReleaseBuilds"] isEqual:@YES];
     // YES is RCDangerousSettings' default for autoSyncPurchases, which this initializer requires.
@@ -123,7 +124,8 @@ RCT_EXPORT_METHOD(setupPurchases:(NSString *)apiKey
                            enableExternalPurchasesInSimulator:enableExternalPurchasesInSimulator
                                                    iamEnabled:iamEnabled
                                           keychainAccessGroup:keychainAccessGroup.mappingNSNullToNil
-                               deviceIdentifierCollectionMode:deviceIdentifierCollectionMode.mappingNSNullToNil];
+                               deviceIdentifierCollectionMode:deviceIdentifierCollectionMode.mappingNSNullToNil
+                                            adTrackingEnabled:adTrackingEnabled.mappingNSNullToNil];
     purchases.delegate = self;
 
     // Set here rather than lazily so errors from the SDK's first silent login aren't missed.
@@ -695,6 +697,24 @@ RCT_EXPORT_METHOD(trackCustomPaywallImpression:(NSDictionary *)data) {
     } else {
         NSLog(@"[Purchases] Warning: tried to call trackCustomPaywallImpression, but it's only available on iOS 15.0 or greater.");
     }
+}
+
+RCT_EXPORT_METHOD(getAdTrackingEnabled:(RCTPromiseResolveBlock)resolve
+                  reject:(RCTPromiseRejectBlock)reject) {
+    if (@available(iOS 15.0, *)) {
+        resolve(@([RCCommonFunctionality adTrackingEnabled]));
+    } else {
+        resolve(@NO);
+    }
+}
+
+RCT_EXPORT_METHOD(setAdTrackingEnabled:(BOOL)enabled
+                  resolve:(RCTPromiseResolveBlock)resolve
+                  reject:(RCTPromiseRejectBlock)reject) {
+    if (@available(iOS 15.0, *)) {
+        [RCCommonFunctionality setAdTrackingEnabled:enabled];
+    }
+    resolve(nil);
 }
 
 RCT_EXPORT_METHOD(trackAdDisplayed:(NSDictionary *)data) {

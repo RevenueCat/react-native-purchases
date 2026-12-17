@@ -37,7 +37,8 @@ export const browserNativeModuleRNPurchases = {
     _dangerousSettings: DangerousSettings | undefined,
     _iamEnabled: boolean,
     _keychainAccessGroup: string | null,
-    _deviceIdentifierCollectionMode: string | undefined
+    _deviceIdentifierCollectionMode: string | undefined,
+    _adTrackingEnabled?: boolean
   ) => {
     try {
       // Make sure that when running in Expo Go or Rork sandbox a web-compatible API key is used, because the underlying purchases-js error message isn't super clear when a non-compatible API key type is used in this case
@@ -358,6 +359,12 @@ export const browserNativeModuleRNPurchases = {
     ensurePurchasesConfigured();
     const cachedVirtualCurrencies = PurchasesCommon.getInstance().getCachedVirtualCurrencies();
     return cachedVirtualCurrencies ? validateAndTransform(cachedVirtualCurrencies, isPurchasesVirtualCurrencies, 'PurchasesVirtualCurrencies') : null;
+  },
+  getAdTrackingEnabled: async () => {
+    methodNotSupportedOnWeb('getAdTrackingEnabled');
+  },
+  setAdTrackingEnabled: async (_enabled: boolean) => {
+    methodNotSupportedOnWeb('setAdTrackingEnabled');
   },
   trackAdDisplayed: async (_data: any) => {
     methodNotSupportedOnWeb('trackAdDisplayed');

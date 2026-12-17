@@ -683,6 +683,7 @@ export default class Purchases {
     diagnosticsEnabled = false,
     automaticDeviceIdentifierCollectionEnabled,
     deviceIdentifierCollectionMode,
+    adTrackingEnabled,
     preferredUILocaleOverride,
     useExternalPurchaseCustomLinks = false,
     enableExternalPurchasesInSimulator = true,
@@ -794,6 +795,7 @@ export default class Purchases {
       iamEnabled,
       keychainAccessGroup,
       deviceIdentifierCollectionMode,
+      adTrackingEnabled,
     );
   }
 
@@ -2479,6 +2481,22 @@ let adTrackerSingleton: PurchasesAdTracker | undefined;
  * Access via {@link Purchases.adTracker}.
  */
 export class PurchasesAdTracker {
+  /** Returns whether the native SDK records new ad events. Requires a native ad tracker. */
+  public async isEnabled(): Promise<boolean> {
+    await throwIfNotConfigured();
+    return RNPurchases.getAdTrackingEnabled();
+  }
+
+  /**
+   * Changes whether the native SDK records new ad events. Await this call before tracking another event.
+   * On iOS versions earlier than 15, reads return false and writes have no effect.
+   * The runtime controls are unavailable on web, Expo Go, and Rork Sandbox.
+   */
+  public async setEnabled(enabled: boolean): Promise<void> {
+    await throwIfNotConfigured();
+    await RNPurchases.setAdTrackingEnabled(enabled);
+  }
+
   public async trackAdDisplayed(data: AdDisplayedData): Promise<void> {
     await throwIfNotConfigured();
     RNPurchases.trackAdDisplayed(data);

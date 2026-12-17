@@ -118,7 +118,8 @@ public class RNPurchasesModule extends ReactContextBaseJavaModule implements Upd
                                @Nullable ReadableMap dangerousSettingsMap,
                                boolean iamEnabled,
                                @Nullable String keychainAccessGroup,
-                               @Nullable String deviceIdentifierCollectionMode) {
+                               @Nullable String deviceIdentifierCollectionMode,
+                               @Nullable Boolean adTrackingEnabled) {
         PlatformInfo platformInfo = new PlatformInfo(PLATFORM_NAME, PLUGIN_VERSION);
         Store store = Store.PLAY_STORE;
         if ("GALAXY".equals(storeString)) {
@@ -149,7 +150,8 @@ public class RNPurchasesModule extends ReactContextBaseJavaModule implements Upd
             preferredUILocaleOverride,
             galaxyBillingMode,
             iamEnabled,
-            deviceIdentifierCollectionMode
+            deviceIdentifierCollectionMode,
+            adTrackingEnabled
         );
         Purchases.getSharedInstance().setUpdatedCustomerInfoListener(this);
 
@@ -749,6 +751,17 @@ public class RNPurchasesModule extends ReactContextBaseJavaModule implements Upd
     @ReactMethod
     public void trackCustomPaywallImpression(ReadableMap data) {
         CommonKt.trackCustomPaywallImpression(mapWithoutNullValues(data));
+    }
+
+    @ReactMethod
+    public void getAdTrackingEnabled(final Promise promise) {
+        promise.resolve(CommonKt.isAdTrackingEnabled());
+    }
+
+    @ReactMethod
+    public void setAdTrackingEnabled(boolean enabled, final Promise promise) {
+        CommonKt.setAdTrackingEnabled(enabled);
+        promise.resolve(null);
     }
 
     @ReactMethod

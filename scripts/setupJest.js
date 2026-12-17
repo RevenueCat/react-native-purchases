@@ -818,6 +818,8 @@ NativeModules.RNPurchases = {
   invalidateVirtualCurrenciesCache: jest.fn(),
   getCachedVirtualCurrencies: jest.fn(),
   trackCustomPaywallImpression: jest.fn(),
+  getAdTrackingEnabled: jest.fn(),
+  setAdTrackingEnabled: jest.fn(),
   trackAdDisplayed: jest.fn(),
   trackAdOpened: jest.fn(),
   trackAdLoaded: jest.fn(),

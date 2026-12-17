@@ -329,6 +329,10 @@ async function checkConfigure() {
   });
   Purchases.configure({
     apiKey,
+    adTrackingEnabled: false,
+  });
+  Purchases.configure({
+    apiKey,
     dangerousSettings,
   });
   Purchases.configure({
