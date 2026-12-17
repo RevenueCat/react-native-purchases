@@ -20,16 +20,42 @@ jest.mock('react-native', () => ({
     }
   },
   Platform: mockPlatform,
+  UIManager: { getViewManagerConfig: () => null },
 }));
 jest.mock('../src/utils/environment', () => ({ shouldUsePreviewAPIMode: () => mockPreview }));
+jest.mock('../src/preview/nativeModules', () => ({ previewNativeModuleRNPaywalls: {}, previewNativeModuleRNCustomerCenter: {} }));
+jest.mock('../src/preview/previewComponents', () => ({ PreviewPaywall: () => null, PreviewCustomerCenter: () => null }));
 
-import { checkpoint, FLOW_PRESENTATION_MODE, PAYWALL_PRESENTATION_RESULT, setPaywallPresenter } from '../src/checkpoints';
+import RevenueCatUI, { checkpoint, type CheckpointResult, FLOW_PRESENTATION_MODE, hasEntitlement, PAYWALL_PRESENTATION_RESULT, setPaywallPresenter } from '../src/index';
+import { type CustomerInfo, type PurchasesEntitlementInfo, VERIFICATION_RESULT } from '@revenuecat/purchases-typescript-internal';
 import { CustomVariableValue } from '../src/customVariables';
 
 const emit = (name: string, event: any) => mockListeners.get(name)?.forEach(listener => listener(event));
 const listenerCount = (name: string) => mockListeners.get(name)?.size ?? 0;
 const callId = (index: number) => mockNative.checkpoint.mock.calls[index]![3];
 const result = { flow: null, customer: { originalAppUserId: 'user' } };
+
+const entitlement: PurchasesEntitlementInfo = {
+  identifier: 'premium', isActive: true, willRenew: false, periodType: 'NORMAL',
+  latestPurchaseDate: '2026-01-01T00:00:00Z', latestPurchaseDateMillis: 1767225600000,
+  originalPurchaseDate: '2026-01-01T00:00:00Z', originalPurchaseDateMillis: 1767225600000,
+  expirationDate: null, expirationDateMillis: null, store: 'APP_STORE',
+  productIdentifier: 'lifetime', productPlanIdentifier: null, isSandbox: true,
+  unsubscribeDetectedAt: null, unsubscribeDetectedAtMillis: null,
+  billingIssueDetectedAt: null, billingIssueDetectedAtMillis: null,
+  ownershipType: 'PURCHASED', verification: VERIFICATION_RESULT.NOT_REQUESTED,
+};
+const customer: CustomerInfo = {
+  entitlements: {
+    all: { premium: entitlement }, active: { premium: entitlement },
+    verification: VERIFICATION_RESULT.NOT_REQUESTED,
+  },
+  activeSubscriptions: [], allPurchasedProductIdentifiers: ['lifetime'], latestExpirationDate: null,
+  firstSeen: '2026-01-01T00:00:00Z', originalAppUserId: 'user', requestDate: '2026-01-01T00:00:00Z',
+  allExpirationDates: { lifetime: null }, allPurchaseDates: { lifetime: '2026-01-01T00:00:00Z' },
+  originalApplicationVersion: null, originalPurchaseDate: null, managementURL: null,
+  nonSubscriptionTransactions: [], subscriptionsByProductIdentifier: {},
+};
 
 beforeEach(() => {
   mockPlatform.OS = 'ios';
@@ -38,6 +64,61 @@ beforeEach(() => {
   mockListeners.clear();
   setPaywallPresenter(null);
   jest.clearAllMocks();
+});
+
+describe('hasEntitlement', () => {
+  it.each([
+    ['pre-existing', null],
+    ['newly acquired', { obtainedEntitlements: [{ entitlementInfo: entitlement }], obtainedProducts: [] }],
+  ] as const)('finds %s access in plain callback results without changing their identity or JSON', (_name, flow) => {
+    for (const publicCheckpoint of [checkpoint, RevenueCatUI.checkpoint]) {
+      // Native events contain plain bridge objects, with no methods or class hydration.
+      const payload: CheckpointResult = JSON.parse(JSON.stringify({ flow, customer }));
+      const serialized = JSON.stringify(payload);
+      Object.freeze(payload);
+      const passed = jest.fn((value: CheckpointResult) => {
+        expect(value).toBe(payload);
+        expect(hasEntitlement(value, 'premium')).toBe(true);
+        expect(JSON.stringify(value)).toBe(serialized);
+        expect(hasEntitlement(JSON.parse(serialized), 'premium')).toBe(true);
+      });
+      publicCheckpoint('upgrade', passed);
+      const id = callId(mockNative.checkpoint.mock.calls.length - 1);
+      emit('Checkpoints-onPassed', { callId: id, result: payload });
+      emit('Checkpoints-onPassed', { callId: id, result: payload });
+      expect(passed).toHaveBeenCalledTimes(1);
+      expect(listenerCount('Checkpoints-onPassed')).toBe(0);
+    }
+  });
+
+  it('returns false for inactive access even if the flow lists that entitlement', () => {
+    const inactive = { ...entitlement, isActive: false };
+    const payload: CheckpointResult = {
+      flow: { obtainedEntitlements: [{ entitlementInfo: inactive }], obtainedProducts: [] },
+      customer: { ...customer, entitlements: { ...customer.entitlements, active: {}, all: { premium: inactive } } },
+    };
+    expect(hasEntitlement(payload, 'premium')).toBe(false);
+  });
+
+  it.each(['missing', 'Premium', 'PREMIUM', 'prem', ' premium ', '', 'toString', 'constructor', '__proto__'])(
+    'does not match missing, partial, case-changed, or inherited identifier %s', identifier => {
+      expect(hasEntitlement({ flow: null, customer }, identifier)).toBe(false);
+    },
+  );
+
+  it('does not count inherited entitlements', () => {
+    const active = Object.create({ premium: entitlement });
+    expect(hasEntitlement({
+      flow: null, customer: { ...customer, entitlements: { ...customer.entitlements, active } },
+    }, 'premium')).toBe(false);
+  });
+
+  it.each(['toString', 'constructor', '__proto__', 'hasOwnProperty'])('supports own entitlement identifier %s', identifier => {
+    const active = JSON.parse(JSON.stringify({ [identifier]: { ...entitlement, identifier } }));
+    expect(hasEntitlement({
+      flow: null, customer: { ...customer, entitlements: { ...customer.entitlements, active } },
+    }, identifier)).toBe(true);
+  });
 });
 
 it('preserves typed custom variables and the presentation mode', () => {

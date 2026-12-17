@@ -7,6 +7,7 @@ import RevenueCatUI, {
   FLOW_PRESENTATION_MODE,
   PAYWALL_PRESENTATION_RESULT,
   checkpoint,
+  hasEntitlement,
 } from "react-native-purchases-ui";
 import type {
   CheckpointError,
@@ -42,6 +43,8 @@ void paywallResultEnum;
 
 const checkpointAPI = () => {
   const remove = RevenueCatUI.checkpoint('upgrade', (result: CheckpointResult) => {
+    const hasPremium: boolean = hasEntitlement(result, 'premium');
+    void hasPremium;
     void result.customer.entitlements.active;
     result.flow?.obtainedEntitlements.forEach(value => { void value.entitlementInfo.identifier; });
     result.flow?.obtainedProducts.forEach(value => { void value.product.identifier; });
@@ -118,6 +121,10 @@ const customCheckpointPresenterAPI = () => {
 void customCheckpointPresenterAPI;
 
 const checkpointResultTypes = (result: CheckpointResult) => {
+  // Existing callers can still construct plain results without methods.
+  const plainResult: CheckpointResult = { flow: result.flow, customer: result.customer };
+  const hasPremium: boolean = hasEntitlement(plainResult, 'premium');
+  void hasPremium;
   const flow: FlowResult | null = result.flow;
   const entitlements: ObtainedEntitlement[] | undefined = flow?.obtainedEntitlements;
   const products: ObtainedProduct[] | undefined = flow?.obtainedProducts;
