@@ -127,7 +127,7 @@ def kotlin_version = getExtOrDefault('kotlinVersion')
 dependencies {
     //noinspection GradleDynamicVersion
     api 'com.facebook.react:react-native:+'
-    implementation 'com.revenuecat.purchases:purchases-hybrid-common:21.13.0'
-    implementation 'com.revenuecat.purchases:purchases-hybrid-common-store-amazon:21.13.0'
+    implementation 'com.revenuecat.purchases:purchases-hybrid-common:22.0.0'
+    implementation 'com.revenuecat.purchases:purchases-hybrid-common-store-amazon:22.0.0'
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
 }
