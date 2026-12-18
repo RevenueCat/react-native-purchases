@@ -1,1 +1,1 @@
-danger.import_dangerfile(github: 'RevenueCat/Dangerfile')
+danger.import_dangerfile(path: '../scripts/shared_dangerfile.rb')
