@@ -4866,26 +4866,26 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@revenuecat/purchases-js-hybrid-mappings@npm:21.11.0":
-  version: 21.11.0
-  resolution: "@revenuecat/purchases-js-hybrid-mappings@npm:21.11.0"
+"@revenuecat/purchases-js-hybrid-mappings@npm:21.12.0":
+  version: 21.12.0
+  resolution: "@revenuecat/purchases-js-hybrid-mappings@npm:21.12.0"
   dependencies:
-    "@revenuecat/purchases-js": 1.83.0
-  checksum: 4c7bd5a6e539c75e39bd3c3726e79d8eddb3e802930a78c1f2694f46aad29ffd58ff5094e00d450c2cb4661b81bd89c307a58728fb9b662823710a0c016cde7a
+    "@revenuecat/purchases-js": 1.84.0
+  checksum: 982bdfe95e482c002a597e026fde3bb3fdeaaf4f7839ddd908786870867e8bce3d3772469e37f38f3423607b95927d753b918ffde4ea8a7b9df5ffaab699a013
   languageName: node
   linkType: hard
 
-"@revenuecat/purchases-js@npm:1.83.0":
-  version: 1.83.0
-  resolution: "@revenuecat/purchases-js@npm:1.83.0"
-  checksum: 8899ed54a5371105117c5c6533ddd0ca9ea49f3f83d0ec5c9efc6436e9884f7a8a432d86ae4afa131342a93090ecc6cd73d9b2edbc4840e5d64ba609ac51a027
+"@revenuecat/purchases-js@npm:1.84.0":
+  version: 1.84.0
+  resolution: "@revenuecat/purchases-js@npm:1.84.0"
+  checksum: 648591b44c45b01d2b55ea9587ac9ba8434d6fab666c8d9fe07c49f0c663a5c07fcd901a7e3c4288df1e67a25db98b5ae4026cb9846c59a9be7e2a0b3137dbb8
   languageName: node
   linkType: hard
 
-"@revenuecat/purchases-typescript-internal@npm:21.11.0":
-  version: 21.11.0
-  resolution: "@revenuecat/purchases-typescript-internal@npm:21.11.0"
-  checksum: 18d16a6cd12cab2ac28c608691410cdc4fafe265b1c37765f15ad7553a0a371aa350c929f28f4d1bc97a484a002dd64388b3c49e295249bea00bcef9d2b97095
+"@revenuecat/purchases-typescript-internal@npm:21.12.0":
+  version: 21.12.0
+  resolution: "@revenuecat/purchases-typescript-internal@npm:21.12.0"
+  checksum: f3209d03f05f3b98d59dadf9a295bbd616a0c856e1d6cbe385fa4d2415914030f9b9cae57da161d9cd5509d8db85495c169d1b14b47f816434cb05d33cb28904
   languageName: node
   linkType: hard
 
@@ -9803,7 +9803,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "react-native-purchases-store-galaxy@workspace:react-native-purchases-store-galaxy"
   dependencies:
-    "@revenuecat/purchases-typescript-internal": 21.11.0
+    "@revenuecat/purchases-typescript-internal": 21.12.0
     "@types/jest": ^29.5.12
     "@types/react": ^19.3.3
     "@types/react-dom": ~19.3.0
@@ -9833,7 +9833,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "react-native-purchases-ui@workspace:react-native-purchases-ui"
   dependencies:
-    "@revenuecat/purchases-typescript-internal": 21.11.0
+    "@revenuecat/purchases-typescript-internal": 21.12.0
     "@types/jest": ^29.5.12
     "@types/react": ^19.3.3
     "@types/react-dom": ~19.3.0
@@ -9868,8 +9868,8 @@ __metadata:
     "@babel/core": ^7.25.2
     "@react-native/babel-preset": 0.88.0
     "@react-native/jest-preset": 0.88.0
-    "@revenuecat/purchases-js-hybrid-mappings": 21.11.0
-    "@revenuecat/purchases-typescript-internal": 21.11.0
+    "@revenuecat/purchases-js-hybrid-mappings": 21.12.0
+    "@revenuecat/purchases-typescript-internal": 21.12.0
     "@types/jest": ^29.5.12
     "@types/react": ^19.3.3
     "@types/react-dom": ~19.3.0
