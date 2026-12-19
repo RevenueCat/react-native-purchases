@@ -21,6 +21,12 @@ function checkAdTrackingTypes() {
   const _precisionCustom: AdRevenuePrecision = "custom_precision";
 }
 
+async function checkAdTrackingEnabled() {
+  const enabled: Promise<boolean> = Purchases.adTracker.isEnabled();
+  const update: Promise<void> = Purchases.adTracker.setEnabled(!(await enabled));
+  await update;
+}
+
 async function checkTrackAdDisplayed() {
   const data: AdDisplayedData = {
     mediatorName: AdMediatorName.adMob,

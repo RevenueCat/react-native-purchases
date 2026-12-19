@@ -174,6 +174,21 @@ Backing out, a blocking failure, or another checkpoint owning presentation does 
 the callback. Treat a checkpoint as a callback rather than a pending operation to await.
 The SDK handles error presentation.
 
+Use the named `hasEntitlement` helper to check for an exact, case-sensitive entitlement identifier
+in the result's customer snapshot. This includes access held before the checkpoint and access
+acquired during it. Inactive or missing entitlements return `false`, even if they appear in
+`result.flow.obtainedEntitlements`. The helper does not refresh customer information.
+
+```tsx
+import { checkpoint, hasEntitlement } from 'react-native-purchases-ui';
+
+checkpoint('upgrade', result => {
+  if (hasEntitlement(result, 'premium')) {
+    // Continue to premium content.
+  }
+});
+```
+
 #### Customizing the error dialog
 
 When something goes wrong during a checkpoint, the native SDK shows an error dialog. Pass an

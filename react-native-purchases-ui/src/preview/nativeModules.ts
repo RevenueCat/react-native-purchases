@@ -43,8 +43,6 @@ export const previewNativeModuleRNPaywalls = {
 
 export const previewNativeModuleRNCustomerCenter = {
 
-    presentCustomerCenter: () => {
-        return null
-    }
+    presentCustomerCenter: async () => {}
 
 }

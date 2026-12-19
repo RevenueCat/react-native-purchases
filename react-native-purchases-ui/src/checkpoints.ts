@@ -43,6 +43,16 @@ export interface CheckpointResult {
 }
 
 /**
+ * Returns whether the exact entitlement identifier is active in the result's customer snapshot,
+ * whether it was already held before the checkpoint or acquired during it.
+ * Does not refresh customer information or inspect the flow's obtained entitlements.
+ * @experimental This API is experimental and may be changed or removed in a future release.
+ */
+export function hasEntitlement(result: CheckpointResult, entitlementIdentifier: string): boolean {
+  return Object.prototype.hasOwnProperty.call(result.customer.entitlements.active, entitlementIdentifier);
+}
+
+/**
  * What kind of failure the native SDK needs an error dialog for.
  * @experimental This API is experimental and may be changed or removed in a future release.
  */
