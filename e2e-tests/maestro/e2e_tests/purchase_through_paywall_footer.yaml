@@ -1,0 +1,23 @@
+# This flow tests purchasing through the paywall footer.
+# The footer's purchase button can only be tapped if the footer's native height reached JavaScript.
+
+appId: com.revenuecat.automatedsdktests
+name: Purchase through paywall footer
+
+---
+- clearState
+- pressKey: home
+- launchApp:
+    arguments:
+      e2e_test_flow: purchase_through_paywall_footer
+      rc_test_api_key: "${typeof MAESTRO_RC_TEST_API_KEY === 'undefined' ? '' : MAESTRO_RC_TEST_API_KEY}"
+- extendedWaitUntil:
+    visible: "Entitlements: none"
+    timeout: 30000
+- tapOn:
+    text: "(?i)continue"
+- runFlow:
+    file: ../utils/confirm_purchase.yaml
+- extendedWaitUntil:
+    visible: "Entitlements: pro"
+    timeout: 30000

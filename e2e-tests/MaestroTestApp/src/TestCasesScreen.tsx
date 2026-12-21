@@ -16,6 +16,12 @@ export default function TestCasesScreen({navigation}: Props) {
       </TouchableOpacity>
       <TouchableOpacity
         style={styles.button}
+        onPress={() => navigation.navigate('PurchaseThroughPaywallFooter')}
+        testID="purchase-through-paywall-footer-button">
+        <Text style={styles.buttonText}>Purchase through paywall footer</Text>
+      </TouchableOpacity>
+      <TouchableOpacity
+        style={styles.button}
         onPress={() => navigation.navigate('PaywallInPager')}
         testID="paywall-in-pager-button">
         <Text style={styles.buttonText}>Paywall in pager</Text>

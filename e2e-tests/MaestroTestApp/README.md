@@ -33,7 +33,7 @@ In CI, the Fastlane lane replaces this placeholder with the real key from the
 `RC_E2E_TEST_API_KEY_PRODUCTION_TEST_STORE` environment variable (provided by the
 CircleCI `e2e-tests` context) before building.
 
-The custom presenter flows also accept a runtime key through the
+The custom presenter and paywall footer flows also accept a runtime key through the
 `rc_test_api_key` launch argument, so local runs do not need a key in any source
 file. Read `RC_TEST_API_KEY` from the macOS login Keychain and pass it through
 Maestro's environment:
@@ -54,6 +54,8 @@ another workspace cannot change which code the tests execute.
 
 The test uses a RevenueCat project configured with:
 - A **V2 Paywall** (the test asserts "Paywall V2" is visible)
+- A `paywall_v1` offering with an original-template paywall, which the footer flow
+  uses because the footer doesn't support V2 paywalls
 - A `pro` entitlement (the test checks entitlement status after purchase)
 - The **Test Store** environment for purchase confirmation
 

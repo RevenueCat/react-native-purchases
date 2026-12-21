@@ -4,6 +4,7 @@ import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import Purchases from 'react-native-purchases';
 import TestCasesScreen from './src/TestCasesScreen';
 import PurchaseThroughPaywallScreen from './src/PurchaseThroughPaywallScreen';
+import PurchaseThroughPaywallFooterScreen from './src/PurchaseThroughPaywallFooterScreen';
 import PaywallInPagerScreen from './src/PaywallInPagerScreen';
 import CheckpointScreen from './src/CheckpointScreen';
 import CustomCheckpointPresenterScreen from './src/CustomCheckpointPresenterScreen';
@@ -11,6 +12,7 @@ import CustomCheckpointPresenterScreen from './src/CustomCheckpointPresenterScre
 export type RootStackParamList = {
   TestCases: undefined;
   PurchaseThroughPaywall: undefined;
+  PurchaseThroughPaywallFooter: undefined;
   PaywallInPager: undefined;
   Checkpoint: {customErrorDialog?: boolean} | undefined;
   CustomCheckpointPresenter: undefined;
@@ -22,6 +24,7 @@ const API_KEY = 'MAESTRO_TESTS_REVENUECAT_API_KEY';
 
 const TEST_FLOW_SCREEN_MAP: Record<string, keyof RootStackParamList> = {
   purchase_through_paywall: 'PurchaseThroughPaywall',
+  purchase_through_paywall_footer: 'PurchaseThroughPaywallFooter',
   paywall_in_pager: 'PaywallInPager',
   checkpoint_purchase: 'Checkpoint',
   checkpoint_custom_error_dialog: 'Checkpoint',
@@ -74,6 +77,11 @@ export default function App(props: AppProps) {
           name="PurchaseThroughPaywall"
           component={PurchaseThroughPaywallScreen}
           options={{title: 'Purchase through paywall'}}
+        />
+        <Stack.Screen
+          name="PurchaseThroughPaywallFooter"
+          component={PurchaseThroughPaywallFooterScreen}
+          options={{title: 'Purchase through paywall footer'}}
         />
         <Stack.Screen
           name="PaywallInPager"
