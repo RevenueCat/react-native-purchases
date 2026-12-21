@@ -191,26 +191,39 @@ checkpoint('upgrade', result => {
 
 #### Customizing the error dialog
 
-When something goes wrong during a checkpoint, the native SDK shows an error dialog. Pass an
-`errorDialogFactory` to choose custom content, the SDK's default dialog, or no dialog. The factory
-receives the actual error, including its kind, code, and message. The SDK still presents the dialog.
+When something goes wrong during a checkpoint, the native SDK shows an error dialog. Register a
+`CheckpointErrorDialogFactory` with `RevenueCatUI.setErrorDialogFactory` to choose custom content,
+the SDK's default dialog, or no dialog. The factory receives the error's kind, code, and message.
+The SDK presents any resulting dialog.
+
+```tsx
+RevenueCatUI.setErrorDialogFactory(error => {
+  if (error.kind === 'flowResultSyncFailed') {
+    return {
+      type: 'show',
+      dialog: {
+        message: 'We could not confirm your purchase. Please try again.',
+        primaryButtonTitle: 'OK',
+      },
+    };
+  }
+  return { type: 'useDefault' };
+});
+
+RevenueCatUI.checkpoint('upgrade', onPassed);
+```
+
+Omit `errorDialogFactory` or pass `undefined` to inherit the global factory. Pass a function to
+override it for one call. Return `{ type: 'useDefault' }` from that function to show the SDK dialog
+for that call.
 
 ```tsx
 RevenueCatUI.checkpoint('upgrade', onPassed, {
-  errorDialogFactory: error => {
-    if (error.kind === 'flowResultSyncFailed') {
-      return {
-        type: 'show',
-        dialog: {
-          message: 'We could not confirm your purchase. Please try again.',
-          primaryButtonTitle: 'OK',
-        },
-      };
-    }
-    return { type: 'useDefault' };
-  },
+  errorDialogFactory: () => ({ type: 'useDefault' }),
 });
 ```
+
+Call `RevenueCatUI.setErrorDialogFactory(null)` to clear the global factory.
 
 `CheckpointErrorDialogOutcome` has three cases:
 

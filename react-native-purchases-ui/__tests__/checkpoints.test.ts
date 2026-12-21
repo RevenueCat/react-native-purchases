@@ -26,7 +26,7 @@ jest.mock('../src/utils/environment', () => ({ shouldUsePreviewAPIMode: () => mo
 jest.mock('../src/preview/nativeModules', () => ({ previewNativeModuleRNPaywalls: {}, previewNativeModuleRNCustomerCenter: {} }));
 jest.mock('../src/preview/previewComponents', () => ({ PreviewPaywall: () => null, PreviewCustomerCenter: () => null }));
 
-import RevenueCatUI, { checkpoint, type CheckpointResult, FLOW_PRESENTATION_MODE, hasEntitlement, PAYWALL_PRESENTATION_RESULT, setPaywallPresenter } from '../src/index';
+import RevenueCatUI, { checkpoint, type CheckpointResult, FLOW_PRESENTATION_MODE, hasEntitlement, PAYWALL_PRESENTATION_RESULT, setErrorDialogFactory, setPaywallPresenter } from '../src/index';
 import { type CustomerInfo, type PurchasesEntitlementInfo, VERIFICATION_RESULT } from '@revenuecat/purchases-typescript-internal';
 import { CustomVariableValue } from '../src/customVariables';
 
@@ -62,6 +62,7 @@ beforeEach(() => {
   mockPlatform.Version = '18.0';
   mockPreview = false;
   mockListeners.clear();
+  setErrorDialogFactory(null);
   setPaywallPresenter(null);
   jest.clearAllMocks();
 });
@@ -208,9 +209,11 @@ it.each(['web', 'preview', 'ios13'])('rejects unsupported environment %s without
   if (environment === 'web') mockPlatform.OS = 'web';
   if (environment === 'preview') mockPreview = true;
   if (environment === 'ios13') mockPlatform.Version = '13.0';
+  setErrorDialogFactory(() => ({ type: 'suppress' }));
   expect(() => checkpoint('upgrade', jest.fn())).toThrow(/Checkpoints require/);
   expect(mockNative.checkpoint).not.toHaveBeenCalled();
   expect(listenerCount('Checkpoints-onPassed')).toBe(0);
+  expect(listenerCount('Checkpoints-onErrorDialogRequested')).toBe(0);
 });
 
 describe('errorDialogFactory', () => {
@@ -234,6 +237,69 @@ describe('errorDialogFactory', () => {
     expect(listenerCount(REQUESTED)).toBe(0);
     remove();
     expect(mockNative.detachErrorDialogFactory).not.toHaveBeenCalled();
+  });
+
+  it('inherits the global factory when omitted or undefined and prefers a per-call factory', async () => {
+    const globalFactory = jest.fn().mockReturnValue({ type: 'suppress' });
+    const localFactory = jest.fn().mockReturnValue({ type: 'show', dialog });
+    setErrorDialogFactory(globalFactory);
+    checkpoint('omitted', jest.fn());
+    checkpoint('undefined', jest.fn(), { errorDialogFactory: undefined });
+    checkpoint('override', jest.fn(), { errorDialogFactory: localFactory });
+    expect(mockNative.checkpoint.mock.calls.map(call => call[4])).toEqual([true, true, true]);
+
+    request(1, 'omitted', 0);
+    request(2, 'undefined', 1);
+    request(3, 'override', 2);
+    await flush();
+
+    expect(globalFactory.mock.calls).toEqual([[{ ...error, code: 1 }], [{ ...error, code: 2 }]]);
+    expect(localFactory.mock.calls).toEqual([[{ ...error, code: 3 }]]);
+    expect(mockNative.resolveErrorDialog.mock.calls).toEqual([
+      ['omitted', { type: 'suppress' }],
+      ['undefined', { type: 'suppress' }],
+      ['override', nativeOutcome({ type: 'show', dialog })],
+    ]);
+  });
+
+  it('preserves selected factories and pending responses across replacement and reset', async () => {
+    let resolve: (value: { type: 'suppress' }) => void = () => {};
+    const first = jest.fn(() => new Promise<{ type: 'suppress' }>(r => { resolve = r; }));
+    const replacement = jest.fn().mockReturnValue({ type: 'useDefault' });
+    setErrorDialogFactory(first);
+    const removeFirst = checkpoint('upgrade', jest.fn());
+    setErrorDialogFactory(replacement);
+    checkpoint('upgrade', jest.fn());
+    request(1, 'first');
+    expect(first).toHaveBeenCalledWith({ ...error, code: 1 });
+    expect(replacement).not.toHaveBeenCalled();
+    expect(mockNative.resolveErrorDialog).not.toHaveBeenCalled();
+
+    setErrorDialogFactory(null);
+    checkpoint('upgrade', jest.fn());
+    expect(mockNative.checkpoint.mock.calls.map(call => call[4])).toEqual([true, true, false]);
+    expect(listenerCount(REQUESTED)).toBe(2);
+    expect(mockNative.detachErrorDialogFactory).not.toHaveBeenCalled();
+    request(2, 'replacement', 1);
+    resolve({ type: 'suppress' });
+    await flush();
+
+    expect(mockNative.resolveErrorDialog).toHaveBeenCalledWith('first', { type: 'suppress' });
+    expect(mockNative.resolveErrorDialog).toHaveBeenCalledWith('replacement', { type: 'useDefault' });
+    removeFirst();
+    expect(mockNative.detachErrorDialogFactory).toHaveBeenCalledWith(callId(0));
+  });
+
+  it('uses the SDK dialog when the per-call override rejects', async () => {
+    const globalFactory = jest.fn().mockReturnValue({ type: 'suppress' });
+    setErrorDialogFactory(globalFactory);
+    checkpoint('upgrade', jest.fn(), {
+      errorDialogFactory: () => Promise.reject(new Error('override failed')),
+    });
+    request(1, 'override');
+    await flush();
+    expect(globalFactory).not.toHaveBeenCalled();
+    expect(mockNative.resolveErrorDialog).toHaveBeenCalledWith('override', { type: 'useDefault' });
   });
 
   it.each([
@@ -331,12 +397,17 @@ describe('errorDialogFactory', () => {
     ]);
   });
 
-  it('detaches from native, stops listening and drops a pending answer when removed', async () => {
+  it.each(['per-call', 'global'])('detaches and drops a pending %s factory answer when removed', async source => {
     let resolve: (value: any) => void = () => {};
     const factory = jest.fn(() => new Promise<any>(r => { resolve = r; }));
-    const remove = checkpoint('upgrade', jest.fn(), { errorDialogFactory: factory });
+    const params = source === 'global' ? undefined : { errorDialogFactory: factory };
+    if (source === 'global') setErrorDialogFactory(factory);
+    const remove = checkpoint('upgrade', jest.fn(), params);
     request(1, 'r1');
+    setErrorDialogFactory(null);
     remove();
+    remove();
+    expect(mockNative.detachErrorDialogFactory).toHaveBeenCalledTimes(1);
     expect(mockNative.detachErrorDialogFactory).toHaveBeenCalledWith(callId(0));
     expect(listenerCount(REQUESTED)).toBe(0);
     resolve({ type: 'show', dialog });

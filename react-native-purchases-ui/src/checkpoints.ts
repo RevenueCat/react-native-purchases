@@ -84,6 +84,16 @@ export type CheckpointErrorDialogOutcome =
   | { type: 'suppress' };
 
 /**
+ * Chooses how the SDK handles a checkpoint error, including synchronization errors after a custom
+ * paywall presenter completes. The SDK waits for a returned promise to settle. Throwing, rejecting,
+ * or returning an invalid outcome uses the SDK's default dialog.
+ * @experimental This API is experimental and may be changed or removed in a future release.
+ */
+export type CheckpointErrorDialogFactory = (
+  error: CheckpointError,
+) => CheckpointErrorDialogOutcome | Promise<CheckpointErrorDialogOutcome>;
+
+/**
  * How an app-owned checkpoint paywall presentation ended.
  * @experimental This API is experimental and may be changed or removed in a future release.
  */
@@ -125,12 +135,9 @@ export interface CheckpointParams {
   customVariables?: CustomVariables;
   presentationMode?: FLOW_PRESENTATION_MODE;
   /**
-   * Chooses custom dialog content, the SDK's default dialog, or no dialog for each error,
-   * including synchronization errors after a custom paywall presenter completes.
-   * May return a promise. The SDK waits for the result; a pending promise delays error handling.
-   * Throwing, rejecting, or returning an invalid outcome uses the SDK's default dialog.
+   * Overrides the global factory. Omit or pass `undefined` to inherit it.
    */
-  errorDialogFactory?: (error: CheckpointError) => CheckpointErrorDialogOutcome | Promise<CheckpointErrorDialogOutcome>;
+  errorDialogFactory?: CheckpointErrorDialogFactory | undefined;
   /** Overrides the global presenter. Use `undefined` for the global default or `null` for the SDK presenter. */
   paywallPresenter?: PaywallPresenter | null;
 }
@@ -154,6 +161,7 @@ type CheckpointEvents = {
 let nextCallId = 0;
 const callIdPrefix = `${Date.now()}-${Math.random()}`;
 let globalPaywallPresenter: PaywallPresenter | null = null;
+let globalErrorDialogFactory: CheckpointErrorDialogFactory | null = null;
 
 function nativeCheckpoints() {
   if (shouldUsePreviewAPIMode() || (Platform.OS !== 'ios' && Platform.OS !== 'android')) {
@@ -215,8 +223,9 @@ export function checkpoint(
   const native = nativeCheckpoints();
   const callId = `${callIdPrefix}-${++nextCallId}`;
   const paywallPresenter = params.paywallPresenter === undefined ? globalPaywallPresenter : params.paywallPresenter;
+  const errorDialogFactory = params.errorDialogFactory ?? globalErrorDialogFactory;
+  const hasErrorDialogFactory = errorDialogFactory != null;
   const emitter = new NativeEventEmitter<CheckpointEvents>(native);
-  const errorDialogFactory = params.errorDialogFactory;
   let isCallbackActive = true;
   let detached = false;
   let activePaywallRequestId: string | null = null;
@@ -237,7 +246,7 @@ export function checkpoint(
       removeSubscriptions();
     }
   }));
-  if (errorDialogFactory) {
+  if (hasErrorDialogFactory) {
     subscriptions.push(emitter.addListener(ERROR_DIALOG_REQUESTED_EVENT, async event => {
       if (event.callId !== callId) {
         return;
@@ -293,7 +302,7 @@ export function checkpoint(
   try {
     native.checkpoint(identifier, convertCustomVariablesToNativeMap(params.customVariables),
       params.presentationMode ?? FLOW_PRESENTATION_MODE.DEFAULT, callId,
-      errorDialogFactory !== undefined, paywallPresenter != null);
+      hasErrorDialogFactory, paywallPresenter != null);
   } catch (error) {
     removeSubscriptions();
     throw error;
@@ -304,7 +313,7 @@ export function checkpoint(
     if (paywallPresenter && !detached) {
       native.detachPaywallPresenter(callId, activePaywallRequestId);
     }
-    if (errorDialogFactory && !detached) {
+    if (hasErrorDialogFactory && !detached) {
       native.detachErrorDialogFactory(callId);
     }
     detached = true;
@@ -320,4 +329,13 @@ export function checkpoint(
  */
 export function setPaywallPresenter(presenter: PaywallPresenter | null): void {
   globalPaywallPresenter = presenter;
+}
+
+/**
+ * Sets the default error dialog factory for checkpoints. Pass `null` to clear it. Each call
+ * captures its factory when `checkpoint` is called, so changes apply to future calls.
+ * @experimental This API is experimental and may be changed or removed in a future release.
+ */
+export function setErrorDialogFactory(factory: CheckpointErrorDialogFactory | null): void {
+  globalErrorDialogFactory = factory;
 }

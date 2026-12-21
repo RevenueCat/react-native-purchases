@@ -8,10 +8,12 @@ import RevenueCatUI, {
   PAYWALL_PRESENTATION_RESULT,
   checkpoint,
   hasEntitlement,
+  setErrorDialogFactory,
 } from "react-native-purchases-ui";
 import type {
   CheckpointError,
   CheckpointErrorDialog,
+  CheckpointErrorDialogFactory,
   CheckpointErrorDialogOutcome,
   CheckpointErrorKind,
   CheckpointParams,
@@ -93,6 +95,18 @@ const namedCheckpointAPI = () => {
   })();
 };
 void namedCheckpointAPI;
+
+const globalCheckpointErrorDialogFactoryAPI = () => {
+  const factory: CheckpointErrorDialogFactory = async error => ({
+    type: 'show', dialog: { message: error.message, primaryButtonTitle: 'OK' },
+  });
+  RevenueCatUI.setErrorDialogFactory(factory);
+  checkpoint('upgrade', () => {}, { errorDialogFactory: undefined });
+  RevenueCatUI.setErrorDialogFactory(null);
+  setErrorDialogFactory(factory);
+  setErrorDialogFactory(null);
+};
+void globalCheckpointErrorDialogFactoryAPI;
 
 const customCheckpointPresenterAPI = () => {
   const presenter: PaywallPresenter = (params, complete) => {

@@ -28,7 +28,7 @@ import {
   convertCustomVariablesToNativeMap,
   transformOptionsForNative,
 } from "./customVariables";
-import { checkpoint, setPaywallPresenter } from "./checkpoints";
+import { checkpoint, setErrorDialogFactory, setPaywallPresenter } from "./checkpoints";
 
 // Checkpoints exports carry @experimental documentation in their declarations.
 export * from "./checkpoints";
@@ -620,6 +620,11 @@ export default class RevenueCatUI {
    * @experimental This API is experimental and may be changed or removed in a future release.
    */
   public static setPaywallPresenter = setPaywallPresenter;
+  /**
+   * See {@link setErrorDialogFactory} for the global checkpoint error dialog factory.
+   * @experimental This API is experimental and may be changed or removed in a future release.
+   */
+  public static setErrorDialogFactory = setErrorDialogFactory;
 
 
   private static Defaults = {
