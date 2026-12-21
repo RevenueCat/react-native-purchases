@@ -1,7 +1,6 @@
 import {
   NativeEventEmitter,
   NativeModules,
-  Platform,
   requireNativeComponent,
   ScrollView,
   type StyleProp,
@@ -837,10 +836,7 @@ export default class RevenueCatUI {
         </ScrollView>
         {/*Adding negative margin to the footer view to make it overlap with the extra padding of the scroll*/}
         <InternalPaywallFooterView
-          style={Platform.select({
-            ios: {marginTop: -20},
-            android: {marginTop: -20, height}
-          })}
+          style={{marginTop: -20, height}}
           options={options}
           onPurchaseStarted={onPurchaseStarted}
           onPurchaseCompleted={onPurchaseCompleted}
