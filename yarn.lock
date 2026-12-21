@@ -4866,12 +4866,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@revenuecat/purchases-js-hybrid-mappings@npm:22.1.0":
-  version: 22.1.0
-  resolution: "@revenuecat/purchases-js-hybrid-mappings@npm:22.1.0"
+"@revenuecat/purchases-js-hybrid-mappings@npm:22.2.0":
+  version: 22.2.0
+  resolution: "@revenuecat/purchases-js-hybrid-mappings@npm:22.2.0"
   dependencies:
     "@revenuecat/purchases-js": 1.84.1
-  checksum: da91b4ac9ac2c5cff8f6f7f879da26c635412894a4e7bbc4c268fc5e8027d36a787a21e5cf31e1a2fd73a64aabb9e990ccef0a5c48389939e567f7082a939737
+  checksum: 171ba3c35a91a548c2391ba280e8f813c50b8f331d8fc189d4ca87dc90563d5dc141b34786e781ccc9a8b902dc5f2f7d799b8cda2da2da96f4e3ca9f32cfde86
   languageName: node
   linkType: hard
 
@@ -4882,10 +4882,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@revenuecat/purchases-typescript-internal@npm:22.1.0":
-  version: 22.1.0
-  resolution: "@revenuecat/purchases-typescript-internal@npm:22.1.0"
-  checksum: 82bc924b1a76a9d1354834aadd496bd6d45346895d9f31a99bfd7c9a07474a06728b4970e2349e48c8265f7c56e52adacbcd03590c5453320e7aee7aacab9dc2
+"@revenuecat/purchases-typescript-internal@npm:22.2.0":
+  version: 22.2.0
+  resolution: "@revenuecat/purchases-typescript-internal@npm:22.2.0"
+  checksum: 7dac975cbea6d6b069950d0fc07eca5a52f3d4ac3f06417d8332d7edb0fc476b4a668e47a56dc862e34006e2b452542719ef370934bfab5a3e6c3dba45472b5f
   languageName: node
   linkType: hard
 
@@ -9803,7 +9803,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "react-native-purchases-store-galaxy@workspace:react-native-purchases-store-galaxy"
   dependencies:
-    "@revenuecat/purchases-typescript-internal": 22.1.0
+    "@revenuecat/purchases-typescript-internal": 22.2.0
     "@types/jest": ^29.5.12
     "@types/react": ^19.3.3
     "@types/react-dom": ~19.3.0
@@ -9833,7 +9833,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "react-native-purchases-ui@workspace:react-native-purchases-ui"
   dependencies:
-    "@revenuecat/purchases-typescript-internal": 22.1.0
+    "@revenuecat/purchases-typescript-internal": 22.2.0
     "@types/jest": ^29.5.12
     "@types/react": ^19.3.3
     "@types/react-dom": ~19.3.0
@@ -9868,8 +9868,8 @@ __metadata:
     "@babel/core": ^7.25.2
     "@react-native/babel-preset": 0.88.0
     "@react-native/jest-preset": 0.88.0
-    "@revenuecat/purchases-js-hybrid-mappings": 22.1.0
-    "@revenuecat/purchases-typescript-internal": 22.1.0
+    "@revenuecat/purchases-js-hybrid-mappings": 22.2.0
+    "@revenuecat/purchases-typescript-internal": 22.2.0
     "@types/jest": ^29.5.12
     "@types/react": ^19.3.3
     "@types/react-dom": ~19.3.0
