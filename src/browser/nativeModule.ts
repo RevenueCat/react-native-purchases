@@ -9,6 +9,10 @@ import { isExpoGo, isRorkSandbox } from '../utils/environment';
 import { ensurePurchasesConfigured, methodNotSupportedOnWeb } from './utils';
 import { purchaseSimulatedPackage } from './simulatedstore/purchaseSimulatedPackageHelper';
 import type { RewardedAdTrackingMetadata, SyncAmazonPurchaseOptions } from '../purchases';
+import {
+  webBillingProductChangePayload,
+  WebBillingProductChangeInfo,
+} from '../webBillingProductChange';
 
 
 const packageVersion = '12.5.1';
@@ -174,7 +178,8 @@ export const browserNativeModuleRNPurchases = {
     presentedOfferingContext: any,
     _googleProductChangeInfo: any,
     _discountTimestamp: string | null,
-    _googleInfo: any
+    _googleInfo: any,
+    webProductChangeInfo?: WebBillingProductChangeInfo | null
   ): Promise<MakePurchaseResult> => {
     ensurePurchasesConfigured();
 
@@ -182,11 +187,14 @@ export const browserNativeModuleRNPurchases = {
       return await purchaseSimulatedPackage(packageIdentifier, presentedOfferingContext);
     }
 
+    const productChangeInfo = webBillingProductChangePayload(webProductChangeInfo);
+    const purchaseParams = {
+      packageIdentifier: packageIdentifier,
+      presentedOfferingContext: presentedOfferingContext,
+      ...(productChangeInfo != null ? { productChangeInfo } : {}),
+    };
     const purchaseResult = await PurchasesCommon.getInstance().purchasePackage(
-      {
-        packageIdentifier: packageIdentifier,
-        presentedOfferingContext: presentedOfferingContext,
-      }
+      purchaseParams
     );
     return validateAndTransform(purchaseResult, isMakePurchaseResult, 'MakePurchaseResult');
   },
