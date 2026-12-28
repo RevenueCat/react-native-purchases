@@ -11,7 +11,7 @@ import { purchaseSimulatedPackage } from './simulatedstore/purchaseSimulatedPack
 import type { RewardedAdTrackingMetadata, SyncAmazonPurchaseOptions } from '../purchases';
 
 
-const packageVersion = '12.5.1';
+const packageVersion = '12.5.2';
 
 /**
  * Browser implementation of the native module. This will be used in the browser and Expo Go.
