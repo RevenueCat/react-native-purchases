@@ -9,6 +9,7 @@ import com.facebook.react.bridge.WritableNativeMap
 import com.facebook.react.common.MapBuilder
 import com.facebook.react.uimanager.SimpleViewManager
 import com.facebook.react.uimanager.ThemedReactContext
+import com.facebook.react.uimanager.annotations.ReactProp
 import com.facebook.react.uimanager.events.RCTEventEmitter
 import com.revenuecat.purchases.hybridcommon.ui.CustomerCenterListenerWrapper
 import com.revenuecat.purchases.react.ui.customercenter.events.CustomerCenterEventName
@@ -58,6 +59,11 @@ internal class CustomerCenterViewManager :
     override fun onDropViewInstance(view: WrappedCustomerCenterView) {
         super.onDropViewInstance(view)
         view.setCustomerCenterListener(null)
+    }
+
+    @ReactProp(name = "shouldShowCloseButton")
+    fun setShouldShowCloseButton(view: WrappedCustomerCenterView, shouldShowCloseButton: Boolean) {
+        view.setShouldShowCloseButton(shouldShowCloseButton)
     }
 
     private fun MapBuilder.Builder<String, Any>.putEvent(
