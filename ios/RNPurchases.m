@@ -887,7 +887,7 @@ readyForPromotedProduct:(RCStoreProduct *)product
 }
 
 - (NSString *)platformFlavorVersion {
-    return @"12.5.1";
+    return @"12.5.2";
 }
 
 @end

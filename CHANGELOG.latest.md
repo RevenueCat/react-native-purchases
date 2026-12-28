@@ -1,8 +1,13 @@
 ## RevenueCat SDK
 ### 📦 Dependency Updates
-* ci: Update dependency fastlane-plugin-revenuecat_internal to v0.11.1 ([`006da25`](https://github.com/RevenueCat/react-native-purchases/commit/006da252eb75dc96c982109f1c89a6af428d6090)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/purchases#612](https://github.com/RevenueCat/purchases/pull/612))
-* \[AUTOMATIC BUMP\] Updates purchases-hybrid-common to 22.2.1 ([`4a262c0`](https://github.com/RevenueCat/react-native-purchases/commit/4a262c0e819571c0b3ba8a3426f63fc43d2a812b)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/purchases#608](https://github.com/RevenueCat/purchases/pull/608))
+* \[AUTOMATIC BUMP\] Updates purchases-hybrid-common to 22.4.0 ([`73ef461`](https://github.com/RevenueCat/react-native-purchases/commit/73ef461e7afdecba1c5bd51fd53776e047ba3a35)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/purchases#726](https://github.com/RevenueCat/purchases/pull/726))
+  * [Android 11.11.1](https://github.com/RevenueCat/purchases-android/releases/tag/11.11.1)
+  * [Android 11.11.0](https://github.com/RevenueCat/purchases-android/releases/tag/11.11.0)
+  * [iOS 5.115.1](https://github.com/RevenueCat/purchases-ios/releases/tag/5.115.1)
+  * [iOS 5.115.0](https://github.com/RevenueCat/purchases-ios/releases/tag/5.115.0)
+  * [Web 1.84.2](https://github.com/RevenueCat/purchases-js/releases/tag/1.84.2)
+* ci: Update dependency revenuecat to v9.0.1 ([`d39b533`](https://github.com/RevenueCat/react-native-purchases/commit/d39b5336c6bbcee3127c3f28a8ff194719f5719d)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/purchases#711](https://github.com/RevenueCat/purchases/pull/711))
+* \[AUTOMATIC BUMP\] Updates purchases-hybrid-common to 22.3.0 ([`fcd84c4`](https://github.com/RevenueCat/react-native-purchases/commit/fcd84c482689491caf9e0f42cfc9eea8c56791c3)) via RevenueCat Git Bot (@RCGitBot) ([RevenueCat/purchases#665](https://github.com/RevenueCat/purchases/pull/665))
 
 ### 🔄 Other Changes
-* ci: enforce committed lockfiles in Yarn installs ([`042ae48`](https://github.com/RevenueCat/react-native-purchases/commit/042ae4886793483bca30220201899dd95d0e876c)) via Álvaro Brey (@AlvaroBrey) ([RevenueCat/purchases#619](https://github.com/RevenueCat/purchases/pull/619))
-* chore: preserve CRLF in Windows batch files ([`c3e8783`](https://github.com/RevenueCat/react-native-purchases/commit/c3e8783cd2d8960d6abef5090af58ded66332393)) via JayShortway (@JayShortway) ([RevenueCat/purchases#571](https://github.com/RevenueCat/purchases/pull/571))
+* ci: update the sdks-common-config orb to 9.0.0 ([`5015c01`](https://github.com/RevenueCat/react-native-purchases/commit/5015c011601b945c514f5f0aeaada95747d637ef)) via Álvaro Brey (@AlvaroBrey) ([RevenueCat/purchases#613](https://github.com/RevenueCat/purchases/pull/613))
