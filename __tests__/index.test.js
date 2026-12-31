@@ -523,6 +523,34 @@ describe("Purchases", () => {
     expect(NativeModules.RNPurchases.purchasePackage).toBeCalledTimes(1);
   });
 
+  it("purchasePackage does not send web product change info to the native module", async () => {
+    NativeModules.RNPurchases.purchasePackage.mockResolvedValue({
+      purchasedProductIdentifier: "123",
+      customerInfo: customerInfoStub,
+      transaction: transactionStub
+    });
+
+    const aPackage = {
+      identifier: "$rc_onemonth",
+      packageType: Purchases.PACKAGE_TYPE.MONTHLY,
+      product: productStub,
+      presentedOfferingContext: {offeringIdentifier: "offering"},
+    };
+
+    await Purchases.purchasePackage(aPackage, null, null, null, {
+      subscriptionId: "sub_monthly",
+      subscriberToken: "subscriber-token",
+    });
+
+    expect(NativeModules.RNPurchases.purchasePackage).toBeCalledWith(
+      "$rc_onemonth",
+      {offeringIdentifier: "offering"},
+      null,
+      null,
+      null
+    );
+  });
+
   it("purchasePackage forwards StoreProductChangeInfo with personalized price", async () => {
     NativeModules.RNPurchases.purchasePackage.mockResolvedValue({
       purchasedProductIdentifier: "123",

@@ -42,7 +42,7 @@ import {
 } from "../dist";
 
 import Purchases from "../dist/purchases";
-import { GoogleProductChangeInfo, SubscriptionOption, SyncAmazonPurchaseOptions, TrackCustomPaywallImpressionOptions } from "../src";
+import { GoogleProductChangeInfo, SubscriptionOption, SyncAmazonPurchaseOptions, TrackCustomPaywallImpressionOptions, WebBillingProductChangeInfo } from "../src";
 
 async function checkPurchases(purchases: Purchases) {
   const productIds: string[] = [];
@@ -169,6 +169,18 @@ async function checkPurchasing(
     null,
     storeProductChangeInfo,
     googleIsPersonalizedPrice
+  );
+  const webProductChangeInfo: WebBillingProductChangeInfo = {
+    subscriptionId: "sub_monthly",
+    productIdentifier: "premium_monthly",
+    subscriberToken: "subscriber-token",
+  };
+  const packageResult5: MakePurchaseResult = await Purchases.purchasePackage(
+    pack,
+    null,
+    null,
+    null,
+    webProductChangeInfo
   );
 
   const discountedPackageResult1: MakePurchaseResult =
